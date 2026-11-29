@@ -119,7 +119,9 @@
   .h2h .b i{display:block;height:100%;border-radius:3px;background:var(--b2p)}
   .h2h .b.win i{background:var(--accent)}
   .h2h .b.neutral i{background:var(--b2p);opacity:.6}
-  .h2h .sep{grid-column:1/-1;height:1px;background:var(--border);margin:10px 0 0}
+  .h2h .b.none{background:none}
+  /* wide screens: keep the two values within reach of each other */
+  .h2h{max-width:760px;margin:0 auto}
   .h2h .grp{grid-column:1/-1;margin-top:12px;font-family:"Roboto Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .h2h .grp:first-child{margin-top:0}
 
@@ -235,6 +237,13 @@
     .sumlist{grid-template-columns:1fr}
     .rot{padding:14px 12px}
   }
+  /* a phone with two players: the week tables run a row a gameweek */
+  @media (max-width:520px){
+    #fxTable th.lft,#xpTable th.lft{width:62px;min-width:62px;max-width:62px}
+    #fxTable td.fx .cell{min-width:0}
+    #xpTable td{text-align:left}
+    #fxTable th.lft .nxt,#xpTable th.lft .nxt{display:block;width:max-content;margin:3px 0 0}
+  }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -285,7 +294,7 @@
   <div class="bar">
     <span class="ctl"><span class="seglabel" id="posLab">Position</span>
       <span class="seg" id="posSeg" role="group" aria-labelledby="posLab">
-        <button type="button" data-pos="1" aria-pressed="false"><span class="lng">Goalkeepers</span></button>
+        <button type="button" data-pos="1" aria-pressed="false">Goalkeepers</button>
         <button type="button" data-pos="2" aria-pressed="true">Defenders</button>
         <button type="button" data-pos="3" aria-pressed="false">Midfielders</button>
         <button type="button" data-pos="4" aria-pressed="false">Forwards</button>
@@ -404,7 +413,7 @@
     <div id="rotOut" aria-live="polite"></div>
   </section>
 
-  <p class="note" id="foot">Green marks the better figure, as shown; where two are level, neither is marked. Lower is better for price, goals conceded and expected goals conceded. Ownership is shown without a winner.</p>
+  <p class="note" id="foot">Green marks the better figure, as shown; where two are level, neither is marked. Lower is better for price. Goals conceded and xG conceded are only judged per 90, since a season total mostly reflects minutes played. Ownership and bookings are shown without a winner.</p>
   </main>
 </div>
 
@@ -414,7 +423,7 @@ import { fromData, marketByTeamId, rotate,
 import { ribbon } from "./ribbon.js?v=20261129";
 import { crest, headshot, esc, getJSON, stamp, failHtml, dayMonth,
          rememberWindow, recallWindow, shareLink } from "./site.js?v=20261129b";
-import { exportButtons, MAXCOLS } from "./export.js?v=20261130";
+import { exportButtons } from "./export.js?v=20261130";
 
 /*
  * Compare: up to four players of one position.
@@ -473,6 +482,10 @@ const idx=gw=>(P.minutes.gws||[]).indexOf(gw);
 const xpAt=(p,gw)=>{ const k=idx(gw); return Array.isArray(p.xp)&&k>=0&&p.xp[k]!=null?p.xp[k]:null; };
 const xmAt=(p,gw)=>{ const k=idx(gw); return Array.isArray(p.xm)&&k>=0&&p.xm[k]!=null?p.xm[k]:null; };
 const fixturesIn=(p,gw)=>(M.fixtures(gw,gw)[p.t]||[]);
+// A phone with two players: the week-by-week tables turn on their side (a
+// row a gameweek, a column a player) so they fit without scrolling.
+const NARROW=()=>innerWidth<=520 && playersNow().length===2;
+const rangeText=g=>!g.length?"":g.length===1?`GW${g[0]}`:`GW${g[0]}–GW${g[g.length-1]}`;
 const oppText=(p,gw)=>{ const l=fixturesIn(p,gw); return l.length ? l.map(f=>`${(D.teams[f.opp]||{short:"?"}).short.toUpperCase()} ${f.home?"H":"A"}`).join(" + ") : "blank"; };
 
 /* --------------------------- results so far -----------------------------
@@ -481,7 +494,6 @@ const oppText=(p,gw)=>{ const l=fixturesIn(p,gw); return l.length ? l.map(f=>`${
  * form.json: FPL's own per-gameweek rows, so their xG includes penalties.
  * A player with no row there played no minutes in those weeks: that is a
  * real zero, but a rate per 90 off no minutes is shown as "–". */
-const ZERO={};
 function formRow(p,w){
   if(!F) return null;
   const r=(F.players||{})[String(p.i)];
@@ -497,8 +509,13 @@ const STAT={
   price:{lab:"Price", better:"low", get:p=>p.c/10, fmt:v=>"£"+v.toFixed(1)+"m", ctx:true},
   own:{lab:"Owned by", better:"none", get:p=>p.own, fmt:v=>v.toFixed(1)+"%", ctx:true},
   pts:{lab:"Points", p90:true, season:p=>p.pts, form:"pts", dec:0},
-  ppg:{lab:"Points per game played", tip:"Points divided by the gameweeks he played in",
-    season:p=>{ const r=formRow(p,"all"); return r&&r.apps ? p.pts/r.apps : null; },
+  // Season: FPL's own points per game, from the same snapshot as the points.
+  // Where players.json predates that field, both halves come from form.json's
+  // season window instead -- never points from one file over games from another.
+  ppg:{lab:()=>per==="all"&&P.players.some(x=>x.ppg!=null)?"Points per game":"Points per gameweek played",
+    tip:"FPL points divided by the games (gameweeks) he played in",
+    season:p=>{ if(p.ppg!=null) return p.ppg; const r=formRow(p,"all"); return r&&r.apps ? r.pts/r.apps : null; },
+    seasonSub:p=>p.ppg==null&&F ? `GW${F.gws[0]}–GW${F.gws[F.gws.length-1]}` : "",
     formFn:r=>r.apps ? r.pts/r.apps : null, dec:1, flat:true},
   min:{lab:"Minutes", season:p=>p.min, form:"min", dec:0, flat:true},
   starts:{lab:"Starts", season:p=>p.starts, form:"starts", dec:0, flat:true},
@@ -512,10 +529,16 @@ const STAT={
   dch:{lab:"DefCon hit rate", tip:"Games he reached the DefCon threshold, out of games played", flat:true,
     season:p=>p.dcg ? p.dch/p.dcg : null, show:p=>`${p.dch}/${p.dcg}`, dec:3},
   cs:{lab:"Clean sheets", p90:true, season:p=>p.cs, form:"cs", dec:0},
-  gc:{lab:"Goals conceded", better:"low", p90:true, season:p=>p.gc, form:"gc", dec:0},
-  xgc:{lab:"xG conceded", better:"low", p90:true, season:p=>p.xgc, form:"xgc", dec:2},
+  // Fewer conceded is better, but a total mostly says who played less, so it
+  // is only judged per 90; and with no minutes there is nothing to judge.
+  gc:{lab:"Goals conceded", better:"low", perOnly:true, needMin:true, p90:true, season:p=>p.gc, form:"gc", dec:0},
+  xgc:{lab:"xG conceded", better:"low", perOnly:true, needMin:true, p90:true, season:p=>p.xgc, form:"xgc", dec:2},
   sv:{lab:"Saves", p90:true, season:p=>p.sv, form:"sv", dec:0},
-  bonus:{lab:"Bonus points", p90:true, season:p=>{ const r=formRow(p,"all"); return r ? r.bonus : null; }, form:"bonus", dec:0},
+  bonus:{lab:"Bonus points", p90:true, form:"bonus", dec:0,
+    season:p=>{ if(p.bonus!=null) return p.bonus; const r=formRow(p,"all"); return r ? r.bonus : null; },
+    // a season rate from form.json divides by form.json's minutes, not players.json's
+    seasonMin:p=>p.bonus!=null ? p.min : (formRow(p,"all")||{}).min,
+    seasonSub:p=>p.bonus==null&&F ? `GW${F.gws[0]}–GW${F.gws[F.gws.length-1]}` : ""},
   yc:{lab:"Yellow cards", better:"none", flat:true, season:p=>p.yc ?? null, show:p=>p.sus?"Suspended":`${p.yc}/${p.yth}`, dec:0,
     tip:"Yellow cards against the count that brings his next ban"},
 };
@@ -535,12 +558,13 @@ function statVal(key,p){
   if(s.ctx) return s.get(p);
   let tot, mins;
   if(per==="all"){
-    tot=s.season ? s.season(p) : null; mins=p.min;
+    tot=s.season ? s.season(p) : null; mins=s.seasonMin ? s.seasonMin(p) : p.min;
   } else {
     if(!F || !(s.form||s.formFn)) return null;
     const r=formRow(p,per); tot=s.formFn ? s.formFn(r) : r[s.form]; mins=r.min;
   }
   if(tot==null || Number.isNaN(tot)) return null;
+  if(s.needMin && !(mins>0)) return null;
   if(scale==="p90" && s.p90) return mins>0 ? tot/mins*90 : null;
   return tot;
 }
@@ -556,7 +580,9 @@ function statFmt(key,v,p){
 // the reader cannot see. null where there is no winner to mark.
 function winners(key,vals){
   const s=STAT[key]; if(s.better==="none") return vals.map(()=>false);
-  const shown=vals.map(v=>v==null?null:Math.round(v*1000)/1000);
+  if(s.perOnly && scale!=="p90") return vals.map(()=>false);
+  const d = s.ctx ? 1 : scale==="p90"&&s.p90 ? 2 : (s.dec??0), f=10**d;
+  const shown=vals.map(v=>v==null?null:Math.round(v*f)/f);
   const real=shown.filter(v=>v!=null); if(real.length<2) return vals.map(()=>false);
   const best=s.better==="low"?Math.min(...real):Math.max(...real);
   if(real.every(v=>v===best)) return vals.map(()=>false);
@@ -597,7 +623,6 @@ function renderSlots(){
   }).join("") + (ps.length<4 ? `<button type="button" class="slot add" id="addSlot">${ps.length?"+ Add a player":"Pick a player to start"}</button>` : "");
   const r=REPL!=null && ps[REPL];
   $("#qLab").innerHTML = r ? `Replace <b>${esc(r.n)}</b> with` : `Add a player <span class="dim">(up to four ${POSNAME[pos].toLowerCase()})</span>`;
-  $("#q").placeholder = r ? `Type a name or a club` : `Type a name or a club`;
   $("#cancelReplace").hidden = REPL==null;
 }
 
@@ -639,16 +664,17 @@ function h2hHtml(groups,players){
         const [a,b]=r.vals, m=Math.max(Math.abs(a??0),Math.abs(b??0));
         const w=v=>v==null||!m ? 0 : Math.max(2,Math.round(Math.max(0,v)/m*100));
         const cls=i=>r.neutral?"neutral":r.win[i]?"win":"";
-        return `<div class="lab"><span>${r.lab}${r.sub?`<small${r.proj?' class="proj"':""}>${r.sub}</small>`:""}</span></div>`
-          + `<span class="v ${r.vals[0]==null?"na":r.win[0]?"win":""}">${r.shown[0]}<span class="vh">${r.win[0]?" (better)":""} ${esc(players[0].n)}</span></span>`
-          + `<span class="b l ${cls(0)}" aria-hidden="true"><i style="width:${w(a)}%"></i></span>`
-          + `<span class="b ${cls(1)}" aria-hidden="true"><i style="width:${w(b)}%"></i></span>`
-          + `<span class="v r ${r.vals[1]==null?"na":r.win[1]?"win":""}">${r.shown[1]}<span class="vh">${r.win[1]?" (better)":""} ${esc(players[1].n)}</span></span>`;
+        // a neutral row (ownership, bookings) has no better side, so no bars to weigh
+        const bar=(i,v,l)=>r.neutral ? `<span class="b${l?" l":""} none" aria-hidden="true"></span>`
+          : `<span class="b${l?" l":""} ${cls(i)}" aria-hidden="true"><i style="width:${w(v)}%"></i></span>`;
+        const val=(i,right)=>`<span class="v${right?" r":""} ${r.vals[i]==null?"na":r.win[i]?"win":""}"><span class="vh">${esc(players[i].n)} </span>${r.shown[i]}<span class="vh">${r.win[i]?", better":""}</span></span>`;
+        return `<div class="lab"><span${r.tip?` title="${esc(r.tip)}"`:""}>${r.lab}${r.sub?`<small${r.proj?' class="proj"':""}>${r.sub}</small>`:""}</span></div>`
+          + val(0,false) + bar(0,a,true) + bar(1,b,false) + val(1,true);
       }).join("")).join("")+`</div>`;
   }
   const head=`<thead><tr><th class="lft" scope="col">Statistic</th>${players.map(p=>`<th scope="col"><span class="sw" style="--k:${colourOf(p.i)}"></span><b>${esc(p.n)}</b></th>`).join("")}</tr></thead>`;
   const body=groups.map(([g,rows])=>(g?`<tr><th class="lft" colspan="${players.length+1}" scope="rowgroup" style="font-family:'Roboto Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding-top:12px">${g}</th></tr>`:"")
-    + rows.map(r=>`<tr><th class="lft" scope="row">${r.lab}${r.sub?`<small>${r.sub}</small>`:""}</th>`
+    + rows.map(r=>`<tr><th class="lft" scope="row"${r.tip?` title="${esc(r.tip)}"`:""}>${r.lab}${r.sub?`<small>${r.sub}</small>`:""}</th>`
       + r.shown.map((s,i)=>`<td class="${r.vals[i]==null?"dim":r.win[i]?"win":""}">${s}${r.win[i]?'<span class="vh"> (better)</span>':""}</td>`).join("")+`</tr>`).join("")).join("");
   return `<div class="scroll"><table><caption class="vh">Comparison</caption>${head}<tbody>${body}</tbody></table></div>`;
 }
@@ -677,6 +703,17 @@ function renderXp(players){
   const r1=x=>Math.round(x*10)/10, tot=p=>gws.reduce((a,g)=>a+(xpAt(p,g)||0),0), ref=players[0];
   const colBest=gws.map(g=>{ const v=players.map(p=>{const x=xpAt(p,g); return x==null?null:r1(x);}); const m=Math.max(...v.filter(x=>x!=null)); return v.map(x=>x!=null&&x===m&&!v.every(y=>y===m)); });
   const totBest=(()=>{ const v=players.map(p=>r1(tot(p))), m=Math.max(...v); return v.map(x=>x===m&&!v.every(y=>y===m)); })();
+  if(NARROW()){
+    const dT=r1(tot(players[1]))-r1(tot(players[0]));
+    $("#xpTable").innerHTML=`<caption class="vh">Expected points by gameweek</caption><thead><tr><th class="lft" scope="col">GW</th>`
+      + players.map(p=>`<th scope="col"><span class="sw" style="--k:${colourOf(p.i)}"></span><b>${esc(p.n)}</b></th>`).join("") + `</tr></thead><tbody>`
+      + gws.map((g,j)=>`<tr><th class="lft" scope="row">GW${g}${g===M.nextGw?'<span class="nxt">next</span>':""}</th>`
+        + players.map((p,i)=>{ const v=xpAt(p,g), o=oppText(p,g);
+            return `<td class="${o==="blank"?"dim":colBest[j][i]?"win":""}">${v==null?"–":v.toFixed(1)}<span class="opp${o.includes("+")?" dgw":""}">${esc(o)}</span></td>`; }).join("") + `</tr>`).join("")
+      + `<tr><th class="lft" scope="row">Total</th>${players.map((p,i)=>`<td class="${totBest[i]?"win":""}"><b>${tot(p).toFixed(1)}</b></td>`).join("")}</tr>`
+      + `<tr><th class="lft" scope="row">Difference</th><td class="dim">–</td><td class="${dT>0.04?"up":dT<-0.04?"down":"dim"}">${Math.abs(dT)<0.04?"±0.0":sgn(dT)+Math.abs(dT).toFixed(1)}</td></tr></tbody>`;
+    return;
+  }
   $("#xpTable").innerHTML=`<caption class="vh">Expected points for each player by gameweek</caption><thead><tr><th class="lft" scope="col">Player</th>`
     + gws.map(g=>`<th scope="col">GW${g}${g===M.nextGw?'<span class="nxt">next</span>':""}</th>`).join("")
     + `<th scope="col">Total</th><th scope="col" title="Total, less ${esc(ref.n)}'s">vs ${esc(ref.n)}</th></tr></thead><tbody>`
@@ -723,6 +760,7 @@ function drawChart(players,gws){
   const at=e=>{ const r=svg.getBoundingClientRect(), vx=(e.clientX-r.left)/r.width*W;
     return Math.max(0,Math.min(gws.length-1,Math.round((vx-L)/((W-L-R)/Math.max(1,gws.length-1))))); };
   svg.querySelector(".hit").addEventListener("pointermove",e=>show(at(e)));
+  svg.querySelector(".hit").addEventListener("pointerdown",e=>show(at(e)));
   svg.querySelector(".hit").addEventListener("pointerleave",()=>{ xh.setAttribute("visibility","hidden"); tip.hidden=true; });
 }
 
@@ -734,8 +772,9 @@ function histRows(players){
     const vals=players.map(p=>statVal(k,p));
     if(vals.every(v=>v==null)) return null;          // nothing to show for this period
     const p90=scale==="p90"&&s.p90;
-    return {key:k, lab:labOf(s)+(p90?" per 90":""), sub:"", vals, win:winners(k,vals),
-      neutral:s.better==="none", shown:vals.map((v,i)=>statFmt(k,v,players[i]))};
+    const sub = per==="all"&&s.seasonSub ? [...new Set(players.map(s.seasonSub))].filter(Boolean).join(", ") : "";
+    return {key:k, lab:labOf(s)+(p90?" per 90":""), sub, tip:s.tip, vals, win:winners(k,vals),
+      neutral:s.better==="none" || (s.perOnly && scale!=="p90"), shown:vals.map((v,i)=>statFmt(k,v,players[i]))};
   }).filter(Boolean)]).filter(([,r])=>r.length);
 }
 function renderHist(players){
@@ -746,6 +785,11 @@ function renderHist(players){
   // the recent periods need form.json; without it, say so rather than show zeros
   [...$("#perSeg").children].forEach(b=>{ b.disabled = b.dataset.per!=="all" && formState==="none";
     b.title = b.disabled ? "Recent form is not available at the moment" : ""; });
+  if(F){
+    const last=F.gws[F.gws.length-1], n=F.gws.length;
+    [...$("#perSeg").children].forEach(b=>{ if(b.dataset.per!=="all" && +b.dataset.per>=n){ b.disabled=true; b.title="The same as the season so far"; } });
+    F._stale = last < M.nextGw-2;
+  }
   if(per!=="all" && formState==="loading"){ $("#histBody").innerHTML=`<span class="skel" style="--h:420px"></span>`; $("#histNote").innerHTML=""; $("#sampleWarn").hidden=true; return; }
   const groups=histRows(players);
   $("#histBody").innerHTML=h2hHtml(groups.map(([g,rows])=>[g,rows]),players);
@@ -758,9 +802,10 @@ function renderHist(players){
     warn.hidden=false;
     warn.innerHTML=`Per 90 rates rest on very different minutes: ${players.map((p,i)=>`<b>${esc(p.n)}</b> ${mins[i]}`).join(", ")}. A few good minutes make a high rate.`;
   } else warn.hidden=true;
-  $("#histNote").innerHTML = per==="all"
+  const staleNote = per!=="all" && F && F._stale ? `<b>Recent form runs only to GW${F.gws[F.gws.length-1]}</b>; it has not been rebuilt since. ` : "";
+  $("#histNote").innerHTML = staleNote + (per==="all"
     ? `Season figures from the FPL API${understatSeason()?"; non-penalty xG, xA and shots from Understat":"; xG and xA are FPL&rsquo;s (Opta), penalties included, while Understat is unavailable"}. Points per game played uses the gameweeks he appeared in.`
-    : `The last ${per} completed gameweeks${gwsOf?` (GW${gwsOf[0]}–GW${gwsOf[gwsOf.length-1]})`:""}, from FPL&rsquo;s per-gameweek data: xG and xA are FPL&rsquo;s (Opta), penalties included. A double gameweek counts both games; a blank counts none. Shots and DefCon hit rate are season-only.`;
+    : `The last ${per} completed gameweeks${gwsOf?` (GW${gwsOf[0]}–GW${gwsOf[gwsOf.length-1]})`:""}, from FPL&rsquo;s per-gameweek data: xG and xA are FPL&rsquo;s (Opta), penalties included. A double gameweek counts both games; a blank counts none. Shots and DefCon hit rate are season-only.`);
 }
 
 /* ------------------------------- fixtures ------------------------------- */
@@ -773,9 +818,26 @@ const weekVal=(p,gw)=>{ const l=fixturesIn(p,gw); if(!l.length) return null;
 function renderFixtures(players){
   const gws=winGws(), h=new Set(horizon());
   $("#fxSub").textContent = gws.length===1?`GW${gws[0]}`:`GW${gws[0]}–GW${gws[gws.length-1]}`;
+  // The stronger week: the best of those who play (a week with a game beats
+  // a blank). Nothing is marked where every player's week is the same.
   const best=gws.map(g=>{ const v=players.map(p=>{ const x=weekVal(p,g); return x==null?null:Math.round(x*100)/100; });
-    const real=v.filter(x=>x!=null); if(real.length<2) return v.map(()=>false);
-    const m=Math.max(...real); if(real.every(x=>x===m)) return v.map(()=>false); return v.map(x=>x===m); });
+    const real=v.filter(x=>x!=null); if(!real.length) return v.map(()=>false);
+    const m=Math.max(...real); if(v.every(x=>x===m)) return v.map(()=>false); return v.map(x=>x!=null&&x===m); });
+  const tile=(p,f)=>{ const v=M.rate(fv,p.t,f,"proj"), opp=D.teams[f.opp], pr=M.priced(p.t,f,fv==="fix"?undefined:fv);
+    return `<span class="cell b${FDR_BAND(fv,v)}${pr?" priced":""}" title="GW${f.gw}: ${esc(opp?opp.name:"?")} ${f.home?"(home)":"(away)"} · ${formatVal(fv,v,"proj",true)}${pr?" · bookmakers' odds":""}">`
+      + `<span class="o">${esc(opp?opp.short.toUpperCase():"?")}<small>${f.home?"H":"A"}</small></span><span class="v">${formatVal(fv,v,"proj")}</span>`
+      + `<i class="mb" style="--w:${Math.round(goodClamped(fv,v,"proj")*100)}%"></i></span>`; };
+  const avgOf=p=>{ const v=gws.flatMap(g=>fixturesIn(p,g).map(f=>M.rate(fv,p.t,f,"proj"))); return v.length?v.reduce((a,x)=>a+x,0)/v.length:null; };
+  const avgTile=avg=>avg==null?"–":`<span class="cell b${FDR_BAND(fv,avg)}" title="Average a game across the range"><span class="o">AVG</span><span class="v">${formatVal(fv,avg,"proj")}</span><i class="mb" style="--w:${Math.round(goodClamped(fv,avg,"proj")*100)}%"></i></span>`;
+  if(NARROW()){
+    $("#fxTable").innerHTML=`<caption class="vh">Fixtures for each player</caption><thead><tr><th class="lft" scope="col">GW</th>`
+      + players.map(p=>`<th scope="col"><span class="sw" style="--k:${colourOf(p.i)}"></span><b>${esc(p.n)}</b></th>`).join("") + `</tr></thead><tbody>`
+      + gws.map((g,j)=>`<tr><th class="lft" scope="row">GW${g}${g===M.nextGw?'<span class="nxt">next</span>':""}</th>`
+        + players.map((p,i)=>{ const list=fixturesIn(p,g), xp=h.has(g)?xpAt(p,g):null;
+            if(!list.length) return `<td class="fx"><span class="cell plain blank" title="GW${g}: no game"><span class="o">&mdash;<small>no game</small></span></span></td>`;
+            return `<td class="fx${best[j][i]?" best":""}">${list.map(f=>tile(p,f)).join("")}${xp!=null?`<span class="fxp">${xp.toFixed(1)} xP</span>`:""}</td>`; }).join("") + `</tr>`).join("")
+      + `<tr><th class="lft" scope="row">Average</th>${players.map(p=>`<td class="fx">${avgTile(avgOf(p))}</td>`).join("")}</tr></tbody>`;
+  } else {
   const head=`<thead><tr><th class="lft" scope="col">Player</th>${gws.map(g=>`<th scope="col">GW${g}${g===M.nextGw?'<span class="nxt">next</span>':""}</th>`).join("")}<th scope="col">Average</th></tr></thead>`;
   const body=players.map((p,pi)=>{
     let n=0,sum=0;
@@ -798,6 +860,7 @@ function renderFixtures(players){
       + `<td class="fx">${avg==null?"–":`<span class="cell b${FDR_BAND(fv,avg)}" title="Average a game across the range"><span class="o">AVG</span><span class="v">${formatVal(fv,avg,"proj")}</span><i class="mb" style="--w:${Math.round(goodClamped(fv,avg,"proj")*100)}%"></i></span>`}</td></tr>`;
   }).join("");
   $("#fxTable").innerHTML=`<caption class="vh">Fixtures for each player</caption>${head}<tbody>${body}</tbody>`;
+  }
   const labs=bandLabels(fv,"proj")||[];
   const what={fix:"expected goal difference (goals for minus against)",atk:"expected goals for his club",def:"his club&rsquo;s clean-sheet chance"}[fv];
   $("#fxKey").innerHTML=`<span class="legend"><span class="end">Hardest</span>${labs.map((l,i)=>`<span class="lg b${i}"><i></i>${l}</span>`).join("")}<span class="end">Easiest</span></span>`
@@ -813,14 +876,14 @@ function renderFixtures(players){
  * measure. Never a verdict, never a score: these are the trade-offs. */
 function renderSummary(players){
   const gws=xpGws(), out=[], n=v=>`<span class="n">${v}</span>`;
-  const span = gws.length ? (gws.length===1?`GW${gws[0]}`:`GW${gws[0]}–GW${gws[gws.length-1]}`) : "";
+  const span = rangeText(gws);
   $("#sumSub").textContent = span ? `over ${span}` : "";
   const S=players.map(p=>xpStats(p,gws));
   const nm=p=>`<b>${esc(p.n)}</b>`;
   if(players.length===2){
     const [A,B]=players, [sa,sb]=S;
     if(sa&&sb){
-      const d=sa.tot-sb.tot, hiP=d>=0?A:B, lo=d>=0?B:A;
+      const r1=x=>Math.round(x*10)/10, d=r1(sa.tot)-r1(sb.tot), hiP=d>=0?A:B, lo=d>=0?B:A;
       out.push(Math.abs(d)<0.5
         ? `${nm(A)} and ${nm(B)} are projected within half a point of each other over ${span} (${n(sa.tot.toFixed(1))} v ${n(sb.tot.toFixed(1))}).`
         : `${nm(hiP)} is projected to score ${n(Math.abs(d).toFixed(1))} more points than ${nm(lo)} over ${span} (${n(Math.max(sa.tot,sb.tot).toFixed(1))} v ${n(Math.min(sa.tot,sb.tot).toFixed(1))}).`);
@@ -840,7 +903,7 @@ function renderSummary(players){
       const run=p=>{ const v=winGws().flatMap(g=>fixturesIn(p,g).map(f=>M.rate("fix",p.t,f,"proj"))); return v.length?v.reduce((a,x)=>a+x,0)/v.length:null; };
       const ra=run(A), rb=run(B);
       if(ra!=null&&rb!=null&&Math.abs(ra-rb)>=0.1){
-        const g=winGws(); out.push(`${esc(teamOf(ra>rb?A:B).name)} have the kinder fixtures over GW${g[0]}–GW${g[g.length-1]} (expected goal difference ${n(formatVal("fix",Math.max(ra,rb),"proj"))} v ${n(formatVal("fix",Math.min(ra,rb),"proj"))} a game).`);
+        out.push(`${esc(teamOf(ra>rb?A:B).name)} have the kinder fixtures over ${rangeText(winGws())} (expected goal difference ${n(formatVal("fix",Math.max(ra,rb),"proj"))} v ${n(formatVal("fix",Math.min(ra,rb),"proj"))} a game).`);
       } else if(ra!=null&&rb!=null) out.push(`Their clubs&rsquo; fixtures over the range are about as hard as each other.`);
     }
     for(const p of players){
@@ -859,7 +922,7 @@ function renderSummary(players){
       if(ra!==rb) out.push(`${nm(ra>rb?A:B)} ${what} ${where} (${n(Math.max(ra,rb).toFixed(d))} v ${n(Math.min(ra,rb).toFixed(d))}).`);
     }
     for(const p of players) if(p.st!=="a")
-      out.push(p.st==="d" ? `${nm(p)} is a doubt: FPL gives him a ${n((p.cop??"?")+"%")} chance of playing${p.news?` (${esc(p.news)})`:""}.`
+      out.push(p.st==="d" ? `${nm(p)} is a doubt: FPL gives him a ${n((p.cop??"?")+"%")} chance of playing${p.news?` (${esc(p.news.replace(/\s*-\s*\d+% chance of playing\s*$/i,""))})`:""}.`
                           : `${nm(p)} is unavailable${p.news?`: ${esc(p.news)}`:""}.`);
     out.push(`${nm(A)} is owned by ${n(A.own.toFixed(1)+"%")} of managers, ${nm(B)} by ${n(B.own.toFixed(1)+"%")}.`);
   } else {
@@ -954,7 +1017,7 @@ function renderRot(players,gwsAll){
   const weeks=p=>played.filter(pk=>(pk.take?B:A).i===p.i).map(pk=>"GW"+gws[pk.i]).join(", ");
   const wa=weeks(A), wb=weeks(B);
   let when;
-  if(!played.length) when=`Neither of them has a fixture between GW${gws[0]} and GW${gws[n-1]}.`;
+  if(!played.length) when=`Neither of them has a fixture in ${rangeText(gws)}.`;
   else if(!wa||!wb) when=`<strong>${esc((wa?A:B).n)}</strong> has the better week every time here, so there is nothing to rotate.`;
   else when=`Start <strong>${esc(A.n)}</strong> in ${wa}. Start <strong>${esc(B.n)}</strong> in ${wb}.`;
   const dbl = rotBy==="fix" && [...sa,...sb].some(x=>x.fx.length>1);
@@ -966,7 +1029,7 @@ function renderRot(players,gwsAll){
              : `<span>${esc((better===A?B:A).n)} only covers ${esc(better.n)}&rsquo;s blank weeks</span>`)
     + `</p>` : "";
   out.innerHTML=`<div class="pairs"><div class="pair">
-    <div class="pairhead"><span class="pairname">${esc(A.n)}<s>/</s>${esc(B.n)}</span><span class="pairmeta">${U.noun}, GW${gws[0]}–${gws[n-1]}</span></div>
+    <div class="pairhead"><span class="pairname">${esc(A.n)}<s>/</s>${esc(B.n)}</span><span class="pairmeta">${U.noun}, ${rangeText(gws)}</span></div>
     <div class="pairstrip">${strip}</div>${verdict}
     <p class="rotwhen">${when}</p>${note}${dbl?`<p class="rotnote">This range has a double gameweek. By fixture it counts as one average game; switch to <b>Expected points</b> to weigh both games.</p>`:""}</div></div>`;
 }
@@ -1036,7 +1099,11 @@ seg("#fvSeg",b=>{ fv=b.dataset.fv; });
 seg("#rotBySeg",b=>{ rotBy=b.dataset.by; });
 $("#slots").addEventListener("click",e=>{
   const r=e.target.closest("[data-repl]"); if(r){ startReplace(+r.dataset.repl); return; }
-  const d=e.target.closest("[data-drop]"); if(d){ picked=picked.filter(id=>id!==+d.dataset.drop); REPL=null; render(); return; }
+  const d=e.target.closest("[data-drop]");
+  if(d){ const gone=BYID.get(+d.dataset.drop), at=picked.indexOf(+d.dataset.drop);
+    picked=picked.filter(id=>id!==+d.dataset.drop); REPL=null; render();
+    $("#pickMsg").textContent=`${gone?gone.n:"Player"} removed.`;
+    const next=$(`#slots [data-repl="${Math.min(at,picked.length-1)}"]`)||$("#q"); next.focus(); return; }
   if(e.target.closest("#addSlot")){ REPL=null; renderSlots(); $("#q").focus(); }
 });
 $("#cancelReplace").addEventListener("click",cancelReplace);
@@ -1050,10 +1117,12 @@ $("#rotGrid").addEventListener("click",e=>{
   rotActive=e.currentTarget.dataset.slot; paintRotPick(playersNow());
   const first=$("#rotGrid .rtb"); if(first && e.detail===0) first.focus();}));
 $("#rotSwap").addEventListener("click",()=>{const a=rotA; rotA=rotB; rotB=a; render();});
-$("#q").addEventListener("input",searchResults);
+$("#q").addEventListener("input",()=>{ $("#q").removeAttribute("aria-activedescendant"); searchResults(); });
+const closeResults=()=>{ $("#results").hidden=true; $("#q").setAttribute("aria-expanded","false"); $("#q").removeAttribute("aria-activedescendant"); };
+$(".search").addEventListener("focusout",e=>{ if(!e.currentTarget.contains(e.relatedTarget)) setTimeout(()=>{ if(!$(".search").contains(document.activeElement)) closeResults(); },150); });
 $("#results").addEventListener("click",e=>{const row=e.target.closest("[data-add]"); if(row) choose(+row.dataset.add);});
 $("#q").addEventListener("keydown",e=>{
-  if(e.key==="Escape"){ if(REPL!=null) cancelReplace(); else { $("#results").hidden=true; $("#q").setAttribute("aria-expanded","false"); } return; }
+  if(e.key==="Escape"){ if(REPL!=null) cancelReplace(); closeResults(); return; }
   const items=[...$("#results").querySelectorAll("[data-add]")];
   if(!items.length) return;
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){
@@ -1063,8 +1132,11 @@ $("#q").addEventListener("keydown",e=>{
     $("#q").setAttribute("aria-activedescendant",items[hi].id);
   } else if(e.key==="Enter"){ e.preventDefault(); choose(+items[Math.max(0,hi)].dataset.add); }
 });
-document.addEventListener("click",e=>{ if(!e.target.closest(".search")) $("#results").hidden=true; });
-let rz; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{ const ps=playersNow(); if(ps.length>=2&&xpGws().length) drawChart(ps,xpGws()); },150); });
+document.addEventListener("click",e=>{ if(!e.target.closest(".search")) closeResults(); });
+let rz, wasNarrow=null; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{
+  const ps=playersNow(), n=NARROW();
+  if(wasNarrow!==null && n!==wasNarrow){ wasNarrow=n; render(); return; }
+  wasNarrow=n; if(ps.length>=2&&xpGws().length) drawChart(ps,xpGws()); },150); });
 $("#copyLink").addEventListener("click",e=>{
   const u=new URL(location.href); u.searchParams.set("from",gwFrom); u.searchParams.set("to",gwTo);
   shareLink(u.href,e.currentTarget);});

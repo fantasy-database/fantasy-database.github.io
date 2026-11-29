@@ -51,8 +51,15 @@ def row(pid, minutes, pts, g=0, a=0, xg="0.00", xa="0.00", starts=1, cs=0, gc=1,
             "defensive_contribution": dc, "bonus": bonus}}
 
 
+def squads(gw):
+    """Twenty-two other players for every game played that week, so the
+    reply covers the round the way FPL's does."""
+    games = sum(1 for f in fixtures if f["event"] == gw and f["finished"])
+    return [row(1000 + k, 90, 2) for k in range(22 * games)]
+
+
 def live(gw):
-    rows = []
+    rows = squads(gw)
     if gw == 11:                                  # team 1 blank: player 7 plays no game
         rows.append(row(7, 0, 0, starts=0, gc=0, xgc="0.00"))
     elif gw == 10:                                # double: the live row adds both games
@@ -106,7 +113,7 @@ def bad_fetch(url):
     gw = int(url.rstrip("/").split("/")[-2])
     out = live(gw)
     if gw == 5:
-        out["elements"][0]["stats"]["minutes"] = 400   # more than two full games
+        out["elements"][-3]["stats"]["minutes"] = 400  # more than two full games
     return out
 
 
@@ -115,6 +122,25 @@ try:
     check("400 minutes in one gameweek is refused", False)
 except ValueError:
     check("400 minutes in one gameweek is refused", True)
+
+def thin_fetch(url):
+    gw = int(url.rstrip("/").split("/")[-2])
+    return {"elements": []} if gw == 5 else live(gw)
+
+
+try:
+    U.build_form(fixtures, thin_fetch)
+    check("an empty reply for a played round is refused, not read as zeros", False)
+except ValueError:
+    check("an empty reply for a played round is refused, not read as zeros", True)
+
+# A match postponed on the day but still listed in GW10 does not drop GW10
+# once a later round has started.
+post = [dict(f) for f in fixtures]
+post.append({"id": 500, "event": 10, "team_h": 5, "team_a": 6, "finished": False})
+check("a postponed match left in its round does not drop the round",
+      U.completed_gameweeks(post) == list(range(1, 12)), str(U.completed_gameweeks(post)))
+check("...but the round being played now is still left out", 12 not in U.completed_gameweeks(post))
 
 try:
     U.build_form([{"id": 1, "event": 1, "team_h": 1, "team_a": 2, "finished": False}], fetch)
