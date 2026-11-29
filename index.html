@@ -352,7 +352,7 @@
 
   <p class="foot">Team ratings start from <a href="https://understat.com/" rel="noopener">Understat</a> xG (2025/26 and 2026/27),
     leaned toward <a href="https://elevenify.com/" rel="noopener">Elevenify</a>&rsquo;s projections and the bookmakers&rsquo; odds.<span id="xgAsOf"></span>
-    Fixtures from the Fantasy Premier League API. The data is a snapshot, rebuilt every two hours, not live.
+    Fixtures from the Fantasy Premier League API. The data is a snapshot, rebuilt several times a day, not live; the time of the last rebuild is at the top of the page.
     <a href="/methodology">How the model works</a>.</p>
 
   </main>
@@ -364,7 +364,7 @@ import { fromData, marketByTeamId, rotate,
          formatVal } from "./model.js?v=20261129";
 import { ribbon } from "./ribbon.js?v=20261129";
 import { crest, esc, getJSON, stamp, failHtml, dayMonth, ageHours,
-         rememberWindow, recallWindow, shareLink } from "./site.js?v=20261129";
+         rememberWindow, recallWindow, shareLink } from "./site.js?v=20261129b";
 import { exportButtons, MAXCOLS } from "./export.js?v=20261129";
 
 // Always expected returns: the opponent-only index was removed on 26 Sep 2026

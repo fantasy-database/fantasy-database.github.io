@@ -255,13 +255,14 @@
 
       <h2 id="refresh">Refresh and failures</h2>
       <ul>
-        <li>The data is rebuilt every two hours, and hourly in the six hours before a deadline. The time of the last
-          rebuild is at the top of every page.</li>
+        <li>A rebuild is scheduled every two hours, and hourly in the six hours before a deadline. GitHub, which runs
+          the schedule, often starts these late or skips them, so in practice the data is usually rebuilt every
+          eight to nine hours. The time of the last rebuild is at the top of every page.</li>
         <li>A build that fails its checks (wrong number of teams, fixtures or deadlines, ratings out of range, a
           &ldquo;next gameweek&rdquo; whose deadline has passed) publishes nothing, so the site keeps the last good data.</li>
         <li>If a source is down, the rest still update: without Understat the ratings keep its last xG and the odds and Elevenify
           keep them current; the Players page then labels its xG as FPL&rsquo;s own, penalties included.</li>
-        <li>If the data is more than eight hours old, every page says so under the masthead.</li>
+        <li>If the data is more than 18 hours old, every page says so under the masthead.</li>
       </ul>
 
       <h2 id="limits">Limitations</h2>
@@ -279,7 +280,7 @@
 </div>
 
 <script type="module">
-import { getJSON, stamp, dayMonth } from "./site.js?v=20261129";
+import { getJSON, stamp, dayMonth } from "./site.js?v=20261129b";
 // The constants above are read from the live files, so this page cannot fall
 // behind the model it describes. The values in the HTML are only the fallback.
 Promise.all([getJSON("data.json"), getJSON("market.json",{optional:true})]).then(([d,m])=>{

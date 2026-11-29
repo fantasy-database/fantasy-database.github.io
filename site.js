@@ -56,12 +56,14 @@ export async function getJSON(name, { optional = false } = {}) {
 }
 
 /*
- * How old the data is. A build runs every two hours (hourly before a
- * deadline), so a file more than eight hours old means several runs have
+ * How old the data is. A build is scheduled every two hours (hourly before
+ * a deadline), but GitHub runs scheduled jobs late or skips them when it is
+ * busy: in Nov 2026 the real gap was 8-9 hours. So the warning waits for
+ * 18 hours, about two of those gaps, which means several runs have
  * failed in a row. That is said once, plainly, under the masthead; the numbers
  * still show, because yesterday's projections beat a blank page.
  */
-export const STALE_HOURS = 8;
+export const STALE_HOURS = 18;
 export function ageHours(iso, now = Date.now()) {
   const t = Date.parse(iso);
   return Number.isFinite(t) ? (now - t) / 3.6e6 : null;
