@@ -40,7 +40,7 @@
 
   /* ---- the players: one slot each, side by side ---- */
   .vs{padding:12px var(--compare-inset)}
-  .slots,.player-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .slot{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;
     padding:10px 6px 8px;border-radius:8px;background:var(--surface-2);min-width:0}
   .slots > .failbox{grid-column:1/-1}
@@ -64,8 +64,6 @@
   .slot.add{justify-content:center;color:var(--ink);font:700 13px Barlow,Arial,sans-serif;border:1px dashed var(--border-strong);background:none;min-height:120px;cursor:pointer}
   .slot.add:focus-visible{outline:2px solid var(--k);outline-offset:2px}
   .slot.add[data-replacing]{box-shadow:inset 0 0 0 2px var(--k)}
-  .player-key{padding:8px 14px;border-bottom:1px solid var(--border);text-align:center}
-  .player-key:empty{display:none}
   .player-name{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font:700 14px Barlow,Arial,sans-serif;letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere}
   .sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);flex:none}
   .search{position:relative;margin-top:10px}
@@ -168,7 +166,7 @@
     border-radius:8px;padding:7px 9px;font-size:12px;display:flex;flex-direction:column;gap:3px;pointer-events:none;box-shadow:var(--shadow)}
   .chart .tip b{font-family:"Roboto Mono",monospace;font-variant-numeric:tabular-nums}
   .subhead{margin:14px 0 6px;font-family:"Roboto Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  #xpTable thead th{padding:0;border:0}
+  #xpTable thead th,#fxTable thead th{padding:0;border:0}
   #xpTable td .opp,#fxTable .fxp{display:block;font-size:9.5px;color:var(--muted);margin-top:1px;font-weight:500}
 
   /* ---- fixtures ---- */
@@ -236,6 +234,21 @@
     #xpTable th.lft[title]{white-space:normal;overflow-wrap:anywhere}
     #fxTable .nxt,#xpTable .nxt{display:block;width:max-content;margin:3px 0 0}
   }
+  /* ---- image downloads: the same cards, without page navigation ---- */
+  #exportStatus:empty{display:none}
+  .compare-image{position:absolute;top:0;left:-10000px;width:540px;padding:18px;
+    background:var(--ground);pointer-events:none}
+  .compare-image.landscape{width:1600px}
+  .compare-image .brand{gap:9px}
+  .compare-image .brand .mark{height:34px}
+  .compare-image .brand .word{font-size:29px}
+  .compare-image .card,.compare-image .rot,.compare-image .compare-panel,.compare-image .note{margin-inline:0}
+  .compare-image .sumlist{grid-template-columns:1fr}
+  .compare-image td.fx.best .cell,.compare-image .key .bestkey{box-shadow:none;border:1px solid var(--accent)}
+  .compare-image #xpTable th.lft[title]{overflow-wrap:normal}
+  .compare-image .image-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+  .compare-image #rotOut .pairstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));overflow:visible}
+
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -311,7 +324,11 @@
         <button type="button" data-pos="4" aria-pressed="false">Forwards</button>
       </span></span>
     <span class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this comparison">Copy link</button>
-      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></span>
+      <span class="toolrow" id="exportBtns" role="group" aria-label="Download comparison as an image">
+        <button type="button" class="btn sm" data-format="landscape" disabled>Image · landscape</button>
+        <button type="button" class="btn sm" data-format="portrait" disabled>Image · portrait</button>
+      </span></span>
+    <span class="msg" id="exportStatus" role="status"></span>
   </div>
 
   <div class="compare-panel">
@@ -369,13 +386,11 @@
 
   <section class="card" id="sumCard" aria-labelledby="sumHead">
     <h2 id="sumHead">The trade-offs <span class="sub" id="sumSub"></span></h2>
-    <div class="player-key"></div>
     <div class="cbody"><ul class="sumlist" id="sumList"><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li></ul></div>
   </section>
 
   <section class="card" id="fxCard" aria-labelledby="fxHead">
     <h2 id="fxHead">Fixtures <span class="sub" id="fxSub"></span></h2>
-    <div class="player-key"></div>
     <div class="cbar">
       <span class="ctl"><span class="seglabel" id="fvLab">Rate by</span>
         <span class="seg sm" id="fvSeg" role="group" aria-labelledby="fvLab">
@@ -398,7 +413,6 @@
             <button type="button" data-by="xp" aria-pressed="false">Expected points</button>
           </span></div></div>
     </div>
-    <div class="player-key"></div>
     <div id="rotOut" aria-live="polite"></div>
   </section>
 
@@ -412,7 +426,7 @@ import { fromData, marketByTeamId, rotate,
 import { ribbon } from "./ribbon.js?v=20261129";
 import { crest, headshot, esc, getJSON, stamp, failHtml, dayMonth,
          rememberWindow, recallWindow, shareLink } from "./site.js?v=20261129b";
-import { exportButtons } from "./export.js?v=20261130";
+import { exportComparison } from "./compare-image.js";
 
 /*
  * Compare: two players of one position.
@@ -611,7 +625,7 @@ function render(){
   if(per!=="all" && formState==="none") per="all";
   renderSlots();
   const players=playersNow();
-  document.querySelectorAll(".player-key").forEach(key=>{ key.innerHTML=players.length===2 ? players.map(p=>`<div>${playerName(p)}</div>`).join("") : ""; });
+  setExportButtons(players.length===2);
   paintWin();
   syncUrl();
   for(const [sel,key,val] of [["#posSeg","pos",String(pos)],["#perSeg","per",per],["#scaleSeg","scale",scale],["#fvSeg","fv",fv],["#rotBySeg","by",rotBy]])
@@ -682,8 +696,7 @@ function renderXp(players){
 
 // Cumulative expected points: one axis, thin lines, names at the line ends,
 // a legend, and a crosshair that reads out every player at the gameweek under it.
-function drawChart(players,gws){
-  const fig=$("#xpChart");
+function drawChart(players,gws,fig=$("#xpChart")){
   const W=Math.min(fig.clientWidth||640,900), H=220, L=34, R=W<520?14:118, T=12, B=26;
   const series=players.map(p=>{ let c=0; return {p, pts:gws.map(g=>(c+=xpAt(p,g)||0))}; });
   const max=Math.max(1,...series.flatMap(s=>s.pts));
@@ -784,8 +797,8 @@ function renderFixtures(players){
       + `<i class="mb" style="--w:${Math.round(goodClamped(fv,v,"proj")*100)}%"></i></span>`; };
   const avgOf=p=>{ const v=gws.flatMap(g=>fixturesIn(p,g).map(f=>M.rate(fv,p.t,f,"proj"))); return v.length?v.reduce((a,x)=>a+x,0)/v.length:null; };
   const avgTile=avg=>avg==null?"–":`<span class="cell b${FDR_BAND(fv,avg)}" title="Average a game across the range"><span class="o">AVG</span><span class="v">${formatVal(fv,avg,"proj")}</span><i class="mb" style="--w:${Math.round(goodClamped(fv,avg,"proj")*100)}%"></i></span>`;
-  $("#fxTable").innerHTML=`<caption class="vh">Fixtures for each player</caption><thead><tr><th class="lft" scope="col">GW</th>`
-      + players.map(p=>`<th scope="col">${playerName(p)}</th>`).join("") + `</tr></thead><tbody>`
+  $("#fxTable").innerHTML=`<caption class="vh">Fixtures for each player</caption><thead><tr><th class="lft" scope="col"><span class="vh">Gameweek</span></th>`
+      + players.map(p=>`<th scope="col"><span class="vh">${esc(p.n)}</span></th>`).join("") + `</tr></thead><tbody>`
       + gws.map((g,j)=>`<tr><th class="lft" scope="row">GW${g}${g===M.nextGw?'<span class="nxt">next</span>':""}</th>`
         + players.map((p,i)=>{ const list=fixturesIn(p,g), xp=h.has(g)?xpAt(p,g):null;
             if(!list.length) return `<td class="fx"><span class="cell plain blank" title="GW${g}: no game"><span class="o">&mdash;<small>no game</small></span></span></td>`;
@@ -1043,33 +1056,32 @@ $("#copyLink").addEventListener("click",e=>{
   const u=new URL(location.href); u.searchParams.set("from",gwFrom); u.searchParams.set("to",gwTo);
   shareLink(u.href,e.currentTarget);});
 
-/* The comparison as an image: the statistics as shown (period, scale, the
-   better figure in green) and expected points gameweek by gameweek over the
-   range. Stacked in portrait, side by side in landscape. */
-exportButtons($("#exportBtns"),format=>{
-  const players=playersNow(); if(players.length<2) return null;
-  const colOf=p=>({label:p.n, colour:colourOf(p.i),
-    sub:`${teamOf(p).short.toUpperCase()} · ${money(p.c)}${scale==="p90"?` · ${per==="all"?p.min:formRow(p,per).min} min`:""}`});
-  const statRows=histRows(players).flatMap(([,rows])=>rows).map(r=>({label:r.lab.replace(/&rsquo;/g,"’").replace("Defensive contributions","DefCon"), cells:r.shown.map((s,i)=>({text:s, best:r.win[i]}))}));
-  const gws=xpGws().slice(0, format==="portrait"?6:8);
-  const r1=x=>Math.round(x*10)/10;
-  const bestOf=vs=>{ const r=vs.map(v=>v==null?null:r1(v)), real=r.filter(v=>v!=null), m=Math.max(...real); return r.map(v=>v!=null&&v===m&&!real.every(x=>x===m)); };
-  const xpRows=gws.map(g=>{ const vs=players.map(p=>xpAt(p,g)), b=bestOf(vs);
-    return {label:`GW${g}`, sub:dayMonth((D.deadlines||[])[g-1]),
-      cells:vs.map((v,i)=>({text:v==null?"–":v.toFixed(1), sub:oppText(players[i],g).replace(/ \+ /g,"+"), best:b[i]}))}; });
-  if(gws.length){ const tots=players.map(p=>gws.reduce((a,g)=>a+(xpAt(p,g)||0),0)), bt=bestOf(tots);
-    xpRows.push({label:"Total", sub:`GW${gws[0]}–GW${gws[gws.length-1]}`, cells:tots.map((v,i)=>({text:v.toFixed(1), best:bt[i]}))}); }
-  const pername = per==="all" ? (scale==="p90"?"Season, per 90":"Season statistics") : `Last ${per} gameweeks${scale==="p90"?", per 90":""}`;
-  return {
-    title:players.map(p=>p.n).join(" v "),
-    subtitle:`${POSNAME[pos]} · ${pername.toLowerCase()} and projected points · ${D.season}`,
-    tables:[
-      {heading:pername, corner:"Statistic", columns:players.map(colOf), rows:statRows},
-      ...(gws.length?[{heading:"Expected points by gameweek", corner:"Gameweek", columns:players.map(colOf), rows:xpRows}]:[]),
-    ],
-    note:"Green: the better figure. Expected points are projections from our model, not results.",
-    filename:`fdb-compare-${players.map(p=>p.i).join("-")}`,
-  };
+/* Export the same comparison cards the user has on screen. */
+const exportGroup=$("#exportBtns");
+let exporting=false;
+function setExportButtons(ready){
+  for(const button of exportGroup.querySelectorAll("button")) button.disabled=exporting||!ready;
+}
+exportGroup.addEventListener("click",async event=>{
+  const button=event.target.closest("button[data-format]"), players=playersNow();
+  if(!button||exporting||players.length!==2) return;
+  const status=$("#exportStatus");
+  const gws=xpGws();
+  exporting=true;
+  setExportButtons(false);
+  status.textContent="Preparing image…";
+  try{
+    await exportComparison(button.dataset.format, players.map(p=>p.i), fig=>{
+      if(fig.querySelector("svg")) drawChart(players,gws,fig);
+    });
+    status.textContent="";
+  }catch(error){
+    console.error("Comparison image export failed",error);
+    status.textContent="Could not save the image. Please try again.";
+  }finally{
+    exporting=false;
+    setExportButtons(playersNow().length===2);
+  }
 });
 
 /* --------------------------------- boot ---------------------------------- */

@@ -215,12 +215,16 @@ export async function renderImage(o) {
 }
 
 export async function exportImage(o) {
-  const c = await renderImage(o);
-  const blob = await new Promise(r => c.toBlob(r, "image/png"));
-  if (!blob) return;
+  const canvas = await renderImage(o);
+  await downloadPng(canvas, (o.filename || "fantasydatabase") + `-${o.format}.png`);
+}
+
+export async function downloadPng(canvas, filename) {
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+  if (!blob) throw new Error("Could not encode PNG");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = (o.filename || "fantasydatabase") + `-${o.format}.png`;
+  a.download = filename;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
