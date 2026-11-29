@@ -124,10 +124,12 @@ export function watchlist() {
     return new Set(Array.isArray(a) ? a.filter(Number.isInteger) : []);
   } catch (e) { return new Set(); }
 }
+export const WATCH_MAX = 200;
 export function toggleWatch(id) {
   const s = watchlist();
-  if (s.has(id)) s.delete(id); else s.add(id);
-  try { localStorage.setItem(WATCH_KEY, JSON.stringify([...s].slice(0, 200))); } catch (e) {}
+  if (s.has(id)) s.delete(id);
+  else if (s.size < WATCH_MAX) s.add(id);
+  try { localStorage.setItem(WATCH_KEY, JSON.stringify([...s])); } catch (e) {}
   return s.has(id);
 }
 

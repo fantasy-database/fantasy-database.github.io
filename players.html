@@ -175,7 +175,9 @@
     .mast,.bar,.filters,.card,.note,.key{margin-left:12px;margin-right:12px}
     .seg .lng{display:none} .seg .sht{display:inline}
     .bar .tools{margin-left:0}
-    .colbox{left:0;right:auto}
+    /* on a phone the column list opens in the filter panel, full width */
+    .colpick[open]{flex-basis:100%}
+    .colbox{position:static;width:auto;max-height:none;margin-top:6px;box-shadow:0 0 0 1px var(--border)}
     .bar{gap:8px 12px}
     thead th.lft, tbody td.lft{width:164px;min-width:164px;max-width:164px}
     td.lft .wn{font-size:12.5px}
@@ -579,7 +581,7 @@ function render(){
     const flag = p.st==="a" ? ""
       : `<span class="flag ${p.st==="d"?"doubt":"out"}" title="${esc(p.news||"")}">`
         + `${p.st==="d"?(p.cop??"?")+"%":"OUT"}<span class="vh"> ${p.st==="d"?"chance of playing":"unavailable"}</span></span>`;
-    const star = WATCH.has(p.i) ? `<span class="star" title="On your watchlist" aria-label="On your watchlist">&#9733;</span>` : "";
+    const star = WATCH.has(p.i) ? `<span class="star" role="img" title="On your watchlist" aria-label="On your watchlist">&#9733;</span>` : "";
     return `<tr>
       <td class="lft"><span class="who"><span class="rk">${i+1}</span>${headshot(p,t.short,26)}`
       + `<span class="wt"><button type="button" class="wn" data-pl="${p.i}" title="${esc(p.n)} · ${esc(t.name)}: compare, plan or watch">${esc(p.n)}</button>`
@@ -636,7 +638,9 @@ $("#scaleSeg").addEventListener("click",e=>{const b=e.target.closest("button");i
 $("#xnSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   XN=+b.dataset.xn; buildXpCols(); paintSegs(); keepSort(); render();});
 ["#q","#minc","#maxc","#minm","#avail","#watchOnly"].forEach(s=>$(s).addEventListener("input",()=>{SHOWALL=false;render();}));
-$("#showAll").addEventListener("click",()=>{SHOWALL=true;render();});
+// The button goes once everyone is drawn, so focus moves to the first new row.
+$("#showAll").addEventListener("click",()=>{SHOWALL=true;render();
+  const next=$(`#rows tr:nth-child(${LIMIT+1}) button.wn`); if(next) next.focus();});
 $("#colBox").addEventListener("change",e=>{const c=e.target.closest("input[data-col]"); if(!c) return;
   if(c.checked) HIDE[VIEW].delete(c.dataset.col); else HIDE[VIEW].add(c.dataset.col);
   saveHide(); keepSort(); render();});
@@ -671,7 +675,10 @@ $("#minm").addEventListener("input",()=>{minmTouched=true;});
  * so nothing depends on hover. */
 const pop=$("#pop");
 let popFrom=null;
-function closePop(){ if(pop.hidden) return; pop.hidden=true; if(popFrom&&document.contains(popFrom)) popFrom.focus(); popFrom=null; }
+// Focus goes back to the name only when the panel is closed on purpose (Esc
+// or the close button); a click elsewhere leaves focus where it was clicked.
+function closePop(refocus){ if(pop.hidden) return; pop.hidden=true;
+  if(refocus&&popFrom&&document.contains(popFrom)) popFrom.focus(); popFrom=null; }
 function openPop(btn,id){
   const p=DATA.players.find(x=>x.i===id); if(!p) return;
   const t=DATA.teams[p.t]||{name:"?",short:"?"};
@@ -706,14 +713,16 @@ $("#popAct").addEventListener("click",e=>{
   b.setAttribute("aria-pressed",on); b.textContent=on?"Remove from watchlist":"Add to watchlist";
   // the star in the row follows without redrawing the table under the panel
   const cellWc=$(`#rows button[data-pl="${id}"]`)?.closest(".wt")?.querySelector(".wc");
-  if(cellWc){ const s=cellWc.querySelector(".star"); if(on&&!s) cellWc.insertAdjacentHTML("beforeend",'<span class="star" title="On your watchlist" aria-label="On your watchlist">&#9733;</span>'); if(!on&&s) s.remove(); }
+  if(cellWc){ const s=cellWc.querySelector(".star"); if(on&&!s) cellWc.insertAdjacentHTML("beforeend",'<span class="star" role="img" title="On your watchlist" aria-label="On your watchlist">&#9733;</span>'); if(!on&&s) s.remove(); }
   $("#wcount").textContent = WATCH.size ? `(${WATCH.size})` : "";
 });
-$("#popx").addEventListener("click",closePop);
+$("#popx").addEventListener("click",()=>closePop(true));
 document.addEventListener("click",e=>{
   if(!pop.hidden && !e.target.closest(".pop") && !e.target.closest("[data-fit],[data-pl]")) closePop();});
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") closePop(); });
-window.addEventListener("resize",()=>{ if(!pop.hidden){ pop.hidden=true; popFrom=null; } });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closePop(true); });
+// A phone's toolbar sliding away changes only the height: keep the panel then.
+let lastW=innerWidth;
+window.addEventListener("resize",()=>{ if(innerWidth!==lastW){ lastW=innerWidth; if(!pop.hidden){ pop.hidden=true; popFrom=null; } } });
 
 /* Understat is down: update.py fills npxg/xa/npg from FPL's Opta figures,
  * which include penalties. Say so, and label the columns for what they are. */

@@ -458,8 +458,13 @@ for (const page of ["index.html", "planner.html", "compare.html"]) {
 test("a team with two games in a priced week is left to the model", () => {
   const fx = [[5, 1, 2, 3, 3], [5, 3, 4, 3, 3], [5, 1, 3, 3, 3], [6, 1, 2, 3, 3]];
   const mk = { 5: { 1: 2.5, 2: 0.9, 3: 1.4, 4: 1.1 }, 6: { 1: 2.0 } };
+  // GW5: 1 plays twice (v 2, v 3) and so does 3 (v 4, v 1). Every side
+  // either doubles or faces a side that does, so GW5 is all model. GW6 is
+  // an ordinary week and keeps its price.
   const out = M.singleGameMarket(mk, fx);
-  assert.deepEqual(out, { 5: { 2: 0.9, 4: 1.1 }, 6: { 1: 2.0 } });
+  assert.deepEqual(out, { 6: { 1: 2.0 } });
+  const fx2 = [[5, 1, 2], [5, 1, 3], [5, 4, 5]];
+  assert.deepEqual(M.singleGameMarket({ 5: { 1: 2, 2: 1, 3: 1, 4: 1.3, 5: 0.8 } }, fx2), { 5: { 4: 1.3, 5: 0.8 } });
   assert.equal(M.singleGameMarket(null, fx), null);
   assert.equal(M.singleGameMarket({ 5: { 1: 2 } }, [[5, 1, 2], [5, 1, 3]]), null);
 });

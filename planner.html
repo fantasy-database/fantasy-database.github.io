@@ -233,7 +233,7 @@
   .idhelp ol{margin:8px 0 0;padding-left:20px} .idhelp li{margin:3px 0}
   .idhelp p{margin:6px 0 0}
   .idhelp b,.idhelp code b{color:var(--ink)}
-  .idhelp code{font-family:"Roboto Mono",monospace;font-size:11.5px;background:var(--surface-2);padding:1px 4px;border-radius:4px}
+  .idhelp code{overflow-wrap:anywhere;font-family:"Roboto Mono",monospace;font-size:11.5px;background:var(--surface-2);padding:1px 4px;border-radius:4px}
   .wonly{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
   .selbar a.lnk{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;padding:7px 4px}
   .selbar a.lnk:hover{text-decoration:underline}
@@ -550,8 +550,8 @@
 
 <script type="module" id="app">
 import { DEFAULT_RULES, sellPrice, validateSquad, validateXI, chipAvailable,
-         simulate, ftFromHistory, chipsFromHistory, purchasePrices, priceInWeek } from "./planner.js?v=20261129";
-import { fromData, marketByTeamId, goodClamped, bandOf } from "./model.js?v=20261129";
+         simulate, ftFromHistory, chipsFromHistory, purchasePrices, priceInWeek } from "./planner.js?v=20261130";
+import { fromData, marketByTeamId, goodClamped, bandOf } from "./model.js?v=20261130";
 import { crest, esc, getJSON, stamp, failHtml, watchlist } from "./site.js?v=20261129b";
 import { exportButtons, MAXCOLS } from "./export.js?v=20261129";
 const POSNAME={1:"GK",2:"DEF",3:"MID",4:"FWD"};
@@ -593,7 +593,7 @@ function shirt(short,keeper){
   if(!code) return kit(short);
   const f=`shirt_${code}${keeper?"_1":""}`;
   return `<img class="kit shirt" src="${SHIRTS}${f}-110.png" srcset="${SHIRTS}${f}-220.png 2x" alt="" `
-    + `width="110" height="145" loading="lazy" decoding="async" `
+    + `width="110" height="145" loading="lazy" decoding="async" referrerpolicy="no-referrer" `
     + `onerror="this.insertAdjacentHTML('afterend',this.dataset.fb);this.remove()" data-fb="${esc(kit(short))}">`;
 }
 const SAVE_KEY="fdb-squad-v1";
@@ -1278,7 +1278,7 @@ function renderTimeline(){
   let cum=0, cumBase=0;
   const cols=R.map((w,i)=>{ cum+=w.points.total; cumBase+=BASE_R[i].points.total; return {w, cum, diff:cum-cumBase}; });
   const head=`<thead><tr><th scope="col">Gameweek</th>${cols.map(({w})=>`<th scope="col" class="${w.gw===active?"on":""}">`
-    + `<button type="button" data-goto="${w.gw}" aria-label="Show gameweek ${w.gw} on the pitch"${w.gw===active?' aria-current="true"':""}>GW${w.gw}<small>${esc(dayMonthShort(w.gw))}</small></button></th>`).join("")}</tr></thead>`;
+    + `<button type="button" data-goto="${w.gw}" title="Show gameweek ${w.gw} on the pitch"${w.gw===active?' aria-current="true"':""}>GW${w.gw}<small>${esc(dayMonthShort(w.gw))}</small><span class="vh"> (show on the pitch)</span></button></th>`).join("")}</tr></thead>`;
   const row=(label,cell,cls="")=>`<tr class="${cls}"><th scope="row">${label}</th>${cols.map(c=>cell(c)).join("")}</tr>`;
   const on=c=>c.w.gw===active?" on":"";
   const body=[
@@ -1307,8 +1307,14 @@ const dayMonthShort=gw=>{ const iso=DEADLINES[gw-1]; if(!iso) return ""; const [
    or until the new man is sold again. Before captaincy and bench choices, so
    it is the swap itself, not the whole week. */
 function transferGain(gw,t){
+  // The chip actually played that week (an illegal one is not applied).
+  const chipAt=g=>(resultFor(g)||{}).chip;
   let end=PLAN_GWS[PLAN_GWS.length-1];
-  for(const g of PLAN_GWS) if(g>gw && (curWeeks()[g]?.transfers||[]).some(x=>x.out===t.in)){ end=g-1; break; }
+  // A Free Hit squad lasts one week, so a Free Hit signing gains for that week only.
+  if(chipAt(gw)==="freehit") end=gw;
+  // Otherwise until the plan ends or he is sold again -- but a "sale" in a
+  // later Free Hit week is undone the week after, so it does not end it.
+  else for(const g of PLAN_GWS) if(g>gw && chipAt(g)!=="freehit" && (curWeeks()[g]?.transfers||[]).some(x=>x.out===t.in)){ end=g-1; break; }
   let d=0;
   for(const g of PLAN_GWS) if(g>=gw && g<=end) d+=(xpAt(t.in,g)||0)-(xpAt(t.out,g)||0);
   return {d, end};
@@ -1877,8 +1883,10 @@ async function fetchPaid(id,seq,h){
 
 $("#loadTeam").addEventListener("click",async()=>{
   // The ID, or the whole address of a Points page with the ID in it.
+  // Failing that, a lone run of digits in whatever was typed ("ID 1234567").
   const raw=$("#teamId").value.trim(), m=raw.match(/entry\/(\d{1,10})(?:\/|$)/);
-  const id=m ? m[1] : raw;
+  const runs=raw.match(/\d+/g)||[];
+  const id=m ? m[1] : runs.length===1 && runs[0].length<=10 ? runs[0] : raw;
   if(!/^\d{1,10}$/.test(id))
     return msg("That is not a team ID. It is the number after entry/ in the address of your FPL Points page; open \u201cWhere is my team ID?\u201d for help.","err");
   $("#teamId").value=id;
@@ -1970,7 +1978,9 @@ Promise.all([getJSON("data.json"), getJSON("players.json"),
   render();
   if(f){
     const m=$("#pickMsg"); m.hidden=false; m.className="pickmsg go";
-    m.innerHTML = planMode()
+    const mine = squad.some(x=>x.i===f.i);
+    m.innerHTML = mine ? `<b>${esc(f.n)}</b> is already in your squad.`
+      : planMode()
       ? `To bring in <b>${esc(f.n)}</b>, click the player he would replace on the pitch, then <b>Transfer out</b>.`
       : squad.length<15 ? `Load your team above, or click <b>${esc(f.n)}</b> in the list to add him to the squad you are building.`
       : `Click <b>${esc(f.n)}</b> in the list to add him.`;

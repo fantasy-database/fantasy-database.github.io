@@ -351,7 +351,7 @@
   </section>
 
   <p class="foot">Team ratings start from <a href="https://understat.com/" rel="noopener">Understat</a> xG (2025/26 and 2026/27),
-    leaned toward <a href="https://elevenify.com/" rel="noopener">Elevenify</a>&rsquo;s projections and the bookmakers&rsquo; odds.<span id="xgAsOf"></span>
+    leaned towards <a href="https://elevenify.com/" rel="noopener">Elevenify</a>&rsquo;s projections and the bookmakers&rsquo; odds.<span id="xgAsOf"></span>
     Fixtures from the Fantasy Premier League API. The data is a snapshot, rebuilt several times a day, not live; the time of the last rebuild is at the top of the page.
     <a href="/methodology">How the model works</a>.</p>
 
@@ -361,7 +361,7 @@
 <script type="module" id="app">
 import { fromData, marketByTeamId, rotate,
          good as goodness, goodClamped, bandOf, bandLabels,
-         formatVal } from "./model.js?v=20261129";
+         formatVal } from "./model.js?v=20261130";
 import { ribbon } from "./ribbon.js?v=20261129";
 import { crest, esc, getJSON, stamp, failHtml, dayMonth, ageHours,
          rememberWindow, recallWindow, shareLink } from "./site.js?v=20261129b";
@@ -558,11 +558,16 @@ function render(){
    * expected clean sheets (the chances added up), not a percentage. This used
    * to keep only the second game of a double, which undersold every one. */
   const ids=Object.keys(TEAMS);
+  // In Fixtures, a goal difference rates how good a game is, not how many
+  // points it brings, so a double is its average game there: two hard games
+  // must not add up to "worse" than one. Attack and Defence add both games.
   const unit=v=>SIDE==="def" ? v/100 : v;
   const series={};
   ids.forEach(id=>{ series[id]=gws.map(g=>{
     const vs=data[id].fx.map((f,j)=>f.gw===g ? data[id][SIDE+"Raw"][j] : null).filter(v=>v!==null);
-    return vs.length ? vs.reduce((a,v)=>a+unit(v),0) : null; }); });
+    if(!vs.length) return null;
+    const t=vs.reduce((a,v)=>a+unit(v),0);
+    return SIDE==="fix" ? t/vs.length : t; }); });
   paintPairPicker();
   renderMyPair(series,data,gws,from,to);
   renderMatches();
@@ -788,12 +793,13 @@ function renderMyPair(series,data,gws,from,to){
              : `<span>${code(better===A?B:A)} only covers ${code(better)}&rsquo;s blank weeks</span>`)
     + `</p>`;
 
+  const dbl = SIDE==="fix" && pick.some(x=>data[A].fx.filter(f=>f.gw===x.gw).length>1 || data[B].fx.filter(f=>f.gw===x.gw).length>1);
   out.innerHTML=`<div class="pair">
     <div class="pairhead"><span class="pairname">${code(A)}<s>/</s>${code(B)}<em>${esc(TEAMS[A][0])} and ${esc(TEAMS[B][0])}</em></span>
       <span class="pairmeta">${U.noun}, GW${from}–${to}</span></div>
     <div class="pairstrip">${strip}</div>
     ${verdict}
-    <p class="rotwhen">${when}</p></div>`;
+    <p class="rotwhen">${when}</p>${dbl?`<p class="rotwhen">A double gameweek counts as one average game in this view. Attack and Defence add both games up.</p>`:""}</div>`;
 }
 
 /* ---- the gameweek ribbon ------------------------------------------------

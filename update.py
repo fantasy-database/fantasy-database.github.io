@@ -304,9 +304,19 @@ def market_step(teams, fixtures, next_gw, hfac, data, prev_m, fetch_priced):
             for tid in (f[1], f[2]):
                 k = (str(f[0]), str(tid))
                 games[k] = games.get(k, 0) + 1
+        # ...and so is the side it plays, whose only game that round is the
+        # ambiguous one -- the same rule expected_points() applies per fixture.
+        doubled = {k for k, n in games.items() if n > 1}
+        facing = set()
+        for f in fixtures:
+            g, h, a = str(f[0]), str(f[1]), str(f[2])
+            if (g, h) in doubled:
+                facing.add((g, a))
+            if (g, a) in doubled:
+                facing.add((g, h))
         for gw in list(by_gw):
             for short, tid in id_by_short.items():
-                if games.get((gw, str(tid)), 0) > 1:
+                if (gw, str(tid)) in doubled or (gw, str(tid)) in facing:
                     by_gw[gw].pop(short, None)
             if not by_gw[gw]:
                 del by_gw[gw]
