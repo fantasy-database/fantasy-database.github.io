@@ -234,20 +234,7 @@
     #xpTable th.lft[title]{white-space:normal;overflow-wrap:anywhere}
     #fxTable .nxt,#xpTable .nxt{display:block;width:max-content;margin:3px 0 0}
   }
-  /* ---- image downloads: the same cards, without page navigation ---- */
   #exportStatus:empty{display:none}
-  .compare-image{position:absolute;top:0;left:-10000px;width:540px;padding:18px;
-    background:var(--ground);pointer-events:none}
-  .compare-image.landscape{width:1600px}
-  .compare-image .brand{gap:9px}
-  .compare-image .brand .mark{height:34px}
-  .compare-image .brand .word{font-size:29px}
-  .compare-image .card,.compare-image .rot,.compare-image .compare-panel,.compare-image .note{margin-inline:0}
-  .compare-image .sumlist{grid-template-columns:1fr}
-  .compare-image td.fx.best .cell,.compare-image .key .bestkey{box-shadow:none;border:1px solid var(--accent)}
-  .compare-image #xpTable th.lft[title]{overflow-wrap:normal}
-  .compare-image .image-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-  .compare-image #rotOut .pairstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));overflow:visible}
 
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -426,7 +413,7 @@ import { fromData, marketByTeamId, rotate,
 import { ribbon } from "./ribbon.js?v=20261129";
 import { crest, headshot, esc, getJSON, stamp, failHtml, dayMonth,
          rememberWindow, recallWindow, shareLink } from "./site.js?v=20261129b";
-import { exportComparison } from "./compare-image.js";
+import { exportComparison } from "./compare-image.js?v=2";
 
 /*
  * Compare: two players of one position.
@@ -696,7 +683,8 @@ function renderXp(players){
 
 // Cumulative expected points: one axis, thin lines, names at the line ends,
 // a legend, and a crosshair that reads out every player at the gameweek under it.
-function drawChart(players,gws,fig=$("#xpChart")){
+function drawChart(players,gws){
+  const fig=$("#xpChart");
   const W=Math.min(fig.clientWidth||640,900), H=220, L=34, R=W<520?14:118, T=12, B=26;
   const series=players.map(p=>{ let c=0; return {p, pts:gws.map(g=>(c+=xpAt(p,g)||0))}; });
   const max=Math.max(1,...series.flatMap(s=>s.pts));
@@ -1056,7 +1044,35 @@ $("#copyLink").addEventListener("click",e=>{
   const u=new URL(location.href); u.searchParams.set("from",gwFrom); u.searchParams.set("to",gwTo);
   shareLink(u.href,e.currentTarget);});
 
-/* Export the same comparison cards the user has on screen. */
+/* A shareable selection of stats from the current comparison. */
+function comparisonImageData(players){
+  const gws=xpGws();
+  const projected=players.map(p=>xpStats(p,gws));
+  const xp=projected.map(s=>s?.tot.toFixed(1));
+  const roleStat={1:"sv",2:"cs",3:"xgi",4:"xgi"}[pos];
+  const historical=histRows(players).flatMap(([,rows])=>rows);
+  const stats=["pts",roleStat].flatMap(key=>{
+    const row=historical.find(r=>r.key===key);
+    return row ? [{label:row.lab,values:row.shown,best:row.win}] : [];
+  });
+  if(projected.some(s=>s?.xmin!=null)){
+    stats.push({label:"Projected mins / GW",values:projected.map(s=>s?.xmin?.toFixed(0)??"–")});
+  }
+  stats.push({label:"Ownership",values:players.map(p=>statFmt("own",p.own,p))});
+
+  const fixtures=[];
+  for(let gw=M.nextGw;gw<=Math.min(38,M.nextGw+4);gw++){
+    fixtures.push({label:`GW${gw}`,values:players.map(p=>oppText(p,gw).replace(/^blank$/,"No fixture"))});
+  }
+  return {
+    players:players.map((p,i)=>({id:p.i,name:p.n,club:teamOf(p).short.toUpperCase(),price:money(p.c),
+      colour:SERIES[i],xp:xp[i]??"–",best:xp.every(v=>v!=null)&&Number(xp[i])>Number(xp[1-i])})),
+    projection:gws.length?`xP · ${rangeText(gws)}`:"xP unavailable",
+    period:per==="all"?`Season · ${D.season}`:`Last ${per} completed gameweeks`,
+    stats,fixtures,
+  };
+}
+
 const exportGroup=$("#exportBtns");
 let exporting=false;
 function setExportButtons(ready){
@@ -1066,14 +1082,11 @@ exportGroup.addEventListener("click",async event=>{
   const button=event.target.closest("button[data-format]"), players=playersNow();
   if(!button||exporting||players.length!==2) return;
   const status=$("#exportStatus");
-  const gws=xpGws();
   exporting=true;
   setExportButtons(false);
   status.textContent="Preparing image…";
   try{
-    await exportComparison(button.dataset.format, players.map(p=>p.i), fig=>{
-      if(fig.querySelector("svg")) drawChart(players,gws,fig);
-    });
+    await exportComparison(button.dataset.format, comparisonImageData(players));
     status.textContent="";
   }catch(error){
     console.error("Comparison image export failed",error);
