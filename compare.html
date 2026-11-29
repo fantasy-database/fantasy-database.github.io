@@ -47,7 +47,7 @@
   .slot[data-replacing]{box-shadow:inset 0 0 0 2px var(--k)}
   .slot .sw{position:absolute;top:8px;left:8px;width:10px;height:10px;border-radius:2px;background:var(--k)}
   .slot .hs.big{margin-bottom:4px}
-  .slot .nm{color:var(--k);font-weight:800;font-size:16px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .slot .nm{font-weight:800;font-size:16px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .slot .meta{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;color:var(--muted);min-width:0;max-width:100%}
   .slot .meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .slot .meta b{font-family:"Roboto Mono",monospace;color:var(--ink);font-weight:600}
@@ -66,7 +66,7 @@
   .slot.add[data-replacing]{box-shadow:inset 0 0 0 2px var(--k)}
   .player-key{padding:8px 14px;border-bottom:1px solid var(--border);text-align:center}
   .player-key:empty{display:none}
-  .player-name{display:inline-flex;align-items:center;gap:6px;color:var(--k);font:700 14px Barlow,Arial,sans-serif;letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere}
+  .player-name{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font:700 14px Barlow,Arial,sans-serif;letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere}
   .sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);flex:none}
   .search{position:relative;margin-top:10px}
   .search label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
@@ -109,7 +109,6 @@
   /* ---- the summary: plain sentences from the numbers ---- */
   .sumlist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:2px 24px}
   .sumlist li{padding:6px 0 6px 14px;position:relative;font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--border)}
-  .sumlist .summary-player{color:var(--k)}
   .sumlist li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:2px;background:var(--border-strong)}
   .sumlist b{color:var(--ink);font-weight:600}
   .sumlist .n{font-family:"Roboto Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -121,12 +120,13 @@
   .h2h .lab .proj{color:var(--bar)}
   .h2h .side{display:flex;align-items:center;gap:8px;min-width:0}
   .h2h .side.r{flex-direction:row-reverse}
-  .h2h .v{font:500 14px "Roboto Mono",monospace;font-variant-numeric:tabular-nums;color:var(--k);white-space:nowrap}
+  .h2h .v{font:500 14px "Roboto Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
   .h2h .v.na{color:var(--muted)}
-  .h2h .v.win{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .h2h .side.win .v{color:var(--accent);font-weight:700}
   .h2h .b{height:6px;flex:1;min-width:0;display:flex;background:rgba(255,255,255,.04);border-radius:3px}
   .h2h .side.l .b{justify-content:flex-end}
-  .h2h .b i{display:block;height:100%;border-radius:3px;background:var(--k)}
+  .h2h .b i{display:block;height:100%;border-radius:3px;background:var(--b2p)}
+  .h2h .side.win .b i{background:var(--accent)}
   .h2h .b.none{background:none}
   .h2h .grp{grid-column:1/-1;margin-top:12px;font-family:"Roboto Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .h2h .grp:first-child{margin-top:0}
@@ -144,7 +144,7 @@
   tbody th small{display:block;font-family:"Roboto Mono",monospace;font-size:9.5px;font-weight:500;letter-spacing:.04em;opacity:.85}
   tbody td{text-align:right;font-family:"Roboto Mono",monospace;font-size:13px;font-variant-numeric:tabular-nums}
   tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-  td.win{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  #xpTable td.win{color:var(--accent);font-weight:700}
   td.dim{color:var(--muted)}
   th.lft{text-align:left}
   td:nth-child(2),td:nth-child(3){text-align:center}
@@ -164,10 +164,6 @@
   .chart .tip b{font-family:"Roboto Mono",monospace;font-variant-numeric:tabular-nums}
   .subhead{margin:14px 0 6px;font-family:"Roboto Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   #xpTable td .opp,#fxTable .fxp{display:block;font-size:9.5px;color:var(--muted);margin-top:1px;font-weight:500}
-  #xpTable td .opp.dgw{color:var(--accent)}
-  #xpTable td[data-player],#fxTable .fxp{color:var(--k)}
-  #xpTable td[data-player].dim{color:var(--muted)}
-  #xpTable td.up{color:var(--accent)} #xpTable td.down{color:#FF8AA3}
 
   /* ---- fixtures ---- */
   td.fx{padding:3px;vertical-align:top}
@@ -399,7 +395,7 @@
     <div id="rotOut" aria-live="polite"></div>
   </section>
 
-  <p class="note" id="foot">An underline marks the better figure in the comparison bars and expected-points table. Ties are unmarked. Lower is better for price. Goals conceded and xG conceded are only judged per 90, since a season total mostly reflects minutes played. Ownership and bookings are shown without a winner.</p>
+  <p class="note" id="foot">Green marks the better figure in the comparison bars and expected-points table. Ties are unmarked. Lower is better for price. Goals conceded and xG conceded are only judged per 90, since a season total mostly reflects minutes played. Ownership and bookings are shown without a winner.</p>
   </main>
 </div>
 
@@ -442,7 +438,8 @@ let rotBy=Q.get("rot")==="xp"?"xp":"fix";
 let picked=[null,null], hi=-1, activeSlot=null;
 let gwFrom=1, gwTo=6;
 const SIDE=["Left","Right"];
-const SERIES=["#CDA0FF","#00FF87"];
+// Muted player colours identify the chart series. Green marks the better figure.
+const SERIES=["#AE9ACD","#86A9BE"];
 const colourOf=id=>SERIES[picked.indexOf(id)];
 const playersNow=()=>picked.map(id=>BYID.get(id)).filter(Boolean);
 const playerName=p=>`<span class="player-name" style="--k:${colourOf(p.i)}"><i class="sw" aria-hidden="true"></i>${esc(p.n)}</span>`;
@@ -636,8 +633,8 @@ function h2hHtml(groups,players){
       const m=Math.max(...r.vals.map(v=>Math.abs(v??0)));
       const w=v=>v==null||!m ? 0 : Math.max(2,Math.round(Math.max(0,v)/m*100));
       return `<div class="lab"><span${r.tip?` title="${esc(r.tip)}"`:""}>${r.lab}${r.sub?`<small${r.proj?' class="proj"':""}>${r.sub}</small>`:""}</span></div>`
-        + players.map((p,i)=>`<div class="side ${i?"r":"l"}" style="--k:${colourOf(p.i)}">`
-          + `<span class="v ${r.vals[i]==null?"na":r.win[i]?"win":""}"><span class="vh">${esc(p.n)} </span>${r.shown[i]}<span class="vh">${r.win[i]?", better":""}</span></span>`
+        + players.map((p,i)=>`<div class="side ${i?"r":"l"}${r.win[i]?" win":""}">`
+          + `<span class="v${r.vals[i]==null?" na":""}"><span class="vh">${esc(p.n)} </span>${r.shown[i]}${r.win[i]?'<span class="vh">, better</span>':""}</span>`
           + `<span class="b${r.neutral?" none":""}" aria-hidden="true">${r.neutral?"":`<i style="width:${w(r.vals[i])}%"></i>`}</span></div>`).join("");
     }).join("")).join("")+`</div>`;
 }
@@ -670,10 +667,10 @@ function renderXp(players){
   $("#xpTable").innerHTML=`<caption class="vh">Expected points by gameweek</caption><thead><tr><th class="lft" scope="col">GW</th>`
       + players.map(p=>`<th scope="col">${playerName(p)}</th>`).join("") + `</tr></thead><tbody>`
       + gws.map((g,j)=>`<tr><th class="lft" scope="row">GW${g}${g===M.nextGw?'<span class="nxt">next</span>':""}</th>`
-        + players.map((p,i)=>{ const v=xpAt(p,g), o=oppText(p,g);
-            return `<td data-player style="--k:${colourOf(p.i)}" class="${o==="blank"?"dim":colBest[j][i]?"win":""}">${v==null?"–":v.toFixed(1)}<span class="opp${o.includes("+")?" dgw":""}">${esc(o)}</span></td>`; }).join("") + `</tr>`).join("")
-      + `<tr><th class="lft" scope="row">Total</th>${players.map((p,i)=>`<td data-player style="--k:${colourOf(p.i)}" class="${totBest[i]?"win":""}"><b>${tot(p).toFixed(1)}</b></td>`).join("")}</tr>`
-      + `<tr><th class="lft" scope="row" title="Right player minus left player">Difference</th><td class="dim">–</td><td class="${dT>0.04?"up":dT<-0.04?"down":"dim"}">${Math.abs(dT)<0.04?"±0.0":sgn(dT)+Math.abs(dT).toFixed(1)}</td></tr></tbody>`;
+        + players.map((p,i)=>{ const v=xpAt(p,g), o=oppText(p,g), best=o!=="blank"&&colBest[j][i];
+            return `<td class="${o==="blank"?"dim":best?"win":""}">${v==null?"–":v.toFixed(1)}${best?'<span class="vh">, better</span>':""}<span class="opp">${esc(o)}</span></td>`; }).join("") + `</tr>`).join("")
+      + `<tr><th class="lft" scope="row">Total</th>${players.map((p,i)=>`<td class="${totBest[i]?"win":""}"><b>${tot(p).toFixed(1)}</b>${totBest[i]?'<span class="vh">, better</span>':""}</td>`).join("")}</tr>`
+      + `<tr><th class="lft" scope="row" title="Right player minus left player">Difference</th><td class="dim">–</td><td>${Math.abs(dT)<0.04?"±0.0":sgn(dT)+Math.abs(dT).toFixed(1)}</td></tr></tbody>`;
 }
 
 // Cumulative expected points: one axis, thin lines, names at the line ends,
@@ -785,7 +782,7 @@ function renderFixtures(players){
       + gws.map((g,j)=>`<tr><th class="lft" scope="row">GW${g}${g===M.nextGw?'<span class="nxt">next</span>':""}</th>`
         + players.map((p,i)=>{ const list=fixturesIn(p,g), xp=h.has(g)?xpAt(p,g):null;
             if(!list.length) return `<td class="fx"><span class="cell plain blank" title="GW${g}: no game"><span class="o">&mdash;<small>no game</small></span></span></td>`;
-            return `<td class="fx${best[j][i]?" best":""}">${list.map(f=>tile(p,f)).join("")}${xp!=null?`<span class="fxp" style="--k:${colourOf(p.i)}">${xp.toFixed(1)} xP</span>`:""}</td>`; }).join("") + `</tr>`).join("")
+            return `<td class="fx${best[j][i]?" best":""}">${list.map(f=>tile(p,f)).join("")}${xp!=null?`<span class="fxp">${xp.toFixed(1)} xP</span>`:""}</td>`; }).join("") + `</tr>`).join("")
       + `<tr><th class="lft" scope="row">Average</th>${players.map(p=>`<td class="fx">${avgTile(avgOf(p))}</td>`).join("")}</tr></tbody>`;
   const labs=bandLabels(fv,"proj")||[];
   const what={fix:"expected goal difference (goals for minus against)",atk:"expected goals for his club",def:"his club&rsquo;s clean-sheet chance"}[fv];
@@ -804,7 +801,7 @@ function renderSummary(players){
   const span = rangeText(gws);
   $("#sumSub").textContent = span ? `over ${span}` : "";
   const S=players.map(p=>xpStats(p,gws));
-  const nm=p=>`<b class="summary-player" style="--k:${colourOf(p.i)}">${esc(p.n)}</b>`;
+  const nm=p=>`<b>${esc(p.n)}</b>`;
   const [A,B]=players, [sa,sb]=S;
   if(sa&&sb){
     const r1=x=>Math.round(x*10)/10, d=r1(sa.tot)-r1(sb.tot), hiP=d>=0?A:B, lo=d>=0?B:A;
