@@ -20,7 +20,9 @@ An expected-goals fixture ticker and player database for Fantasy Premier League.
 
 `update.py` rebuilds `data.json` and `players.json` from the FPL API and Understat.
 A GitHub Action wakes every hour; `cadence.py` decides what each wake-up does.
-The site rebuilds every two hours (hourly in the six before a deadline).
+The site is scheduled to rebuild every two hours (hourly in the six before a deadline).
+GitHub runs scheduled jobs late or skips them when busy, so the real gap is often
+eight to nine hours; pages warn visitors once the data is more than 18 hours old.
 Bookmaker odds, which cost credits, are fetched about every seven hours, plus
 the day before and twice in the last three hours before each deadline. That is
 about 450 of The Odds API's 500 free credits a month; the balance is checked

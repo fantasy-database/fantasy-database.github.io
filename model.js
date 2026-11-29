@@ -390,20 +390,30 @@ export function nextGwFrom(d) {
 /**
  * The bookmakers' prices hold one number per team per gameweek. A team with
  * two games that week (a double gameweek) cannot be described by one number:
- * read for both games, it would count the same price twice. Such a team is
- * left to the model for that week. update.py drops them when it writes
- * market.json; this keeps an older file from doing the damage.
+ * read for both games, it would count the same price twice. So every fixture
+ * involving a team that plays twice is left to the model that week -- the
+ * team itself, and the side it plays, whose clean sheet would otherwise rest
+ * on that ambiguous price. That is the rule the points model uses
+ * (update.py expected_points), so the fixture colours and the projected
+ * points always come from the same source. update.py also drops these when
+ * it writes market.json; this keeps an older file from doing the damage.
  */
 export function singleGameMarket(market, fixtures) {
   if (!market) return null;
-  const games = {};
+  const games = {}, opps = {};
   for (const [gw, h, a] of fixtures || []) {
-    for (const t of [h, a]) { const k = gw + ":" + t; games[k] = (games[k] || 0) + 1; }
+    for (const [t, o] of [[h, a], [a, h]]) {
+      const k = gw + ":" + t;
+      games[k] = (games[k] || 0) + 1;
+      (opps[k] = opps[k] || []).push(o);
+    }
   }
+  const twice = (gw, t) => (games[gw + ":" + t] || 0) > 1;
   const out = {};
   for (const gw in market) {
     const row = {};
-    for (const t in market[gw]) if ((games[gw + ":" + t] || 0) <= 1) row[t] = market[gw][t];
+    for (const t in market[gw])
+      if (!twice(gw, t) && !(opps[gw + ":" + t] || []).some(o => twice(gw, o))) row[t] = market[gw][t];
     if (Object.keys(row).length) out[gw] = row;
   }
   return Object.keys(out).length ? out : null;

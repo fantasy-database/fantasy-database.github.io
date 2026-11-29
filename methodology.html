@@ -151,20 +151,21 @@
         adjusted for the opponents faced. Attack and defence are rated separately because scoring goals and keeping them
         out do not track together.</p>
       <h3>Blending this season with last</h3>
-      <p>Early in a season a few matches say little, so each rating starts from last season and moves toward this one as
+      <p>Early in a season a few matches say little, so each rating starts from last season and moves towards this one as
         matches are played:</p>
       <span class="f">weight on this season = n / (n + k)</span>
-      <p>where <b>n</b> is matches played (<span class="live" data-k="matchesPlayed">12</span> so far). Defence needs more
-        evidence than attack, so it has a larger <b>k</b>: currently <span class="live" data-k="kAtk">24</span> for attack
-        and <span class="live" data-k="kDef">35</span> for defence. The defence value is re-measured each build from how
-        well one half of a side&rsquo;s matches predicts the other half. Promoted sides have no top-flight record, so they
+      <p>where <b>n</b> is matches played (<span class="live" data-k="matchesPlayed">12</span> so far). Attack and defence
+        have their own <b>k</b>: currently <span class="live" data-k="kAtk">24</span> for attack and
+        <span class="live" data-k="kDef">35</span> for defence. The attack value is set by hand, from testing the ratings
+        against the bookmakers&rsquo; prices. The defence value is measured from last season: how well one half of each
+        side&rsquo;s matches predicted the other half. It stays the same all season. Promoted sides have no top-flight record, so they
         start from the average of the fifteen sides promoted in the five seasons to 2025/26 and use k&nbsp;=&nbsp;4.</p>
       <h3>One fixture</h3>
       <span class="f">expected goals = league base × attack × opponent&rsquo;s defence × home factor × penalties × level</span>
       <ul>
-        <li><b>Home factor</b>: <span class="live" data-k="home">1.113</span> for the home side, its inverse for the away side, measured from the season&rsquo;s results.</li>
-        <li><b>Penalties</b>: the ratings use non-penalty xG, so penalties are added back at the league&rsquo;s rate (×<span class="live" data-k="pen">1.061</span>).</li>
-        <li><b>Level</b>: ×<span class="live" data-k="level">0.95</span>. This season&rsquo;s Understat xG ran above what the bookmakers expected in every week tested; this removes that bias.</li>
+        <li><b>Home factor</b>: <span class="live" data-k="home">1.113</span> for the home side, its inverse for the away side, measured from last season&rsquo;s matches.</li>
+        <li><b>Penalties</b>: the ratings use non-penalty xG, so penalties are added back at last season&rsquo;s league-wide rate (×<span class="live" data-k="pen">1.061</span>).</li>
+        <li><b>Level</b>: ×<span class="live" data-k="level">0.95</span>, scaling every projected goal so that the model&rsquo;s average matches the bookmakers&rsquo;. It was fitted against their prices.</li>
       </ul>
 
       <h2 id="market">Bookmakers&rsquo; odds and Elevenify</h2>
@@ -172,8 +173,8 @@
       <ul>
         <li><b>Priced fixtures use the odds directly.</b> Where the bookmakers have priced a round, the expected goals
           implied by their prices replace the model&rsquo;s for that fixture. Those cells carry a small dot on the Fixtures and Compare pages.</li>
-        <li><b>Every rating leans toward outside views.</b> Each side&rsquo;s ratings are blended toward an attack and
-          defence solved from the last six priced rounds (weight mN / (mN + <span class="live" data-k="kMarket">10</span>), at most 6/16), then toward
+        <li><b>Every rating leans towards outside views.</b> Each side&rsquo;s ratings are blended towards an attack and
+          defence solved from the last six priced rounds (weight mN / (mN + <span class="live" data-k="kMarket">10</span>), at most 6/16), then towards
           Elevenify&rsquo;s projections (weight eN / (eN + <span class="live" data-k="kEleven">20</span>), at most 6/26).
           A typical side ends up roughly half our xG model, a third bookmakers and a fifth Elevenify.</li>
       </ul>
@@ -204,7 +205,7 @@
       <p>For every fixture a player&rsquo;s club plays, the model records whether he started and how long he played. From that it estimates three chances (that he starts, that he reaches 60 minutes, and that he appears at all) and his expected minutes.</p>
       <ul>
         <li><b>Two memories.</b> A short one (each older game worth half the next, so in practice the last two or three) and a long one (each worth 0.98 of the next, so the season, plus last season at a quarter).</li>
-        <li><b>Shrinkage.</b> Each rate is his own record pulled toward a prior: <code>(hits + k × prior) / (chances + k)</code>. The start prior depends on position and price, because price is the best guess there is about a player who has not played yet.</li>
+        <li><b>Shrinkage.</b> Each rate is his own record pulled towards a prior: <code>(hits + k × prior) / (chances + k)</code>. The start prior depends on position and price, because price is the best guess there is about a player who has not played yet.</li>
         <li><b>Horizon.</b> Next week leans on the short memory (80%); six weeks out, it leans on the long one, because a knock or a rested week has usually passed by then.</li>
         <li><b>FPL&rsquo;s news on top.</b> The model knows nothing of injuries or suspensions itself. For the next gameweek, FPL&rsquo;s chance of playing is applied as given. Further ahead, a player with a return date in FPL&rsquo;s news is out until that date and fit from it; one injured or suspended with no date is out until FPL gives one; one who has left the club is out for good.</li>
       </ul>
@@ -225,7 +226,7 @@
           <tr><td>Bonus</td><td>What each goal, assist, clean sheet and 60-minute game has been worth in bonus at his position</td></tr>
         </tbody>
       </table></div>
-      <p>His shares and rates are his own record, weighted toward recent matches, pulled toward a prior that depends on
+      <p>His shares and rates are his own record, weighted towards recent matches, pulled towards a prior that depends on
         position and price, exactly as with minutes. Because the side&rsquo;s expected goals come from the fixture model,
         the projections cannot disagree with the fixture colours.</p>
       <p>In the Planner, a week&rsquo;s expected points are the best eleven (or the players you pick), the captain counted
@@ -235,9 +236,9 @@
 
       <h2 id="doubles">Double and blank gameweeks</h2>
       <ul>
-        <li>A <b>double</b> adds both games, in expected points, in expected goals and in rotation totals; the ticker stacks the two fixtures in one cell.</li>
+        <li>A <b>double</b> adds both games: in expected points, in expected goals, and in the rotation tools&rsquo; Attack, Defence and expected-points totals. The Fixtures (goal difference) view rates how good a game is, not how much it brings, so there a double counts as its average game. The ticker stacks the two fixtures in one cell.</li>
         <li>A <b>blank</b> is zero points and is shown as a blank, never as a zero-rated fixture.</li>
-        <li>The bookmakers&rsquo; prices are one number per team per round, which cannot describe two games, so a team playing twice in a priced round is rated by the model for that round.</li>
+        <li>The bookmakers&rsquo; prices are one number per team per round, which cannot describe two games. So every fixture involving a team that plays twice in a priced round is rated by the model, in the fixture colours and in expected points alike.</li>
         <li>A postponed match with no new date is left out until FPL schedules it.</li>
       </ul>
 
@@ -255,13 +256,14 @@
 
       <h2 id="refresh">Refresh and failures</h2>
       <ul>
-        <li>The data is rebuilt every two hours, and hourly in the six hours before a deadline. The time of the last
-          rebuild is at the top of every page.</li>
+        <li>A rebuild is scheduled every two hours, and hourly in the six hours before a deadline. GitHub, which runs
+          the schedule, often starts these late or skips them, so in practice the data is usually rebuilt every
+          eight to nine hours. The time of the last rebuild is at the top of every page.</li>
         <li>A build that fails its checks (wrong number of teams, fixtures or deadlines, ratings out of range, a
           &ldquo;next gameweek&rdquo; whose deadline has passed) publishes nothing, so the site keeps the last good data.</li>
         <li>If a source is down, the rest still update: without Understat the ratings keep its last xG and the odds and Elevenify
           keep them current; the Players page then labels its xG as FPL&rsquo;s own, penalties included.</li>
-        <li>If the data is more than eight hours old, every page says so under the masthead.</li>
+        <li>If the data is more than 18 hours old, the Fixtures, Players, Compare and Planner pages say so under the masthead.</li>
       </ul>
 
       <h2 id="limits">Limitations</h2>
@@ -279,7 +281,7 @@
 </div>
 
 <script type="module">
-import { getJSON, stamp, dayMonth } from "./site.js?v=20261129";
+import { getJSON, stamp, dayMonth } from "./site.js?v=20261129b";
 // The constants above are read from the live files, so this page cannot fall
 // behind the model it describes. The values in the HTML are only the fallback.
 Promise.all([getJSON("data.json"), getJSON("market.json",{optional:true})]).then(([d,m])=>{
@@ -293,7 +295,7 @@ Promise.all([getJSON("data.json"), getJSON("market.json",{optional:true})]).then
     document.getElementById("scBody").innerHTML=
       `Across <b>${sc.n}</b> team-fixtures, priced on ${dayMonth(m.generated)}: our xG model alone differs from the bookmakers by `
       + `<b>${sc.rmse.toFixed(2)} goals</b> a side (root mean square), with a correlation of <b>${sc.r.toFixed(2)}</b> and an average bias of `
-      + `<b>${sc.bias>=0?"+":"−"}${Math.abs(sc.bias).toFixed(2)}</b>. The ratings as shown on the site, after leaning toward the market, differ by `
+      + `<b>${sc.bias>=0?"+":"−"}${Math.abs(sc.bias).toFixed(2)}</b>. The ratings as shown on the site, after leaning towards the market, differ by `
       + `<b>${sb&&sb.rmse!=null?sb.rmse.toFixed(2):"–"} goals</b>. Source: <code>market.json</code>, rebuilt with each odds update.`;
   }
 }).catch(()=>{});

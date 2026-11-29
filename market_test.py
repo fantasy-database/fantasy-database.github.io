@@ -112,9 +112,14 @@ print("\nmarket_step never stops a build")
 os.environ["ODDS_API_KEY"] = "test"
 FIX = [[int(g), None, None, 0, 0] for g in ROUNDS]           # filled below
 id_of = {s: str(i) for i, s in enumerate(TEAMS)}
-FIX = [[int(g), int(id_of[h]), int(id_of[a]), 3, 3] for g, rows in ROUNDS.items() for h, a, *_ in rows]
 nxt = 9
-priced_now = [{"home": h, "away": a, "home_xg": hx, "away_xg": ax} for h, a, hx, ax in ROUNDS[str(nxt)]]
+# The small league above has one side playing three times in every round,
+# which is fine for solving ratings but not a real calendar. The round being
+# priced here is a real one: three games, every side once.
+ROUND_NOW = [price(h, a) for h, a in (("aaa", "bbb"), ("ccc", "ddd"), ("eee", "fff"))]
+FIX = [[int(g), int(id_of[h]), int(id_of[a]), 3, 3] for g, rows in ROUNDS.items() if g != str(nxt) for h, a, *_ in rows] \
+    + [[nxt, int(id_of[h]), int(id_of[a]), 3, 3] for h, a, *_ in ROUND_NOW]
+priced_now = [{"home": h, "away": a, "home_xg": hx, "away_xg": ax} for h, a, hx, ax in ROUND_NOW]
 prev = {"season": "2026/27", "history": {g: v for g, v in ROUNDS.items() if int(g) < nxt}}
 
 
@@ -127,7 +132,7 @@ t, d = fresh()
 ok, by_gw, rem, hist = U.market_step(t, FIX, nxt, H, d, prev, lambda: (priced_now, "321"))
 check("happy path: odds taken", ok and rem == "321" and set(by_gw) == {str(nxt)})
 check("happy path: this round joins the history, prices to 3 dp",
-      hist[str(nxt)] == [[h, a, round(hx, 3), round(ax, 3)] for h, a, hx, ax in ROUNDS[str(nxt)]])
+      hist[str(nxt)] == [[h, a, round(hx, 3), round(ax, 3)] for h, a, hx, ax in ROUND_NOW])
 check("happy path: every team gets market ratings", all("mA" in v and v["mN"] > 0 for v in t.values()))
 check("happy path: kMarket is set", d["fit"].get("kMarket") == U.MARKET_K)
 
@@ -137,7 +142,7 @@ check("happy path: kMarket is set", d["fit"].get("kMarket") == U.MARKET_K)
 # once keeps its price. (This small league already has teams playing twice in
 # some rounds; one more fixture is added to round nxt to be sure.)
 t, d = fresh()
-h0, h1 = ROUNDS[str(nxt)][0][0], ROUNDS[str(nxt)][1][0]
+h0, h1 = ROUND_NOW[0][0], ROUND_NOW[1][0]
 FIX2 = FIX + [[nxt, int(id_of[h0]), int(id_of[h1]), 3, 3]]
 priced2 = priced_now + [{"home": h0, "away": h1, "home_xg": 2.9, "away_xg": 0.2}]
 ok, by_gw, rem, hist = U.market_step(t, FIX2, nxt, H, d, prev, lambda: (priced2, "300"))
@@ -148,10 +153,13 @@ for f in FIX2:
         for tid in (f[1], f[2]):
             plays[TEAMS[tid]] = plays.get(TEAMS[tid], 0) + 1
 twice = {k for k, v in plays.items() if v > 1}
-once = {k for k, v in plays.items() if v == 1}
+facing = {TEAMS[o] for f in FIX2 if f[0] == nxt for t, o in ((f[1], f[2]), (f[2], f[1])) if TEAMS[t] in twice}
+once = {k for k, v in plays.items() if v == 1} - facing
 check("double gameweek: this round really has teams playing twice and once", twice and once, str(plays))
 check("double gameweek: no team playing twice gets a single round price", not (twice & set(row)), str(row))
-check("double gameweek: every team playing once keeps its price", once <= set(row), str(row))
+check("double gameweek: a side facing a team that plays twice is left to the model too",
+      not (facing & set(row)), str(row))
+check("double gameweek: every other team playing once keeps its price", once <= set(row), str(row))
 
 
 def boom():
