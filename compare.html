@@ -3,62 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compare FPL players side by side on the stats that matter for their position, and on the fixtures they are about to face.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231E0021'/><g fill='%2300FF87'><rect x='10' y='42' width='8' height='12' rx='2'/><rect x='22' y='34' width='8' height='20' rx='2'/><rect x='34' y='26' width='8' height='28' rx='2'/><rect x='46' y='16' width='8' height='38' rx='2'/></g></svg>">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1E0021">
-<meta name="apple-mobile-web-app-title" content="Fantasy DB">
-<title>Fantasy DataBase</title>
+<title>FPL Player Comparison Tool – Fantasy DataBase</title>
+<meta name="description" content="Compare FPL players side by side: the statistics that matter for their position, expected points by gameweek, upcoming fixtures and the price difference.">
+<link rel="canonical" href="https://fantasydatabase.app/compare">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fantasy DataBase">
-<meta property="og:title" content="Fantasy DataBase">
-<meta property="og:description" content="Compare FPL players side by side on the stats that matter for their position, and on the fixtures they are about to face.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="FPL Player Comparison Tool – Fantasy DataBase">
+<meta property="og:description" content="Compare FPL players side by side: the statistics that matter for their position, expected points by gameweek, upcoming fixtures and the price difference.">
 <meta property="og:url" content="https://fantasydatabase.app/compare">
-<link rel="canonical" href="https://fantasydatabase.app/compare">
 <meta property="og:image" content="https://fantasydatabase.app/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fantasy DataBase">
+<meta property="og:image:alt" content="Fantasy DataBase — FPL fixture ticker, player database and squad planner">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FDBApp">
+<meta name="twitter:title" content="FPL Player Comparison Tool – Fantasy DataBase">
+<meta name="twitter:description" content="Compare FPL players side by side: the statistics that matter for their position, expected points by gameweek, upcoming fixtures and the price difference.">
+<meta name="apple-mobile-web-app-title" content="Fantasy DB">
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/ui.css?v=20261101d">
+<link rel="stylesheet" href="/ui.css?v=20261129">
 <style>
-  :root{
-    --ground:#1E0021; --surface:#2E0634; --surface-2:#3D0F44;
-    --border:#4B1A52; --border-strong:#663570;
-    --ink:#FFFFFF; --muted:#B9A3BE; --accent:#00FF87; --accent-ink:#1E0021;
-    --good:#05E585; --bad:#FF1751; --warn:#FFC845;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--ground);color:var(--ink);
-    font-family:Barlow,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;
-    -webkit-font-smoothing:antialiased}
-  .wrap{max-width:1220px;margin:0 auto;padding:26px 18px 60px}
-
-  .mast{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 26px;
-    padding-bottom:14px;border-bottom:3px solid var(--accent)}
-  .mast h1{font-weight:800;font-size:clamp(26px,4.4vw,40px);line-height:.98;
-    letter-spacing:-.03em;margin:0}
-  .mast h1 em{font-style:normal;color:var(--accent)}
-  .brand{display:flex;align-items:center;gap:13px}
-  .brand .mark{flex:none;height:clamp(34px,5.4vw,50px);width:auto;display:block}
-  .mast .sect{margin:6px 0 0;font-family:"Roboto Mono",ui-monospace,monospace;
-    font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .eyebrow{font-family:"Roboto Mono",monospace;font-weight:600;font-size:10.5px;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
-  .nav{margin-left:auto;display:flex;gap:8px}
-  .nav a{font-weight:600;font-size:13px;text-decoration:none;color:var(--muted);
-    padding:7px 14px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border)}
-  .nav a[aria-current]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-  .nav{flex-wrap:wrap}
-  .nav a.coffee{color:var(--accent);border-color:var(--accent)}
-  .nav a.coffee:hover{background:var(--accent);color:var(--accent-ink)}
-  .nav a:hover{color:var(--ink)}
-  .nav a[aria-current]:hover{color:var(--accent-ink)}
-
   .bar{display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center;margin-top:18px}
   .seglabel{font-family:"Roboto Mono",monospace;font-size:10px;letter-spacing:.14em;
     text-transform:uppercase;color:var(--muted);margin-right:-10px}
@@ -151,7 +124,7 @@
     vertical-align:-1px;margin-right:5px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
   .flag{display:inline-block;font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px;
     font-family:"Roboto Mono",monospace}
-  .flag.out{background:var(--bad);color:#fff}
+  .flag.out{background:var(--bad-solid);color:#fff}
   thead th em{display:block;font-style:normal;font-family:"Roboto Mono",monospace;
     font-size:9.5px;letter-spacing:.06em;color:var(--muted);margin-top:2px}
   thead th em.thin{color:var(--warn)}
@@ -207,14 +180,50 @@
   .rotwhen{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
   .rotwhen strong{color:var(--ink);font-weight:600}
   .rotnote{margin:10px 0 0;font-size:12px;color:var(--warn)}
+  .bar .tools{margin-left:auto}
+  .ctlrow{display:flex;align-items:center;gap:9px;margin-top:10px}
+  .ctlrow .seglabel{margin-right:0}
+  .pairmeta{font-family:"Roboto Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .rotsum{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+  .rotsum b{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .rotsum .up b{color:var(--accent)}
+  /* a player's colour: the same swatch in the chips, the headers, the table and the chart */
+  .sw{display:inline-block;width:10px;height:3px;border-radius:2px;background:var(--k);vertical-align:middle;flex:none}
+  thead th .sw{display:block;width:100%;height:3px;margin:0 0 8px}
+  thead th em.fit{color:var(--warn)} thead th em.fit.o{color:#FF8AA3}
+  thead th em.pd{color:var(--muted)}
+  .hact{display:block;margin-top:6px;font-family:Barlow,Arial,sans-serif;font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .hact a{color:var(--accent);text-decoration:none} .hact a:hover{text-decoration:underline}
+  .hact .txtbtn{font-size:11.5px;padding:0}
+  .nxt{display:inline-block;margin-left:4px;padding:0 4px;border-radius:3px;background:var(--accent);color:var(--accent-ink);font-size:8.5px;line-height:13px}
+  /* expected points: a chart and its table, side by side when there is room */
+  .xpbody{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 14px 4px}
+  .chart{position:relative;margin:0;min-width:0}
+  .chart svg{display:block;max-width:100%;height:auto;overflow:visible}
+  .chart .gl{stroke:var(--border);stroke-width:1}
+  .chart .ax{fill:var(--muted);font:500 10px "Roboto Mono",monospace}
+  .chart .lab{fill:var(--ink);font:600 11px Barlow,Arial,sans-serif}
+  .chart .xh{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+  .legend2{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px;font-size:12px;color:var(--ink)}
+  .legend2 span,.chart .tip span{display:inline-flex;align-items:center;gap:6px}
+  .legend2 i,.chart .tip i{width:12px;height:3px;border-radius:2px}
+  .chart .tip{position:absolute;top:26px;z-index:5;min-width:140px;background:var(--surface-2);border:1px solid var(--border-strong);
+    border-radius:8px;padding:7px 9px;font-size:12px;display:flex;flex-direction:column;gap:3px;pointer-events:none;box-shadow:var(--shadow)}
+  .chart .tip b{font-family:"Roboto Mono",monospace;font-variant-numeric:tabular-nums}
+  #xpTable td .opp{display:block;font-size:9.5px;color:var(--muted);margin-top:1px}
+  #xpTable td .opp.dgw{color:var(--accent)}
+  #xpTable td.up{color:var(--accent)} #xpTable td.down{color:#FF8AA3}
+  #xpTable .who .sw{width:3px;height:14px}
+  #xpCard .srcnote{margin-top:6px}
 
   @media (max-width:700px){
     .wrap{padding:16px 0 44px}
     .mast,.bar,.pick,.card,.note,.gwctrl,.rot{margin-left:12px;margin-right:12px}
-    .nav{margin-left:0;width:100%}
     th,td{padding:7px 8px}
     th.lft,td.lft{min-width:104px;max-width:104px;box-shadow:6px 0 8px -6px rgba(0,0,0,.55)}
     #fxTable th.lft{width:128px;min-width:128px;max-width:128px}
+    .bar .tools{margin-left:0}
+    .xpbody{padding:10px 8px 4px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   /* headshots: the photo covers the crest; if it fails the crest shows */
@@ -225,18 +234,18 @@
     background:var(--surface-2)}
   .hs.big{width:calc(var(--hs)*.786);height:var(--hs);border-radius:8px}
 </style>
-<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}</style>
 
 <!-- GoatCounter: cookieless visit counting. -->
 <script data-goatcounter="https://fantasydatabase.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="mast">
     <div>
       <span class="eyebrow" id="stamp">Loading…</span>
-      <div class="brand">
+      <a class="brand" href="/" aria-label="Fantasy DataBase — home">
         <svg class="mark" viewBox="0 0 68 54" fill="none" aria-hidden="true" focusable="false">
           <rect x="8" y="3" width="52" height="35" rx="4.5" stroke="#00FF87" stroke-width="4.5"/>
           <g fill="#00FF87">
@@ -249,9 +258,9 @@
           <path d="M3 47.5h62a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 47.5Z" fill="#00FF87"/>
           <path d="M28 43.5h12l-1.5 1.8h-9L28 43.5Z" fill="#1E0021"/>
         </svg>
-        <h1><em>Fantasy</em> DataBase</h1>
-      </div>
-      <p class="sect">Compare</p>
+        <span class="word"><em>Fantasy</em> DataBase</span>
+      </a>
+      <h1 class="sect">Compare FPL players</h1>
       <div class="socials">
         <span class="lab">Follow</span>
         <a class="tt" href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on TikTok (@fantasydbapp)" title="TikTok · @fantasydbapp"><img src="/social/tiktok.png" alt="" width="28" height="28"></a>
@@ -259,43 +268,58 @@
         <a class="yt" href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on YouTube (@FDBApp)" title="YouTube · @FDBApp"><img src="/social/youtube.png" alt="" width="40" height="28"></a>
       </div>
     </div>
-    <nav class="nav">
+    <nav class="nav" aria-label="Main">
       <a href="/">Fixtures</a>
       <a href="/players">Players</a>
       <a href="/compare" aria-current="page">Compare</a>
       <a href="/planner">Planner</a>
-      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener" title="Buy me a coffee">☕ Support</a>
+      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support</a>
     </nav>
   </header>
+  <p class="stalebar" id="stale" hidden></p>
+  <main id="main">
 
   <div class="bar">
-    <span class="seglabel">Position</span>
-    <div class="seg" id="posSeg">
-      <button data-pos="1">Goalkeepers</button>
-      <button data-pos="2" aria-pressed="true">Defenders</button>
-      <button data-pos="3">Midfielders</button>
-      <button data-pos="4">Forwards</button>
+    <span class="seglabel" id="posLab">Position</span>
+    <div class="seg" id="posSeg" role="group" aria-labelledby="posLab">
+      <button type="button" data-pos="1" aria-pressed="false">Goalkeepers</button>
+      <button type="button" data-pos="2" aria-pressed="true">Defenders</button>
+      <button type="button" data-pos="3" aria-pressed="false">Midfielders</button>
+      <button type="button" data-pos="4" aria-pressed="false">Forwards</button>
     </div>
-    <span class="seglabel">Scale</span>
-    <div class="seg" id="scaleSeg">
-      <button data-scale="tot" aria-pressed="true">Total</button>
-      <button data-scale="p90">Per 90</button>
+    <span class="seglabel" id="scaleLab">Scale</span>
+    <div class="seg" id="scaleSeg" role="group" aria-labelledby="scaleLab">
+      <button type="button" data-scale="tot" aria-pressed="true">Total</button>
+      <button type="button" data-scale="p90" aria-pressed="false">Per 90</button>
     </div>
+    <span class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this comparison">Copy link</button>
+      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></span>
   </div>
 
   <div class="pick">
     <div class="chips" id="chips"></div>
     <div class="search">
-      <input type="search" id="q" placeholder="Add a player — type a name or club" autocomplete="off"
-             aria-label="Search for a player to compare">
-      <div class="results" id="results" hidden></div>
+      <input type="search" id="q" placeholder="Add a player: type a name or club" autocomplete="off"
+             aria-label="Search for a player to compare" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+      <div class="results" id="results" role="listbox" aria-label="Matching players" hidden></div>
     </div>
   </div>
 
   <div class="card" id="statCard">
-    <h2 id="statTitle">Stats</h2>
-    <div class="scroll"><table id="statTable"></table></div>
+    <h2 id="statTitle">Season statistics</h2>
+    <div class="scroll"><table id="statTable"><tbody><tr><td><span class="skel" style="--h:800px"></span></td></tr></tbody></table></div>
     <p class="caution" id="sampleWarn" hidden></p>
+  </div>
+
+  <div class="card" id="xpCard">
+    <h2 id="xpTitle">Expected points by gameweek</h2>
+    <div class="xpbody">
+      <figure class="chart" id="xpChart" aria-describedby="xpChartNote"><span class="skel" style="--h:250px"></span></figure>
+      <div class="xpskel" id="xpSkel"><span class="skel" style="--h:150px"></span></div>
+      <div class="scroll"><table id="xpTable"></table></div>
+    </div>
+    <p class="srcnote" id="xpChartNote">Projections, not results: our expected FPL points for each player, allowing for his chance of playing.
+      A double gameweek adds both games; a blank scores nothing. <a href="/methodology">How they are built</a>.</p>
   </div>
 
   <section class="gwctrl gwwin" aria-label="Fixture window">
@@ -328,7 +352,12 @@
 
   <section class="rot" id="rotSec">
     <div class="rothead">
-      <div><h2 class="kick">Rotate two of them</h2><p id="rotIntro"></p></div>
+      <div><h2 class="kick">Rotate two of them</h2><p id="rotIntro"></p>
+        <div class="ctlrow" id="rotByRow" hidden><span class="seglabel" id="rotByLab">Rotate by</span>
+          <span class="seg sm" id="rotBySeg" role="group" aria-labelledby="rotByLab">
+            <button type="button" data-by="fix" aria-pressed="true">Fixture</button>
+            <button type="button" data-by="xp" aria-pressed="false">Expected points</button>
+          </span></div></div>
       <div class="rslots" id="rotSlots" hidden>
         <button type="button" class="rslot" id="slotA" data-slot="a"></button>
         <span class="over" aria-hidden="true">/</span>
@@ -339,90 +368,99 @@
     <div class="rotpick" id="rotPickRow" hidden>
       <div class="rgrid" id="rotGrid" role="group" aria-label="Pick two of the players above"></div>
     </div>
-    <div id="rotOut"></div>
+    <div id="rotOut" aria-live="polite"></div>
   </section>
 
   <p class="note" id="foot"></p>
+  </main>
 </div>
 
 <script type="module" id="app">
 import { fromData, marketByTeamId, rotate,
-         goodClamped, bandOf, bandLabels, formatVal } from "./model.js?v=20261106";
-import { ribbon } from "./ribbon.js?v=20261101";
+         goodClamped, bandOf, bandLabels, formatVal } from "./model.js?v=20261129";
+import { ribbon } from "./ribbon.js?v=20261129";
+import { crest, headshot, esc, getJSON, stamp, failHtml, dayMonth,
+         rememberWindow, recallWindow, shareLink } from "./site.js?v=20261129";
+import { exportButtons, MAXCOLS } from "./export.js?v=20261129";
 
-const CLUB={ars:"#EF0107",avl:"#670E36",bou:"#DA291C",bre:"#E30613",bha:"#0057B8",
-che:"#034694",cov:"#6CACE4",cry:"#1B458F",eve:"#003399",ful:"#CC0000",hul:"#F18A01",
-ips:"#3A64A3",lee:"#FFCD00",liv:"#C8102E",mci:"#6CABDD",mun:"#DA291C",new:"#41B6E6",
-nfo:"#DD0000",tot:"#132257",sun:"#EB172B"};
-// A club crest from /crests, falling back to the club-colour bar if it fails.
-const crest=(short,size)=>`<span class="crest" style="--c:${CLUB[short]||"#888"};--cs:${size}px">`
-  + `<img src="/crests/${short}.png" alt="" width="${size}" height="${size}" decoding="async" onerror="this.remove()"></span>`;
-// A player's headshot from the Premier League's image server, built from his
-// FPL code (pc in players.json). His club crest sits underneath, so a missing
-// code or a photo that fails to load still shows something.
-const PHOTO=(code,size)=>`https://resources.premierleague.com/premierleague25/photos/players/${size}/${code}.png`;
-const headshot=(p,short,size,big)=>p.pc==null ? crest(short,size)
-  : `<span class="hs${big?" big":""}" style="--hs:${size}px">${crest(short,big?22:size)}`
-  + `<img src="${PHOTO(p.pc,big?"110x140":"40x40")}" alt="" loading="lazy" decoding="async"`
-  + ` referrerpolicy="no-referrer" onerror="this.remove()"></span>`;
 const POSNAME={1:"Goalkeepers",2:"Defenders",3:"Midfielders",4:"Forwards"};
 const SHORTPOS={1:"GK",2:"DEF",3:"MID",4:"FWD"};
+const YC='<span class="yc" role="img" aria-label="Yellow card"></span>Counter';
 
 /*
  * The stat set is the one that actually decides a transfer in that position.
  * A keeper and a forward share almost nothing, so they do not share a table.
+ * Every table opens with the context a transfer turns on -- price, ownership,
+ * minutes and the projected minutes and start chance -- then the position's
+ * own record, then points.
  */
+const CONTEXT=[["c","Price"],["own","Owned"],["min","Minutes"],["xmin","xMins"],["ps","Start %"]];
 const STATS={
- 1:[["c","Price"],["min","Minutes"],["sv","Saves"],["cs","Clean sheets"],["ban",'<span class="yc" role="img" aria-label="Yellow card"></span>Counter'],["pts","Points"],["xp5","xP"]],
- 2:[["c","Price"],["min","Minutes"],["npxg","npxG"],["g","Goals"],["a","Assists"],["xa","xA"],
-    ["npxgi","xGI"],["dc","DefCon"],["dch","DefCon hit rate"],["cs","Clean sheets"],["ban",'<span class="yc" role="img" aria-label="Yellow card"></span>Counter'],["pts","Points"],["xp5","xP"]],
- 3:[["c","Price"],["min","Minutes"],["npxg","npxG"],["g","Goals"],["a","Assists"],["xa","xA"],
-    ["npxgi","xGI"],["dc","DefCon"],["dch","DefCon hit rate"],["sh","Shots"],["ban",'<span class="yc" role="img" aria-label="Yellow card"></span>Counter'],["pts","Points"],["xp5","xP"]],
- 4:[["c","Price"],["min","Minutes"],["npxg","npxG"],["g","Goals"],["a","Assists"],["xa","xA"],
-    ["npxgi","xGI"],["sh","Shots"],["ban",'<span class="yc" role="img" aria-label="Yellow card"></span>Counter'],["pts","Points"],["xp5","xP"]]};
+ 1:[...CONTEXT,["sv","Saves"],["cs","Clean sheets"],["xgc","xG conceded"],["ban",YC],["pts","Points"],["xp5","xP"]],
+ 2:[...CONTEXT,["npxg","npxG"],["g","Goals"],["a","Assists"],["xa","xA"],
+    ["npxgi","xGI"],["dc","DefCon"],["dch","DefCon hit rate"],["cs","Clean sheets"],["xgc","xG conceded"],["ban",YC],["pts","Points"],["xp5","xP"]],
+ 3:[...CONTEXT,["npxg","npxG"],["g","Goals"],["a","Assists"],["xa","xA"],
+    ["npxgi","xGI"],["dc","DefCon"],["dch","DefCon hit rate"],["sh","Shots"],["ban",YC],["pts","Points"],["xp5","xP"]],
+ 4:[...CONTEXT,["npxg","npxG"],["g","Goals"],["a","Assists"],["xa","xA"],
+    ["npxgi","xGI"],["sh","Shots"],["ban",YC],["pts","Points"],["xp5","xP"]]};
 
-// Price and minutes are context, not merit — no winner is marked for them.
-const NO_WINNER=new Set(["c","ban"]);
-// Per 90 is meaningless for these: a price, the divisor itself, and a
-// projection that is already per gameweek.
-const FLAT=new Set(["c","min","xp5"]);
-// Expected points: the per-gameweek projections in players.json (xp, from
-// minutes.py and points.py -- the same numbers the Planner and the Players
-// page use), added up over the next five gameweeks. They already allow for
-// how likely he is to play.
-const XN=5;
-const xpWindow=()=>{ const g=(P&&P.minutes&&P.minutes.gws)||[], off=Math.max(0,g.indexOf(P.nextGw));
-  return {off, gws:g.slice(off,off+XN)}; };
+// Price, ownership and bans are context, not merit: no winner is marked.
+const NO_WINNER=new Set(["c","own","ban"]);
+// Lower is better here, so the winner is the smallest.
+const LOWER=new Set(["xgc"]);
+// Per 90 means nothing for these: a price, a share, the divisor itself, and
+// projections that are already per gameweek.
+const FLAT=new Set(["c","own","min","xmin","ps","xp5"]);
+const TOTAL_ONLY=new Set(["dch","ban"]);
 // players.json has no g90/a90, so those are worked out here rather than in update.py.
 const DERIVED=new Set(["g","a"]);
-const DP={npxg:2,xa:2,npxgi:2};
-// DefCon hit rate: games he reached the DefCon threshold out of games he
-// played (dch/dcg in players.json). Shown as x/y, ranked by the rate. A season
-// figure only -- a hit rate per 90 means nothing, so it drops out on Per 90.
-const TOTAL_ONLY=new Set(["dch","ban"]);
-// Yellow card counter: yellow cards / the count that brings his next ban (yc/yth in
-// players.json), as on the Players page. Amber one booking away; a red tag
-// while FPL lists him suspended. Context, so no winner is marked.
+const DP={npxg:2,xa:2,npxgi:2,xgc:2};
+const XN=5;     // the xP row in the stats table: the next five gameweeks
+const TIPS={
+  dch:"Games he hit the DefCon threshold / games he played",
+  ban:"Yellow cards / the count that brings his next ban: 5 before his club's 19th league game, 10 before its 32nd, 15 at any point",
+  own:"Share of FPL managers who own him",
+  xmin:"Projected minutes a gameweek, averaged over the next five",
+  ps:"Chance he starts the next match",
+  xgc:"Expected goals conceded while he was on the pitch. Lower is better",
+};
 
 const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-let D=null, P=null, M=null, MARKET=null, RIB=null;
-let pos=2, scale="tot", picked=[], hi=-1;
-// The fixture window is a from/to pair now, not a fixed horizon, so the strip can
-// name a single gameweek or any run of them — same control as the fixtures page.
+let D=null, P=null, M=null, MARKET=null, RIB=null, BYID=new Map();
+const Q=new URLSearchParams(location.search);
+let pos=[1,2,3,4].includes(+Q.get("pos"))?+Q.get("pos"):2;
+let scale=Q.get("scale")==="p90"?"p90":"tot", picked=[], hi=-1;
+// The fixture window is a from/to pair, the same control as the fixtures page.
 let gwFrom=1, gwTo=6;
-let rotA=null, rotB=null, rotActive="b";
-// The five bands, as on the fixtures page: 0 hardest … 4 easiest, and where the
-// value sits on the whole scale for the hairline bar under it.
+let rotA=null, rotB=null, rotActive="b", rotBy=Q.get("rot")==="xp"?"xp":"fix";
 const band=(side,v)=>bandOf(side,v,"proj")??2;
 const barW=(side,v)=>Math.round(goodClamped(side,v,"proj")*100)+"%";
+
+/* Each player keeps one colour while he is on the page, so removing someone
+   never repaints the others. Four hues, checked for colour-blind separation
+   and contrast against the card. */
+const SERIES=["#00B862","#3AA6E8","#CC8A12","#EE5F86"];
+const COLOUR=new Map();
+function colourOf(id){
+  if(!COLOUR.has(id)){ const used=new Set([...COLOUR].filter(([k])=>picked.includes(k)).map(([,c])=>c));
+    COLOUR.set(id, SERIES.find(c=>!used.has(c)) || SERIES[0]); }
+  return COLOUR.get(id);
+}
+
+/* ------------------------------- xP window -------------------------------- */
+const xpGws=()=>{ const g=(P&&P.minutes&&P.minutes.gws)||[]; const off=Math.max(0,g.indexOf(P.nextGw)); return {off, gws:g.slice(off)}; };
+const xpWindow=()=>{ const {off,gws}=xpGws(); return {off, gws:gws.slice(0,XN)}; };
+const xpAt=(p,gw)=>{ const g=P.minutes.gws, k=g.indexOf(gw); return Array.isArray(p.xp)&&k>=0&&p.xp[k]!=null?p.xp[k]:null; };
 
 /* ------------------------------- values ---------------------------------- */
 function val(p,key){
   if(key==="c")   return p.c/10;
+  if(key==="own") return p.own ?? null;
   if(key==="xp5"){ const {off,gws}=xpWindow(); if(!Array.isArray(p.xp)||!gws.length) return null;
     return p.xp.slice(off,off+gws.length).reduce((a,b)=>a+(b||0),0); }
+  if(key==="xmin"){ const {off,gws}=xpWindow(); if(!Array.isArray(p.xm)||!gws.length) return null;
+    return p.xm.slice(off,off+gws.length).reduce((a,b)=>a+(b||0),0)/gws.length; }
+  if(key==="ps")  return p.ps==null ? null : p.ps*100;
   if(key==="dch") return p.dcg && p.dch!=null ? p.dch/p.dcg : null;
   if(key==="ban") return p.sus ? 0 : (p.ytb ?? null);
   if(key==="min") return p.min;
@@ -433,6 +471,9 @@ function val(p,key){
 function fmtStat(key,v,p){
   if(v===null||v===undefined) return null;
   if(key==="c")   return "£"+v.toFixed(1)+"m";
+  if(key==="own") return v.toFixed(1)+"%";
+  if(key==="ps")  return Math.round(v)+"%";
+  if(key==="xmin") return v.toFixed(0);
   if(key==="dch") return `${p.dch}/${p.dcg}`;
   if(key==="ban") return p.sus ? '<span class="flag out">Suspended</span>'
     : `<span class="${p.ytb===1?"ban1":""}">${p.yc}/${p.yth}</span>`;
@@ -441,102 +482,102 @@ function fmtStat(key,v,p){
   const d = scale==="p90" ? 2 : (DP[key] ?? 0);
   return v.toFixed(d);
 }
-// Every stat here reads "more is better" — including minutes, which is
-// availability. Price is the exception and is left unmarked.
-const winnerOf=(key,vals)=>{
+// The best of the figures as SHOWN: two players on "0.12" are level, even if
+// one is 0.1249 underneath, so a highlight never marks a difference the reader
+// cannot see.
+const winnerOf=(key,vals,players)=>{
   if(NO_WINNER.has(key)) return null;
-  const real=vals.filter(v=>v!==null&&v!==undefined);
-  return real.length>1 ? Math.max(...real) : null;
+  const shown=vals.map((v,i)=>v==null?null:parseFloat(String(fmtStat(key,v,players[i])).replace(/[^0-9.\-]/g,"")));
+  const real=shown.filter(v=>v!==null&&!Number.isNaN(v));
+  if(real.length<2) return null;
+  const best=LOWER.has(key)?Math.min(...real):Math.max(...real);
+  return real.every(v=>v===best) ? null : {best, shown};
 };
 
 /* ------------------------------- fixtures -------------------------------- */
-// A player's fixture is his club's fixture. Every tile on this page takes the
-// one team-level rating the ticker's Fixtures view shows -- expected goal
-// difference, bookmakers' odds where the round is priced and our own model
-// after that -- in the same five bands. Two players at one club therefore
-// always draw the same colour: the model has team data, not player data, so it
-// has no grounds for calling a fixture kinder to one of them than the other.
+// A player's fixture is his club's fixture: the ticker's Fixtures view, the
+// club's expected goal difference, in the same five bands. Teammates always
+// share a colour; the model rates teams, not players.
 const FDR="fix";
-function fixturesFor(teamId){
-  return (M.fixtures(gwFrom,gwTo)[teamId]||[]);
-}
-// One entry per gameweek in the window for one player: the mean of his club's
-// fixture ratings that week, in both the 0-1 goodness the colours use and the raw
-// number the cells print. A gameweek he does not play scores 0 and is flagged
-// blank — never a sentinel, which is what put a negative average on screen once.
+const fixturesFor=teamId=>(M.fixtures(gwFrom,gwTo)[teamId]||[]);
+// One entry per gameweek in the window: his club's fixtures that week and the
+// expected goal difference ADDED UP across them (a double is two games), null
+// for a blank.
 function gwSeries(p,gws){
-  const side=FDR, fx=fixturesFor(p.t);
-  const byGw={}; fx.forEach(f=>{(byGw[f.gw]=byGw[f.gw]||[]).push(f);});
+  const byGw={}; fixturesFor(p.t).forEach(f=>{(byGw[f.gw]=byGw[f.gw]||[]).push(f);});
   return gws.map(g=>{
     const list=byGw[g]||[];
-    if(!list.length) return {gw:g,t:0,raw:null,fx:[],blank:true};
-    const raws=list.map(f=>M.rate(side,p.t,f,"proj"));
-    const ts=raws.map(v=>goodClamped(side,v,"proj"));
-    const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
-    return {gw:g,t:mean(ts),raw:mean(raws),fx:list,blank:false};
+    if(!list.length) return {gw:g,raw:null,fx:[],blank:true};
+    const raws=list.map(f=>M.rate(FDR,p.t,f,"proj"));
+    return {gw:g,raw:raws.reduce((a,v)=>a+v,0),avg:raws.reduce((a,v)=>a+v,0)/raws.length,fx:list,blank:false};
   });
 }
+
+const playersNow=()=>picked.map(id=>BYID.get(id)).filter(Boolean);
 
 /* -------------------------------- render --------------------------------- */
 function render(){
   if(!M) return;
+  document.getElementById("xpSkel")?.remove();
   renderChips();
-
-  const players=picked.map(id=>P.players.find(x=>x.i===id)).filter(Boolean);
+  const players=playersNow();
   const rows=STATS[pos];
-
   $("#statTitle").textContent = scale==="p90"
-    ? `${POSNAME[pos]} — per 90 minutes` : `${POSNAME[pos]} — season totals`;
+    ? `${POSNAME[pos]}: per 90 minutes` : `${POSNAME[pos]}: season totals`;
+  syncUrl();
 
   if(players.length<2){
     $("#statTable").innerHTML=`<tbody><tr><td class="empty">
       Pick at least two ${POSNAME[pos].toLowerCase()} to compare.</td></tr></tbody>`;
-    $("#fxTable").innerHTML="";
-    $("#fxKey").textContent="";
-    $("#fxSrc").innerHTML="";
+    $("#fxTable").innerHTML=""; $("#fxKey").textContent=""; $("#fxSrc").innerHTML="";
     $("#fxTitle").textContent="Upcoming fixtures";
-    foot(players);
-    paintWin();
-    renderRot(players,[]);
+    $("#xpChart").innerHTML=""; $("#xpTable").innerHTML="";
+    $("#sampleWarn").hidden=true;
+    foot(players); paintWin(); renderRot(players,[]);
     return;
   }
 
   // ---- stats ----
-  // In per-90 the minutes behind each rate go in the header. Two players on
-  // wildly different samples are not really comparable, and the honest fix is to
-  // put the sample where it cannot be missed rather than to hide the player.
+  // In per-90 the minutes behind each rate go in the header: two players on
+  // wildly different samples are not really comparable.
   const maxMin=Math.max(...players.map(p=>p.min));
-  const head=`<thead><tr><th class="lft">Stat</th>`
-    + players.map(p=>{
+  const first=players[0];
+  const head=`<thead><tr><th class="lft" scope="col">Statistic</th>`
+    + players.map((p,i)=>{
         const t=D.teams[p.t]||{name:"?",short:"?"};
         const thin = scale==="p90" && maxMin>0 && p.min < maxMin*0.75;
         const mins = scale==="p90"
           ? `<em class="${thin?"thin":""}">${p.min} min · ${p.starts} start${p.starts===1?"":"s"}</em>` : "";
-        return `<th>${headshot(p,t.short,70,true)}<b>${esc(p.n)}</b>${esc(t.short.toUpperCase())} · ${SHORTPOS[p.p]}${mins}</th>`;
+        const fit = p.st==="a" ? "" : `<em class="fit ${p.st==="d"?"d":"o"}" title="${esc(p.news||"")}">${p.st==="d"?(p.cop??"?")+"% to play":"Unavailable"}</em>`;
+        const dp = i ? p.c-first.c : 0;
+        const diff = i ? `<em class="pd">${dp>0?"+":dp<0?"−":"±"}£${Math.abs(dp/10).toFixed(1)}m vs ${esc(first.n)}</em>` : "";
+        return `<th scope="col"><span class="sw" style="--k:${colourOf(p.i)}"></span>${headshot(p,t.short,70,true)}<b>${esc(p.n)}</b>`
+          + `${esc(t.short.toUpperCase())} · ${SHORTPOS[p.p]} · £${(p.c/10).toFixed(1)}m${diff}${fit}${mins}`
+          + `<span class="hact"><a href="/planner?find=${p.i}">Plan</a> · <button type="button" class="txtbtn" data-drop="${p.i}">Remove</button></span></th>`;
       }).join("") + `</tr></thead>`;
 
   const body=rows.filter(([k])=>!(scale==="p90"&&((FLAT.has(k)&&k==="min")||TOTAL_ONLY.has(k))))
     .map(([key,label])=>{
       const vals=players.map(p=>val(p,key));
-      const best=winnerOf(key,vals);
+      const win=winnerOf(key,vals,players);
       const suffix = scale==="p90" && !FLAT.has(key) ? " /90" : "";
       const {gws:xg}=xpWindow();
-      const tip = key==="dch" ? ` title="Games he hit the DefCon threshold / games he played"`
-        : key==="ban" ? ` title="Yellow cards / the count that brings his next ban: 5 before his club's 19th league game, 10 before its 32nd, 15 at any point"`
-        : key==="xp5" ? ` title="Expected FPL points over the next ${xg.length} gameweeks, added up. Allows for his chance of playing."` : "";
+      const tip = key==="xp5" ? ` title="Expected FPL points over the next ${xg.length} gameweeks, added up. Allows for his chance of playing."`
+        : TIPS[key] ? ` title="${esc(TIPS[key])}"` : "";
+      const proj = key==="xp5"||key==="xmin"||key==="ps";
       const lab = key==="xp5" && xg.length
-        ? `xP <small>next ${xg.length} · GW${xg[0]}–${xg[xg.length-1]}</small>` : label;
-      return `<tr class="${key==="xp5"?"xprow":""}"><th class="lft"${tip}>${lab}${suffix}</th>`
+        ? `xP <small>projected · GW${xg[0]}–${xg[xg.length-1]}</small>`
+        : proj ? `${label} <small>projected</small>` : label;
+      return `<tr class="${key==="xp5"||key==="xmin"?"xprow":""}"><th class="lft" scope="row"${tip}>${lab}${suffix}</th>`
         + vals.map((v,i)=>{
             const s=fmtStat(key,v,players[i]);
             if(s===null) return `<td class="dim" title="No data for this player">–</td>`;
-            const win = best!==null && v===best;
-            return `<td class="${win?"win":""}">${s}</td>`;
+            const w = win && win.shown[i]===win.best;
+            return `<td class="${w?"win":""}">${s}${w?'<span class="vh"> (best)</span>':""}</td>`;
           }).join("")
         + `</tr>`;
     }).join("");
-
-  $("#statTable").innerHTML=head+`<tbody>${body}</tbody>`;
+  $("#statTable").innerHTML=`<caption class="vh">${POSNAME[pos]} compared</caption>`+head+`<tbody>${body}</tbody>`;
 
   // Say plainly what the highlight means, and when the samples are too uneven
   // for it to mean much. A rate off one appearance will out-rank a season.
@@ -544,94 +585,131 @@ function render(){
   const short=players.filter(p=>p.min < maxMin*0.75);
   if(scale==="p90" && short.length && maxMin>0){
     warn.hidden=false;
-    warn.innerHTML=`The green figure is simply the <b>highest rate</b>, not the better player. `
+    warn.innerHTML=`The green figure is the <b>highest rate</b>, not the better player. `
       + short.map(p=>`<b>${esc(p.n)}</b> has ${p.min} minutes`).join(", ")
       + ` against ${maxMin} for the most-played here, so ${short.length===1?"his":"their"} per-90 `
-      + `numbers rest on far less football. One good cameo out-ranks a whole season on this scale.`;
+      + `numbers rest on far less football.`;
   } else if(scale==="p90"){
     warn.hidden=false;
-    warn.innerHTML=`The green figure is the <b>highest rate</b> per 90 minutes. `
-      + `Minutes are shown under each name so you can see what each rate is built on.`;
-  } else {
-    warn.hidden=true;
-  }
+    warn.innerHTML=`The green figure is the <b>highest rate</b> per 90 minutes. Minutes are under each name, so you can see what each rate rests on.`;
+  } else warn.hidden=true;
+
+  renderXp(players);
 
   // ---- fixtures ----
-  const gws=[];
-  for(let g=gwFrom; g<=gwTo; g++) gws.push(g);
-  $("#fxTitle").textContent = gwFrom===gwTo
-    ? `Upcoming fixtures — GW${gwFrom}`
-    : `Upcoming fixtures — GW${gwFrom} to GW${gwTo}`;
-  const fhead=`<thead><tr><th class="lft">Player</th>`
-    + gws.map(g=>`<th>GW${g}</th>`).join("") + `<th>Average</th></tr></thead>`;
-
+  const gws=[]; for(let g=gwFrom; g<=gwTo; g++) gws.push(g);
+  $("#fxTitle").textContent = gwFrom===gwTo ? `Upcoming fixtures: GW${gwFrom}` : `Upcoming fixtures: GW${gwFrom} to GW${gwTo}`;
+  const fhead=`<thead><tr><th class="lft" scope="col">Player</th>`
+    + gws.map(g=>`<th scope="col">GW${g}${g===M.nextGw?' <span class="nxt">next</span>':""}</th>`).join("") + `<th scope="col">Average</th></tr></thead>`;
   const fbody=players.map(p=>{
-    const side=FDR, fx=fixturesFor(p.t);
+    const fx=fixturesFor(p.t);
     const byGw={}; fx.forEach(f=>{ (byGw[f.gw]=byGw[f.gw]||[]).push(f); });
     let n=0,rawSum=0;
     const cells=gws.map(g=>{
       const list=byGw[g];
       if(!list) return `<td class="fx"><span class="cell plain blank" title="GW${g}: no game"><span class="o">&mdash;<small>no game</small></span></span></td>`;
       return `<td class="fx">`+list.map(f=>{
-        const v=M.rate(side,p.t,f,"proj");
-        n++; rawSum+=v;
+        const v=M.rate(FDR,p.t,f,"proj"); n++; rawSum+=v;
         const opp=D.teams[f.opp], pr=M.priced(p.t,f);
-        return `<span class="cell plain b${band(side,v)}${pr?" priced":""}"`
-             + ` title="GW${f.gw}: ${esc(opp?opp.name:"?")} ${f.home?"(home)":"(away)"} · ${formatVal(side,v,"proj",true)}${pr?" · bookmakers' odds":""}">`
+        return `<span class="cell plain b${band(FDR,v)}${pr?" priced":""}"`
+             + ` title="GW${f.gw}: ${esc(opp?opp.name:"?")} ${f.home?"(home)":"(away)"} · ${formatVal(FDR,v,"proj",true)}${pr?" · bookmakers' odds":""}">`
              + `<span class="o">${esc(opp?opp.short.toUpperCase():"?")}<small>${f.home?"H":"A"}</small></span>`
-             + `<i class="mb" style="--w:${barW(side,v)}"></i></span>`;
+             + `<i class="mb" style="--w:${barW(FDR,v)}"></i></span>`;
       }).join("")+`</td>`;
     }).join("");
-    // Colour only, like every other tile: the band the club's average goal
-    // difference across the window falls in.
-    const avg=n?rawSum/n:0;
-    const t=D.teams[p.t]||{short:"?"};
-    return `<tr><th class="lft" title="${esc(p.n)} · ${esc(t.name||t.short.toUpperCase())}"><span class="who">${headshot(p,t.short,24)}`
+    const avg=n?rawSum/n:0, t=D.teams[p.t]||{short:"?"};
+    return `<tr><th class="lft" scope="row" title="${esc(p.n)} · ${esc(t.name||t.short.toUpperCase())}"><span class="who">${headshot(p,t.short,24)}`
       + `<span class="wt"><span class="wn">${esc(p.n)}</span><span class="wc">${esc(t.short.toUpperCase())}</span></span></span></th>`
       + cells
-      + `<td class="fx"><span class="cell plain b${band(side,avg)}" title="Average across the window · ${formatVal(side,avg,"proj",true)}">`
-      + `<span class="o">AVG</span><i class="mb" style="--w:${barW(side,avg)}"></i></span></td></tr>`;
+      + `<td class="fx"><span class="cell plain b${band(FDR,avg)}" title="Average across the window · ${formatVal(FDR,avg,"proj",true)}">`
+      + `<span class="o">${formatVal(FDR,avg,"proj")}</span><i class="mb" style="--w:${barW(FDR,avg)}"></i></span></td></tr>`;
   }).join("");
-
-  $("#fxTable").innerHTML=fhead+`<tbody>${fbody}</tbody>`;
+  $("#fxTable").innerHTML=`<caption class="vh">Upcoming fixtures for each player</caption>`+fhead+`<tbody>${fbody}</tbody>`;
 
   const labs=bandLabels(FDR,"proj")||[];
   $("#fxLegend").innerHTML=`<span class="end">Hardest</span>`
     + labs.map((l,i)=>`<span class="lg b${i}"><i></i>${l}</span>`).join("") + `<span class="end">Easiest</span>`;
-  $("#fxKey").innerHTML = `Coloured by <b>the club's fixture</b>, as on the ticker's Fixtures view: `
-    + `<b>green means they should outscore the opponent</b>, red that they should be outscored, and grey is close to an even game; `
-    + `the key above is the expected goal difference each colour stands for. `
-    + `Teammates always share a colour.`;
+  $("#fxKey").innerHTML = `Coloured by <b>the club&rsquo;s fixture</b>, as on the ticker&rsquo;s Fixtures view: green means they should outscore the opponent, `
+    + `red that they should be outscored, grey an even game. The key is the expected goal difference each colour stands for; Average is that figure across the window. Teammates always share a colour.`;
 
-  // Which of the columns on screen came from the odds, in words.
   const priced=[]; for(let g=gwFrom; g<=gwTo; g++) if(MARKET&&MARKET[g]) priced.push(g);
-  const lastP=priced[priced.length-1];
-  const rest=(lastP!=null&&lastP<gwTo)
-    ? (lastP+1===gwTo ? `GW${gwTo}` : `GW${lastP+1} to GW${gwTo}`) : null;
-  const many=priced.length>1;
   $("#fxSrc").innerHTML = !priced.length ? "" :
-      `<b>GW${many?priced[0]+" and GW"+lastP:priced[0]}</b> `
-    + `${many?"come":"comes"} from bookmakers' odds &mdash; marked <span class="dot"></span> &mdash; because over `
-    + `the next round or two the market sees the team news, injuries and rotation that our ratings cannot. `
-    + (rest ? `<b>${rest}</b> ${rest.includes(" to ")?"come":"comes"} from our expected-goals model, `
-              + `leaned toward the bookmakers\u2019 recent view of each side.`
-            : "Everything further out comes from our expected-goals model, leaned toward the bookmakers\u2019 recent view of each side.");
+    `Fixtures marked <span class="dot"></span> use bookmakers&rsquo; odds, which see team news and rotation our ratings cannot. The rest come from our expected-goals model.`;
 
-  foot(players);
-  paintWin();
-  renderRot(players,gws);
+  foot(players); paintWin(); renderRot(players,gws);
+}
+
+/* ---- expected points, gameweek by gameweek ---------------------------------
+ * A table (every number, with the opponents) and a chart of the same numbers
+ * added up week on week, so a slow start against a strong finish is visible.
+ * The first player picked is the reference the differences are taken from. */
+function renderXp(players){
+  const {gws}=xpGws();
+  if(!gws.length || !players.some(p=>Array.isArray(p.xp))){
+    $("#xpChart").innerHTML=""; $("#xpTable").innerHTML=`<tbody><tr><td class="empty">Projections are not available at the moment.</td></tr></tbody>`; return;
+  }
+  $("#xpTitle").textContent=`Expected points by gameweek: GW${gws[0]} to GW${gws[gws.length-1]}`;
+  const opp=(p,g)=>{ const l=(M.fixtures(g,g)[p.t]||[]); return l.length ? l.map(f=>`${(D.teams[f.opp]||{short:"?"}).short.toUpperCase()} ${f.home?"H":"A"}`).join(" + ") : "blank"; };
+  const tot=p=>gws.reduce((a,g)=>a+(xpAt(p,g)||0),0);
+  const ref=players[0], refT=tot(ref);
+  $("#xpTable").innerHTML=`<caption class="vh">Expected points for each player by gameweek</caption><thead><tr><th class="lft" scope="col">Player</th>`
+    + gws.map(g=>`<th scope="col">GW${g}</th>`).join("") + `<th scope="col">Total</th><th scope="col" title="Total, less ${esc(ref.n)}'s">vs ${esc(ref.n)}</th></tr></thead><tbody>`
+    + players.map((p,i)=>{
+      const t=tot(p), d=t-refT, best=Math.max(...players.map(tot));
+      return `<tr><th class="lft" scope="row"><span class="who"><span class="sw" style="--k:${colourOf(p.i)}"></span><span class="wn">${esc(p.n)}</span></span></th>`
+        + gws.map(g=>{ const v=xpAt(p,g), o=opp(p,g);
+            return `<td${o==="blank"?' class="dim"':""}>${v==null?"–":v.toFixed(1)}<span class="opp${o.includes("+")?" dgw":""}">${esc(o)}</span></td>`; }).join("")
+        + `<td class="${Math.abs(t-best)<0.05&&players.length>1?"win":""}"><b>${t.toFixed(1)}</b></td>`
+        + `<td class="${i===0?"dim":d>0.05?"up":d<-0.05?"down":""}">${i===0?"–":(d>0?"+":d<0?"−":"±")+Math.abs(d).toFixed(1)}</td></tr>`;
+    }).join("") + `</tbody>`;
+  drawChart(players,gws);
+}
+
+// Cumulative xP as lines: one axis, thin lines, the names at the line ends, a
+// legend, and a crosshair that reads out every player at the gameweek under it.
+function drawChart(players,gws){
+  const fig=$("#xpChart");
+  const W=Math.max(300,Math.min(fig.clientWidth||640,900)), H=230, L=36, R=W<520?14:118, T=14, B=28;
+  const series=players.map(p=>{ let c=0; return {p, pts:gws.map(g=>(c+=xpAt(p,g)||0))}; });
+  const max=Math.max(1,...series.flatMap(s=>s.pts));
+  const step=max>40?10:max>16?5:max>8?2:1, top=Math.ceil(max/step)*step;
+  const x=i=>L+(gws.length===1?(W-L-R)/2:i*(W-L-R)/(gws.length-1)), y=v=>T+(H-T-B)*(1-v/top);
+  let g="";
+  for(let v=0; v<=top; v+=step) g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${L-6}" y="${y(v)+3.5}" class="ax" text-anchor="end">${v}</text>`;
+  gws.forEach((gw,i)=>{ if(gws.length<=8||i%2===0) g+=`<text x="${x(i)}" y="${H-8}" class="ax" text-anchor="middle">GW${gw}</text>`; });
+  const lines=series.map(s=>`<polyline points="${s.pts.map((v,i)=>`${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="${colourOf(s.p.i)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<circle cx="${x(s.pts.length-1)}" cy="${y(s.pts[s.pts.length-1])}" r="4" fill="${colourOf(s.p.i)}" stroke="var(--surface)" stroke-width="2"/>`).join("");
+  // end labels, nudged apart so two close finishes do not overprint
+  let labels="";
+  if(R>40){
+    const ends=series.map(s=>({s,y:y(s.pts[s.pts.length-1])})).sort((a,b)=>a.y-b.y);
+    for(let i=1;i<ends.length;i++) if(ends[i].y-ends[i-1].y<13) ends[i].y=ends[i-1].y+13;
+    labels=ends.map(e=>`<text x="${W-R+8}" y="${e.y+4}" class="lab">${esc(e.s.p.n.length>11?e.s.p.n.slice(0,10)+"…":e.s.p.n)} ${e.s.pts[e.s.pts.length-1].toFixed(1)}</text>`).join("");
+  }
+  fig.innerHTML=`<div class="legend2">${series.map(s=>`<span><i style="background:${colourOf(s.p.i)}"></i>${esc(s.p.n)}</span>`).join("")}</div>`
+    + `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Cumulative expected points, GW${gws[0]} to GW${gws[gws.length-1]}: ${series.map(s=>`${esc(s.p.n)} ${s.pts[s.pts.length-1].toFixed(1)}`).join(", ")}">`
+    + `${g}${lines}${labels}<line class="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" visibility="hidden"/>`
+    + `<rect class="hit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/></svg>`
+    + `<div class="tip" hidden></div>`;
+  const svg=fig.querySelector("svg"), xh=svg.querySelector(".xh"), tip=fig.querySelector(".tip");
+  const show=i=>{ xh.setAttribute("x1",x(i)); xh.setAttribute("x2",x(i)); xh.setAttribute("visibility","visible");
+    tip.hidden=false;
+    tip.innerHTML=`<b>Up to GW${gws[i]}</b>`+[...series].sort((a,b)=>b.pts[i]-a.pts[i])
+      .map(s=>`<span><i style="background:${colourOf(s.p.i)}"></i>${esc(s.p.n)} <b>${s.pts[i].toFixed(1)}</b></span>`).join("");
+    const px=x(i)/W*svg.clientWidth; tip.style.left=Math.min(Math.max(0,px-70), svg.clientWidth-150)+"px"; };
+  const at=e=>{ const r=svg.getBoundingClientRect(), vx=(e.clientX-r.left)/r.width*W;
+    return Math.max(0,Math.min(gws.length-1,Math.round((vx-L)/((W-L-R)/Math.max(1,gws.length-1))))); };
+  svg.querySelector(".hit").addEventListener("pointermove",e=>show(at(e)));
+  svg.querySelector(".hit").addEventListener("pointerleave",()=>{ xh.setAttribute("visibility","hidden"); tip.hidden=true; });
 }
 
 /* ------------------------------- rotation --------------------------------
  * Two of the players on screen, week by week: start whichever has the better
- * fixture. Same shape as "Build your own pair" on the fixtures page, and the
- * same arithmetic — the score is the mean of the better man's rating across the
- * window, and the gain is what that adds over simply starting the better player
- * every single week. Everything follows the window and the position above it.
+ * week. "Fixture" rates the club's fixture (expected goal difference, a double
+ * added up); "Expected points" uses the player projections, which also know
+ * about minutes, but only reach as far as the projections do. Same rule as the
+ * ticker's pairs: rotate() in model.js.
  */
-// Two slots and the players on screen as a grid. A click on a player puts him
-// in the active slot (and swaps if he was in the other one); the active slot
-// then moves to the other, so two clicks pick a pair.
 function paintRotPick(players){
   const code=p=>esc((D.teams[p.t]||{short:"?"}).short.toUpperCase());
   $("#rotGrid").innerHTML=players.map(p=>{
@@ -642,92 +720,91 @@ function paintRotPick(players){
   for(const k of ["a","b"]){
     const el=$(k==="a"?"#slotA":"#slotB"), p=players.find(x=>x.i===(k==="a"?rotA:rotB));
     el.dataset.active = rotActive===k ? "1" : "0";
-    el.setAttribute("aria-label", (k==="a"?"First":"Second")+" player: "+(p?p.n:"none")+". Click, then pick a player to fill it.");
+    el.setAttribute("aria-label", (k==="a"?"First":"Second")+" player: "+(p?p.n:"none")+". Select, then pick a player to fill it.");
     el.innerHTML=`<span class="k">${k.toUpperCase()}</span>`
       + (p ? `${headshot(p,(D.teams[p.t]||{}).short,24)}<span><b>${esc(p.n)}</b> <em>${code(p)}</em></span>` : `<b>Pick a player</b>`);
   }
 }
 
-function renderRot(players,gws){
+function renderRot(players,gwsAll){
   const out=$("#rotOut"), row=$("#rotPickRow"), intro=$("#rotIntro");
-  const noun = "fixture rating";
-
+  [...$("#rotBySeg").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.by===rotBy?"true":"false"));
   if(players.length<2){
-    row.hidden=true; $("#rotSlots").hidden=true;
+    row.hidden=true; $("#rotSlots").hidden=true; $("#rotByRow").hidden=true;
     intro.textContent="Start whichever of two players has the better week, every week.";
-    out.innerHTML=`<p class="rothint">Pick at least two ${POSNAME[pos].toLowerCase()} above,`
-      + ` then choose two of them here to see who to start each gameweek.</p>`;
+    out.innerHTML=`<p class="rothint">Pick at least two ${POSNAME[pos].toLowerCase()} above, then choose two of them here to see who to start each gameweek.</p>`;
     return;
   }
-
-  // Keep the two slots pointing at players who are still on screen.
   const ids=players.map(p=>p.i);
   if(!ids.includes(rotA)) rotA=ids[0];
   if(!ids.includes(rotB)||rotB===rotA) rotB=ids.find(i=>i!==rotA);
-  row.hidden=false; $("#rotSlots").hidden=false;
+  row.hidden=false; $("#rotSlots").hidden=false; $("#rotByRow").hidden=false;
   paintRotPick(players);
-
   const A=players.find(p=>p.i===rotA), B=players.find(p=>p.i===rotB);
-  if(!A||!B||!gws.length){ out.innerHTML=""; return; }
+  if(!A||!B||!gwsAll.length){ out.innerHTML=""; return; }
 
-  intro.innerHTML=`Start whichever of the two has the better week. The score is the average`
-    + ` <b>${noun}</b> of whoever you would have started across GW${gwFrom}\u2013GW${gwTo};`
-    + ` the gain is what rotating adds over simply starting the better of the two every week.`
-    + ` <b>Higher is better</b> in both &mdash; 50% is an even game.`;
+  // Expected points only exist for the next few gameweeks; the window is cut to them.
+  const xg=new Set(xpGws().gws);
+  const gws = rotBy==="xp" ? gwsAll.filter(g=>xg.has(g)) : gwsAll;
+  const cutNote = rotBy==="xp" && gws.length<gwsAll.length
+    ? (gws.length ? ` Projections reach GW${gws[gws.length-1]}, so later gameweeks are left out.` : "") : "";
+  if(!gws.length){ out.innerHTML=`<p class="rothint">There are no projections for GW${gwFrom}–GW${gwTo} yet. Rotate by fixture instead.</p>`; return; }
 
   const sa=gwSeries(A,gws), sb=gwSeries(B,gws);
-  // The rule is rotate() in model.js, the same one the ticker uses for two
-  // teams. It works in plain numbers with null for a week the side does not
-  // play, so the series go in stripped down and come back as picks, which are
-  // put back together here with the entries this page needs to draw a cell.
-  const {avg,gain,pick:picks}=rotate(sa.map(x=>x.blank?null:x.t),
-                                     sb.map(x=>x.blank?null:x.t));
-  const pick=picks.map(p=>Object.assign({}, p.take?sb[p.i]:sa[p.i], {who:p.take?B:A}));
+  const num=(p,s,i)=>rotBy==="xp" ? (s[i].blank ? null : (xpAt(p,gws[i])??0)) : (s[i].blank ? null : s[i].raw);
+  const va=sa.map((_,i)=>num(A,sa,i)), vb=sb.map((_,i)=>num(B,sb,i));
+  const {pick:picks}=rotate(va,vb);
+  // Totals from the picks the strip shows; a fixture with a negative goal
+  // difference is still played when the other one blanks.
+  const n=gws.length, total=picks.reduce((t,pk)=>t+(pk.blank?0:pk.v),0);
+  const sum=a=>a.reduce((t,v)=>t+(v||0),0), better=sum(va)>=sum(vb)?A:B, g=total-sum(better===A?va:vb);
+  const U = rotBy==="xp"
+    ? {f:v=>`${v.toFixed(1)} xP`, d:v=>`${v>=0?"+":"−"}${Math.abs(v).toFixed(1)} xP`, noun:"expected points", eps:0.05}
+    : {f:v=>`${v>=0?"+":"−"}${Math.abs(v).toFixed(2)} goal difference`, d:v=>`${v>=0?"+":"−"}${Math.abs(v).toFixed(2)} goal difference`, noun:"expected goal difference", eps:0.005};
 
-  const side=FDR;
-  const strip=pick.map(x=>{
-    if(x.blank) return `<div class="pcell blank" title="GW${x.gw}: neither one plays">`
-      + `<b>GW${x.gw}</b><strong>\u2014</strong><u>blank</u></div>`;
-    const opps=x.fx.map(f=>{const o=D.teams[f.opp];
-      return `${esc(o?o.short.toUpperCase():"?")} ${f.home?"H":"A"}`;}).join(" + ");
-    return `<div class="pcell b${band(side,x.raw)}"`
-      + ` title="GW${x.gw}: start ${esc(x.who.n)} \u2014 ${opps}">`
-      + `<b>GW${x.gw}</b><strong>${esc(x.who.n)}</strong><u>${opps}</u></div>`;
+  intro.innerHTML = rotBy==="xp"
+    ? `Start whichever has more <b>expected points</b> that week. These allow for minutes and doubles, not just the fixture.${cutNote}`
+    : `Start whichever has the better <b>fixture</b>: his club&rsquo;s expected goal difference, a double gameweek added up.`;
+
+  const strip=picks.map(pk=>{
+    const x=(pk.take?sb:sa)[pk.i], who=pk.take?B:A;
+    if(pk.blank) return `<div class="pcell blank" title="GW${x.gw}: neither plays"><b>GW${x.gw}</b><strong>—</strong><u>blank</u></div>`;
+    const opps=x.fx.map(f=>{const o=D.teams[f.opp]; return `${esc(o?o.short.toUpperCase():"?")} ${f.home?"H":"A"}`;}).join(" + ");
+    const v=(pk.take?vb:va)[pk.i];
+    return `<div class="pcell b${band(FDR,x.avg)}" title="GW${x.gw}: start ${esc(who.n)}, ${opps}">`
+      + `<b>GW${x.gw}${x.fx.length>1?" ×2":""}</b><strong>${esc(who.n)}</strong><u>${opps}${rotBy==="xp"?" · "+v.toFixed(1):""}</u></div>`;
   }).join("");
 
-  const played=pick.filter(x=>!x.blank);
-  const weeks=p=>played.filter(x=>x.who.i===p.i).map(x=>"GW"+x.gw).join(", ");
+  const played=picks.filter(pk=>!pk.blank);
+  const weeks=p=>played.filter(pk=>(pk.take?B:A).i===p.i).map(pk=>"GW"+gws[pk.i]).join(", ");
   const wa=weeks(A), wb=weeks(B);
   let when;
-  if(!played.length) when=`Neither of them has a fixture between GW${gwFrom} and GW${gwTo}.`;
-  else if(!wa||!wb) when=`<strong>${esc((wa?A:B).n)}</strong> has the better fixture every week here,`
-    + ` so there is nothing to rotate \u2014 you may as well just own him.`;
-  else when=`Start <strong>${esc(A.n)}</strong> in ${wa}.`
-    + ` Start <strong>${esc(B.n)}</strong> in ${wb}.`;
-
-  const sameTeam = A.t===B.t;
+  if(!played.length) when=`Neither of them has a fixture between GW${gws[0]} and GW${gws[n-1]}.`;
+  else if(!wa||!wb) when=`<strong>${esc((wa?A:B).n)}</strong> has the better week every time here, so there is nothing to rotate.`;
+  else when=`Start <strong>${esc(A.n)}</strong> in ${wa}. Start <strong>${esc(B.n)}</strong> in ${wb}.`;
+  const sameTeam = A.t===B.t && rotBy==="fix";
   const note = sameTeam
-    ? `<p class="rotnote">Both play for ${esc((D.teams[A.t]||{name:"the same club"}).name)}, so they share every`
-      + ` fixture \u2014 there is nothing here to rotate. Pick two from different clubs.</p>` : "";
+    ? `<p class="rotnote">Both play for ${esc((D.teams[A.t]||{name:"the same club"}).name)}, so they share every fixture. Rotate by expected points, or pick two from different clubs.</p>` : "";
+  const verdict = played.length ? `<p class="rotsum"><span><b>${U.f(total)}</b> rotating</span><span><b>${U.f(sum(better===A?va:vb))}</b> ${esc(better.n)} alone</span>`
+    + (Math.abs(g)<U.eps ? `<span>Rotation adds <b>nothing</b></span>`
+       : g>0 ? `<span class="up">Rotation adds <b>${U.d(g)}</b></span>`
+             : `<span>${esc((better===A?B:A).n)} only covers ${esc(better.n)}&rsquo;s blank weeks</span>`)
+    + `</p>` : "";
 
   out.innerHTML=`<div class="pairs"><div class="pair">
-    <div class="pairhead"><span class="pairname">${esc(A.n)}<s>/</s>${esc(B.n)}</span>
-      <span class="pairval">${Math.round(avg*100)}%
-        <span class="sub">${gain<0?"":"+"}${Math.round(gain*100)}</span></span></div>
-    <div class="pairstrip">${strip}</div>
+    <div class="pairhead"><span class="pairname">${esc(A.n)}<s>/</s>${esc(B.n)}</span><span class="pairmeta">${U.noun}, GW${gws[0]}–${gws[n-1]}</span></div>
+    <div class="pairstrip">${strip}</div>${verdict}
     <p class="rotwhen">${when}</p>${note}</div></div>`;
 }
 
 function foot(players){
   const thin=players.filter(p=>p.min<60);
-  let s=`Season totals from the FPL API; non-penalty xG, xA and shots from Understat. `
-   + `<b>xGI</b> is non-penalty xG plus xA. <b>DefCon</b> is the defensive-contribution count FPL scores on; <b>hit rate</b> is games he reached its threshold out of games he played. `
-   + `<b>xP</b> is expected FPL points over the next five gameweeks — the same projections as the Planner and the Players page, already allowing for how likely he is to play. `
-   + `Fixture ratings come from the same expected-goals model as the ticker, using its fitted constants.`;
-  if(scale==="p90")
-    s += ` <b>Per 90 divides by minutes played</b>, so a short cameo produces a huge rate off almost no football.`;
+  let s=`Season figures from the FPL API; non-penalty xG, xA and shots from Understat. <b>xGI</b> is non-penalty xG plus xA. `
+   + `<b>DefCon</b> is the defensive-contribution count FPL scores; <b>hit rate</b> is games he reached its threshold out of games he played. `
+   + `Rows marked <b>projected</b> are our model&rsquo;s, not results. Green marks the best figure as shown; no colour where they are level.`;
+  if(scale==="p90") s += ` <b>Per 90 divides by minutes played</b>, so a short cameo produces a huge rate off almost no football.`;
   if(thin.length && scale==="p90")
-    s += ` <b>${thin.map(p=>esc(p.n)).join(", ")}</b> ${thin.length===1?"has":"have"} under 60 minutes — read those per-90 numbers as noise.`;
+    s += ` <b>${thin.map(p=>esc(p.n)).join(", ")}</b> ${thin.length===1?"has":"have"} under 60 minutes: read those per-90 numbers as noise.`;
   $("#foot").innerHTML=s;
 }
 
@@ -736,67 +813,71 @@ function renderChips(){
   const c=$("#chips");
   if(!picked.length){ c.innerHTML=`<span class="none">No one picked yet.</span>`; return; }
   c.innerHTML=picked.map(id=>{
-    const p=P.players.find(x=>x.i===id); if(!p) return "";
+    const p=BYID.get(id); if(!p) return "";
     const t=D.teams[p.t]||{short:"?"};
-    return `<span class="chip">${headshot(p,t.short,22)}`
+    return `<span class="chip"><span class="sw" style="--k:${colourOf(p.i)}"></span>${headshot(p,t.short,22)}`
       + `<b>${esc(p.n)}</b><span>${esc(t.short.toUpperCase())}</span>`
       + `<button type="button" data-drop="${p.i}" aria-label="Remove ${esc(p.n)}">&times;</button></span>`;
-  }).join("");
+  }).join("") + (picked.length>=4 ? `<span class="none">Four is the most; adding another replaces the first.</span>` : "");
 }
 
 function searchResults(){
   const q=$("#q").value.trim().toLowerCase();
   const box=$("#results");
-  if(!q){ box.hidden=true; box.innerHTML=""; hi=-1; return; }
+  if(!q){ box.hidden=true; box.innerHTML=""; hi=-1; $("#q").setAttribute("aria-expanded","false"); return; }
   const rows=P.players
     .filter(p=>p.p===pos && !picked.includes(p.i))
-    .filter(p=>p.n.toLowerCase().includes(q)
-             || (D.teams[p.t]&&D.teams[p.t].name.toLowerCase().includes(q)))
+    .filter(p=>p.n.toLowerCase().includes(q) || (D.teams[p.t]&&D.teams[p.t].name.toLowerCase().includes(q)))
     .sort((a,b)=>b.pts-a.pts).slice(0,12);
   hi=-1;
-  box.hidden=!rows.length;
+  box.hidden=!rows.length; $("#q").setAttribute("aria-expanded",rows.length?"true":"false");
   box.innerHTML=rows.map(p=>{
     const t=D.teams[p.t]||{short:"?"};
-    return `<div data-add="${p.i}">${headshot(p,t.short,24)}`
+    return `<div role="option" id="opt${p.i}" data-add="${p.i}">${headshot(p,t.short,24)}`
       + `<span class="nm">${esc(p.n)}</span><span class="tm">${esc(t.short.toUpperCase())}</span>`
-      + `<span class="num">£${(p.c/10).toFixed(1)}m · ${p.pts}pts</span></div>`;
+      + `<span class="num">£${(p.c/10).toFixed(1)}m · ${p.pts} pts</span></div>`;
   }).join("");
 }
 function add(id){
   if(picked.includes(id)) return;
   if(picked.length>=4) picked.shift();      // four columns is as many as stays readable
   picked.push(id);
-  $("#q").value=""; $("#results").hidden=true;
+  $("#q").value=""; $("#results").hidden=true; $("#q").setAttribute("aria-expanded","false");
   render();
+}
+
+/* The address carries the comparison: ?p=12,45&pos=3&scale=p90&from=14&to=18.
+   It is also kept for this visit, so leaving for the Planner and coming back
+   finds the same players. */
+function syncUrl(){
+  const q=new URLSearchParams();
+  if(picked.length) q.set("p",picked.join(","));
+  q.set("pos",pos);
+  if(scale==="p90") q.set("scale","p90");
+  if(rotBy==="xp") q.set("rot","xp");
+  if(M && (gwFrom!==M.nextGw || gwTo!==Math.min(38,M.nextGw+5))){ q.set("from",gwFrom); q.set("to",gwTo); }
+  history.replaceState(null,"",location.pathname+"?"+q.toString());
+  try{ sessionStorage.setItem("fdb-compare",JSON.stringify({pos,picked})); }catch(e){}
+  if(M) rememberWindow(gwFrom,gwTo);
 }
 
 /* -------------------------------- events --------------------------------- */
 $("#posSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   pos=+b.dataset.pos;
   [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-  // The stat set changes with the position, so a leftover forward in a keeper
-  // table would have nothing to show. Keep only those that still fit.
-  picked=picked.filter(id=>{const p=P.players.find(x=>x.i===id); return p&&p.p===pos;});
+  // The stat set changes with the position, so keep only those that still fit.
+  picked=picked.filter(id=>{const p=BYID.get(id); return p&&p.p===pos;});
   $("#q").value=""; $("#results").hidden=true;
   render();});
 $("#scaleSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   scale=b.dataset.scale;
   [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
   render();});
+$("#rotBySeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return; rotBy=b.dataset.by; render();});
 
-/* ----------------------------- gameweek strip -----------------------------
- * Lifted from the fixtures page so the two behave identically: one click picks a
- * single gameweek, a second click on a later one spans the range, an earlier one
- * starts again. The presets underneath are the old dropdown's three choices plus
- * "next gameweek", and any of them abandons a half-made range.
- */
-// The readout above the ribbon; the ribbon itself is ribbon.js, shared with
-// the fixtures page.
 function paintWin(){
-  const n=gwTo-gwFrom+1, dl=D.deadlines||[];
-  const day=g=>{const iso=dl[g-1]; if(!iso) return "";
-    const [y,m,d]=iso.slice(0,10).split("-").map(Number);
-    return d+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1];};
+  const n=gwTo-gwFrom+1;
+  const day=g=>dayMonth((D.deadlines||[])[g-1]);
   $("#gwRead").innerHTML = gwFrom===gwTo
     ? `GW${gwFrom} <small>${gwFrom===M.nextGw?"next gameweek":"one gameweek"}${day(gwFrom)?" · "+day(gwFrom):""}</small>`
     : `GW${gwFrom}&thinsp;–&thinsp;GW${gwTo} <small>${n} gameweeks${day(gwFrom)?` · ${day(gwFrom)} – ${day(gwTo)}`:""}</small>`;
@@ -811,14 +892,12 @@ $("#rotGrid").addEventListener("click",e=>{
   render();});
 ["#slotA","#slotB"].forEach(s=>$(s).addEventListener("click",e=>{
   rotActive=e.currentTarget.dataset.slot;
-  const players=picked.map(id=>P.players.find(x=>x.i===id)).filter(Boolean);
-  paintRotPick(players);
+  paintRotPick(playersNow());
   const first=$("#rotGrid .rtb"); if(first && e.detail===0) first.focus();}));
 $("#rotSwap").addEventListener("click",()=>{const a=rotA; rotA=rotB; rotB=a; render();});
 $("#q").addEventListener("input",searchResults);
-$("#results").addEventListener("click",e=>{
-  const row=e.target.closest("[data-add]"); if(row) add(+row.dataset.add);});
-$("#chips").addEventListener("click",e=>{
+$("#results").addEventListener("click",e=>{const row=e.target.closest("[data-add]"); if(row) add(+row.dataset.add);});
+document.addEventListener("click",e=>{
   const b=e.target.closest("[data-drop]"); if(!b) return;
   picked=picked.filter(id=>id!==+b.dataset.drop); render();});
 $("#q").addEventListener("keydown",e=>{
@@ -827,46 +906,81 @@ $("#q").addEventListener("keydown",e=>{
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){
     e.preventDefault();
     hi=(hi+(e.key==="ArrowDown"?1:items.length-1))%items.length;
-    items.forEach((x,i)=>i===hi?x.setAttribute("data-on","1"):x.removeAttribute("data-on"));
+    items.forEach((x,i)=>{ if(i===hi){ x.setAttribute("data-on","1"); x.setAttribute("aria-selected","true"); } else { x.removeAttribute("data-on"); x.removeAttribute("aria-selected"); } });
+    $("#q").setAttribute("aria-activedescendant",items[hi].id);
   } else if(e.key==="Enter"){
     e.preventDefault(); add(+items[Math.max(0,hi)].dataset.add);
-  } else if(e.key==="Escape"){ $("#results").hidden=true; }
+  } else if(e.key==="Escape"){ $("#results").hidden=true; $("#q").setAttribute("aria-expanded","false"); }
 });
-document.addEventListener("click",e=>{
-  if(!e.target.closest(".search")) $("#results").hidden=true;});
+document.addEventListener("click",e=>{ if(!e.target.closest(".search")) $("#results").hidden=true; });
+let rz; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(playersNow().length>=2) renderXp(playersNow()); },150); });
+$("#copyLink").addEventListener("click",e=>{
+  const u=new URL(location.href); u.searchParams.set("from",gwFrom); u.searchParams.set("to",gwTo);
+  shareLink(u.href,e.currentTarget);});
+exportButtons($("#exportBtns"),format=>{
+  const players=playersNow(); if(players.length<2) return null;
+  // the gameweeks that fit beside a Total column, and the total over those alone
+  const gws=xpGws().gws.slice(0,MAXCOLS[format]-1); if(!gws.length) return null;
+  const opp=(p,g)=>{ const l=(M.fixtures(g,g)[p.t]||[]); return l.length ? l.map(f=>`${(D.teams[f.opp]||{short:"?"}).short.toUpperCase()} ${f.home?"H":"A"}`).join("+") : "blank"; };
+  return {
+    title:`Expected points: ${players.map(p=>p.n).join(" v ")}`,
+    subtitle:`${POSNAME[pos]} · GW${gws[0]}–GW${gws[gws.length-1]} · projected FPL points, allowing for minutes · ${D.season}`,
+    corner:"Player",
+    columns:[...gws.map(g=>({label:`GW${g}`})), {label:"Total"}],
+    rows:players.map(p=>{ const t=D.teams[p.t]||{short:"?"};
+      const vals=gws.map(g=>xpAt(p,g));
+      return {label:p.n, sub:`${t.short.toUpperCase()} · £${(p.c/10).toFixed(1)}m · ${p.own.toFixed(1)}% owned`, crest:t.short,
+        cells:[...gws.map((g,i)=>({text:vals[i]==null?"–":vals[i].toFixed(1), sub:opp(p,g)})),
+               {text:vals.reduce((a,v)=>a+(v||0),0).toFixed(1)}]}; }),
+    note:"Projections from the Fantasy DataBase points model; not results.",
+    filename:`fdb-compare-${players.map(p=>p.i).join("-")}`,
+  };
+});
 
 /* --------------------------------- boot ---------------------------------- */
-Promise.all([
-  fetch("data.json?t="+Date.now()).then(r=>{if(!r.ok)throw new Error("data.json "+r.status);return r.json();}),
-  fetch("players.json?t="+Date.now()).then(r=>{if(!r.ok)throw new Error("players.json "+r.status);return r.json();}),
-  // Optional: absent or unreachable simply means every gameweek uses the model,
-  // which is the normal state beyond the next round or two.
-  fetch("market.json?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)
-]).then(([d,pl,mk])=>{
-  D=d; P=pl;
+Promise.all([getJSON("data.json"), getJSON("players.json"), getJSON("market.json",{optional:true})])
+.then(([d,pl,mk])=>{
+  D=d; P=pl; BYID=new Map(pl.players.map(p=>[p.i,p]));
   // Understat down: players.json's npxg is FPL's xG, penalties included.
-  if(pl.xgSource==="fpl")
-    for(const rows of Object.values(STATS)) for(const r of rows) if(r[0]==="npxg") r[1]="xG";
-  // market.json is keyed by short code; the model works in FPL team ids.
+  if(pl.xgSource==="fpl") for(const rows of Object.values(STATS)) for(const r of rows) if(r[0]==="npxg") r[1]="xG";
   MARKET=marketByTeamId(mk&&mk.gw, d.teams);
   M=fromData(d,{market:MARKET});
-  gwFrom=M.nextGw; gwTo=Math.min(38, M.nextGw+5);   // the old default: the next six
+  const qf=parseInt(Q.get("from"),10), qt=parseInt(Q.get("to"),10), mem=recallWindow(M.nextGw);
+  if(Number.isInteger(qf)&&Number.isInteger(qt)&&qf>=M.nextGw&&qt<=38&&qf<=qt){ gwFrom=qf; gwTo=qt; }
+  else if(mem){ gwFrom=mem.from; gwTo=mem.to; }
+  else { gwFrom=M.nextGw; gwTo=Math.min(38, M.nextGw+5); }
   RIB=ribbon({pick:$("#gwPick"), prev:$("#gwPrev"), next:$("#gwNext"), hint:$("#gwHint"),
     presets:[...document.querySelectorAll("#presets button")], deadlines:d.deadlines||[], first:M.nextGw,
     change:(a,b)=>{ gwFrom=a; gwTo=b; render(); }});
-  $("#stamp").textContent=`${d.season} · next GW${M.nextGw} · updated `
-    + new Date(d.generated).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  stamp([d.season, `next GW${M.nextGw}`], pl.generated||d.generated);
 
-  // Open on something worth looking at rather than an empty table: the two
-  // highest-scoring defenders so far.
-  const seed=pl.players.filter(p=>p.p===pos).sort((a,b)=>b.pts-a.pts).slice(0,2);
-  picked=seed.map(p=>p.i);
+  // Who to show, in order of preference: the address (?p=), what was on
+  // screen earlier this visit, else the two highest-scoring defenders. A lone
+  // player sent from elsewhere is paired with the best-projected rival in his
+  // position, so there is always something to compare.
+  const fromUrl=(Q.get("p")||"").split(",").map(Number).filter(id=>BYID.has(id));
+  let saved=null; try{ saved=JSON.parse(sessionStorage.getItem("fdb-compare")||"null"); }catch(e){}
+  if(fromUrl.length){
+    pos=BYID.get(fromUrl[0]).p;
+    picked=fromUrl.filter(id=>BYID.get(id).p===pos).slice(0,4);
+    if(picked.length===1){
+      const keep=(saved&&saved.pos===pos?saved.picked:[]).filter(id=>BYID.has(id)&&id!==picked[0]&&BYID.get(id).p===pos);
+      const xs=p=>{ const {off,gws}=xpWindow(); return Array.isArray(p.xp)?p.xp.slice(off,off+gws.length).reduce((a,v)=>a+(v||0),0):0; };
+      const rival=keep[keep.length-1] ?? pl.players.filter(p=>p.p===pos&&p.i!==picked[0]).sort((a,b)=>xs(b)-xs(a))[0]?.i;
+      if(rival!=null) picked.push(rival);
+    }
+  } else if(saved && [1,2,3,4].includes(saved.pos) && Array.isArray(saved.picked) && saved.picked.length){
+    pos=saved.pos; picked=saved.picked.filter(id=>BYID.has(id)&&BYID.get(id).p===pos).slice(0,4);
+  } else {
+    picked=pl.players.filter(p=>p.p===pos).sort((a,b)=>b.pts-a.pts).slice(0,2).map(p=>p.i);
+  }
+  [...$("#posSeg").children].forEach(x=>x.setAttribute("aria-pressed",+x.dataset.pos===pos?"true":"false"));
+  [...$("#scaleSeg").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.scale===scale?"true":"false"));
   render();
 }).catch(err=>{
-  $("#statTable").innerHTML=`<tbody><tr><td class="empty">Could not load the data files.<br>
-    If you opened this page from your own computer rather than the web address, the browser
-    blocks it from reading them — that is expected. Open it at
-    fantasydatabase.app instead.</td></tr></tbody>`;
+  $("#statTable").innerHTML=`<tbody><tr><td>${failHtml("The player data could not be loaded.")}</td></tr></tbody>`;
+  $("#stamp").textContent="Could not load the data";
+  $("#xpChart").innerHTML="";
   console.error(err);
 });
 </script>
@@ -881,23 +995,24 @@ addEventListener("error",function(e){
   var s=document.querySelector("#stamp"); if(s) s.textContent="Could not load";
   var box=document.querySelector("#statTable"); if(!box) return;
   box.innerHTML='<tbody><tr><td class="empty">'
-    +"Could not load the ratings model. Refresh the page \u2014 if it keeps happening, "
-    +"the site is probably mid-update.</td></tr></tbody>";
+    +"<b>The page could not finish loading.</b> Refresh it; if this keeps happening, "
+    +"the site is probably part-way through an update.</td></tr></tbody>";
 },true);
 </script>
 
 <footer class="site-legal">
-  <style>
-    .site-legal{max-width:1220px;margin:0 auto;padding:0 18px 36px;font-family:Barlow,Arial,Helvetica,sans-serif;
-      font-size:12px;line-height:1.6;color:#B9A3BE}
-    .site-legal p{margin:0;padding-top:14px;border-top:1px solid #4B1A52}
-    .site-legal a{color:#B9A3BE;text-decoration:underline;text-underline-offset:2px}
-    .site-legal a:hover{color:#FFFFFF}
-    @media (max-width:700px){.site-legal{padding:0 12px 30px}}
-  </style>
+  <nav class="fl" aria-label="More">
+    <a href="/methodology">Methodology</a>
+    <a href="/privacy">Privacy</a>
+    <a href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support the site</a>
+    <a href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://x.com/FDBApp" target="_blank" rel="noopener">X</a>
+    <a href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener">YouTube</a>
+  </nav>
   <p>Fantasy DataBase is an independent fan site, not affiliated with or endorsed by the Premier League or
-    Fantasy Premier League. Ratings are estimates, not advice. &middot; Team projections draw on
-    <a href="https://elevenify.com/" rel="noopener">elevenify.com</a>, with thanks. &middot; <a href="/privacy">Privacy</a></p>
+    Fantasy Premier League. Projections are estimates, not advice. Data from the Fantasy Premier League API,
+    <a href="https://understat.com/" rel="noopener">Understat</a>, <a href="https://elevenify.com/" rel="noopener">Elevenify</a>
+    (with thanks) and bookmakers&rsquo; odds.</p>
 </footer>
 </body>
 </html>

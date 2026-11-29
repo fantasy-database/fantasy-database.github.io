@@ -36,8 +36,8 @@ export function ribbon({ pick, prev, next, presets = [], hint, deadlines, first,
     const iso = deadlines[g - 1], m = iso ? +iso.slice(5, 7) - 1 : -1;
     const mon = m !== lastMon && m >= 0 ? MON[m].toUpperCase() : ""; lastMon = m;
     const day = iso ? `, ${+iso.slice(8, 10)} ${MON[m]}` : "";
-    h += `<button type="button" class="gwb" data-gw="${g}" aria-label="Gameweek ${g}${day}">`
-       + `<s aria-hidden="true">${mon}</s><b>${g}</b></button>`;
+    h += `<button type="button" class="gwb" data-gw="${g}">`
+       + `<s aria-hidden="true">${mon}</s><b><span class="vh">Gameweek </span>${g}<span class="vh">${day}</span></b></button>`;
   }
   pick.innerHTML = h;
 

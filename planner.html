@@ -3,63 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Load your FPL team and plan up to eight gameweeks ahead: expected points for every player, transfers, bank, free transfers and chips carried week to week.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231E0021'/><g fill='%2300FF87'><rect x='10' y='42' width='8' height='12' rx='2'/><rect x='22' y='34' width='8' height='20' rx='2'/><rect x='34' y='26' width='8' height='28' rx='2'/><rect x='46' y='16' width='8' height='38' rx='2'/></g></svg>">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1E0021">
-<meta name="apple-mobile-web-app-title" content="Fantasy DB">
-<title>Fantasy DataBase</title>
+<title>Free FPL Transfer &amp; Team Planner – Fantasy DataBase</title>
+<meta name="description" content="Load your FPL team by ID and plan transfers, captains and chips up to eight gameweeks ahead, with expected points, bank, selling prices and free transfers tracked.">
+<link rel="canonical" href="https://fantasydatabase.app/planner">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fantasy DataBase">
-<meta property="og:title" content="Fantasy DataBase">
-<meta property="og:description" content="Load your FPL team and plan up to eight gameweeks ahead: expected points for every player, transfers, bank, free transfers and chips carried week to week.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Free FPL Transfer &amp; Team Planner – Fantasy DataBase">
+<meta property="og:description" content="Load your FPL team by ID and plan transfers, captains and chips up to eight gameweeks ahead, with expected points, bank, selling prices and free transfers tracked.">
 <meta property="og:url" content="https://fantasydatabase.app/planner">
-<link rel="canonical" href="https://fantasydatabase.app/planner">
 <meta property="og:image" content="https://fantasydatabase.app/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fantasy DataBase">
+<meta property="og:image:alt" content="Fantasy DataBase — FPL fixture ticker, player database and squad planner">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FDBApp">
+<meta name="twitter:title" content="Free FPL Transfer &amp; Team Planner – Fantasy DataBase">
+<meta name="twitter:description" content="Load your FPL team by ID and plan transfers, captains and chips up to eight gameweeks ahead, with expected points, bank, selling prices and free transfers tracked.">
+<meta name="apple-mobile-web-app-title" content="Fantasy DB">
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/ui.css?v=20261101d">
+<link rel="stylesheet" href="/ui.css?v=20261129">
 <style>
-  :root{
-    --ground:#1E0021; --surface:#2E0634; --surface-2:#3D0F44;
-    --border:#4B1A52; --border-strong:#663570;
-    --ink:#FFFFFF; --muted:#B9A3BE; --accent:#00FF87; --accent-ink:#1E0021;
-    --good:#05E585; --bad:#FF1751; --warn:#FFC845;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--ground);color:var(--ink);
-    font-family:Barlow,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;
-    -webkit-font-smoothing:antialiased}
-  .wrap{max-width:1220px;margin:0 auto;padding:26px 18px 60px}
-
-  .mast{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 26px;
-    padding-bottom:14px;border-bottom:3px solid var(--accent)}
-  .mast h1{font-weight:800;font-size:clamp(26px,4.4vw,40px);line-height:.98;
-    letter-spacing:-.03em;margin:0}
-  .mast h1 em{font-style:normal;color:var(--accent)}
-  .brand{display:flex;align-items:center;gap:13px}
-  .brand .mark{flex:none;height:clamp(34px,5.4vw,50px);width:auto;display:block}
-  .mast .sect{margin:6px 0 0;font-family:"Roboto Mono",ui-monospace,monospace;
-    font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted)}
-  .eyebrow{font-family:"Roboto Mono",monospace;font-weight:600;font-size:10.5px;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
-  .nav{margin-left:auto;display:flex;gap:8px}
-  .nav a{font-weight:600;font-size:13px;text-decoration:none;color:var(--muted);
-    padding:7px 14px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border)}
-  .nav a[aria-current]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-  .nav{flex-wrap:wrap}
-  .nav a.coffee{color:var(--accent);border-color:var(--accent)}
-  .nav a.coffee:hover{background:var(--accent);color:var(--accent-ink)}
-  .nav a:hover{color:var(--ink)}
-  .nav a[aria-current]:hover{color:var(--accent-ink)}
-
   .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:18px;align-items:start}
   .card{background:var(--surface);border:0;
     border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
@@ -95,7 +67,7 @@
     background:#fff;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18);color:#1E0021;
     font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
   .adboard svg{height:17px;width:auto;flex:none}
-  .adboard span{color:#00A854} .adboard b{color:#1E0021}
+  .adboard span{color:#007A3D} .adboard b{color:#1E0021}
   .adboard.l{left:12px} .adboard.r{right:12px}
   .pitch{position:relative;z-index:1;display:grid;gap:22px}
   /* spread across the whole width, as FPL does, rather than bunched in the middle */
@@ -138,7 +110,7 @@
   /* FPL's own availability: yellow 75%, orange 50%, red 25% or out */
   .flag{display:inline-block;min-width:22px;height:17px;padding:0 5px;border-radius:9px;text-align:center;
     font-family:"Roboto Mono",monospace;font-size:9.5px;font-weight:800;line-height:17px;color:#1E0021;white-space:nowrap}
-  .flag.y{background:#FFC845} .flag.o{background:#FF9F1C} .flag.r{background:#FF1751;color:#fff}
+  .flag.y{background:#FFC845} .flag.o{background:#FF9F1C} .flag.r{background:var(--bad-solid);color:#fff}
   /* on the pitch: FPL's warning triangle top right, and the name bar in the same colour */
   .slot .warn{position:absolute;top:4px;right:4px;z-index:1;width:20px;height:18px;
     clip-path:polygon(50% 0,100% 100%,0 100%);font-family:Barlow,Arial,sans-serif;font-size:11px;font-weight:800;
@@ -152,7 +124,7 @@
   .import{margin-top:18px;background:var(--surface);border:0;
     border-radius:10px;box-shadow:var(--shadow);padding:13px 15px}
   .import .hd{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-  .import h3{margin:0;font-size:12px;font-weight:700;font-family:"Roboto Mono",monospace;
+  .import h2{margin:0;font-size:12px;font-weight:700;font-family:"Roboto Mono",monospace;
     letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .import input[type=text]{font:inherit;font-family:"Roboto Mono",monospace;font-size:13px;
     background:var(--surface-2);border:1px solid var(--border);color:var(--ink);
@@ -216,61 +188,57 @@
   .act button:hover{color:var(--ink);border-color:var(--accent)}
   .act button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
   .act button.pri:hover{color:var(--accent-ink);filter:brightness(1.08)}
-  .grid td.c:focus-visible,.slot:focus-visible,.grid thead th:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
 
-  /* ---- the plan grid ---- */
+  /* ---- the plan, a column a gameweek ---- */
   .plan{margin-top:18px}
   .plan h2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
-  .plan h2 .sum{margin-left:auto;font-size:11px;letter-spacing:.06em;text-transform:none;color:var(--ink)}
-  .plan h2 .sum b{color:var(--accent);font-size:13px}
-  .plan h2 .sum .d{color:var(--muted)}
-  .planbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:10px;font-size:12.5px;color:var(--muted)}
-  .stepper{display:inline-flex;align-items:center;gap:0;border:1px solid var(--border);border-radius:7px;overflow:hidden;vertical-align:middle}
-  .stepper button{font:inherit;font-weight:700;width:28px;height:28px;border:0;background:var(--surface-2);color:var(--ink);cursor:pointer}
-  .stepper button:hover{color:var(--accent)}
-  .stepper b{min-width:26px;text-align:center;font-family:"Roboto Mono",monospace;color:var(--ink)}
-  .planbar .src{font-size:11.5px}
-  .planbar .act{margin:0 0 0 auto}
+  .plan h2 .sum{margin-left:auto;font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--muted)}
+  .plan h2 .sum b{color:var(--ink);font-size:13px}
+  .plan h2 .sum b.up{color:var(--accent)} .plan h2 .sum b.down{color:#FF8AA3}
   .gridwrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;-webkit-overflow-scrolling:touch}
-  table.grid{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}
-  .grid th,.grid td{padding:0;border-bottom:1px solid var(--border);text-align:center}
-  .grid thead th{position:sticky;top:0;background:var(--surface-2);font-family:"Roboto Mono",monospace;
-    font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);padding:7px 4px;cursor:pointer;white-space:nowrap}
-  .grid thead th.on{color:var(--accent-ink);background:var(--accent)}
-  .grid thead th small{display:block;font-size:9px;font-weight:600;letter-spacing:.04em}
-  .grid .who{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;padding:4px 8px;
-    min-width:120px;max-width:150px;border-right:1px solid var(--border)}
-  .grid thead .who{z-index:2;cursor:default}
-  .grid .who .nm{display:block;font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .grid .who .tm{display:block;font-family:"Roboto Mono",monospace;font-size:9.5px;color:var(--muted);text-transform:uppercase}
-  .grid .who i{float:left;width:4px;height:26px;border-radius:2px;margin:1px 7px 0 0}
-  .grid tr.gap td,.grid tr.gap th{border-bottom:2px solid var(--border-strong)}
-  .grid td.c{min-width:62px;height:44px;cursor:pointer;position:relative;padding:3px 3px;line-height:1.15}
-  .grid td.c:hover{background:var(--surface-2)}
-  .grid td.c.on{background:rgba(0,255,135,.06)}
-  .grid td.c .x{display:block;font-family:"Roboto Mono",monospace;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums}
-  .grid td.c .o{display:block;font-family:"Roboto Mono",monospace;font-size:9px;color:var(--muted);letter-spacing:.03em}
-  .grid td.c .n{display:block;font-size:10.5px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72px;margin:0 auto}
-  .grid td.c.bench .x,.grid td.c.bench .n{opacity:.45}
-  .grid td.c.bench{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.025) 6px 12px)}
-  .grid td.c.in{box-shadow:inset 3px 0 0 var(--accent)}
-  .grid td.c.sel{outline:2px solid var(--accent);outline-offset:-2px}
-  .grid td.c .cp{position:absolute;top:2px;right:3px;font-family:"Roboto Mono",monospace;font-size:8.5px;font-weight:800;
-    background:var(--accent);color:var(--accent-ink);border-radius:3px;padding:0 3px;line-height:13px}
-  .grid td.c .cp.v{background:var(--muted);color:var(--ground)}
-  .grid tfoot th,.grid tfoot td{font-family:"Roboto Mono",monospace;font-size:11px;padding:6px 3px;color:var(--muted);border-bottom:1px solid var(--border)}
-  .grid tfoot th.who{font-family:Barlow,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-left:19px}
-  .grid tfoot tr.tot td{font-size:14px;font-weight:700;color:var(--ink)}
-  .grid tfoot tr.tot td.on{color:var(--accent)}
-  .grid tfoot td.bad{color:var(--bad)}
-  .grid tfoot td .chip{display:inline-block;background:var(--warn);color:var(--ground);border-radius:3px;padding:0 4px;font-weight:700;font-size:9.5px}
-  .gridkey{display:flex;flex-wrap:wrap;gap:4px 16px;margin:9px 2px 0;font-size:11.5px;color:var(--muted)}
-  .gridkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--surface-2)}
-  .gridkey .k-in::before{box-shadow:inset 3px 0 0 var(--accent)}
-  .gridkey .k-bench::before{background:repeating-linear-gradient(135deg,var(--surface-2) 0 3px,var(--border) 3px 6px)}
-  .gridkey .k-c::before{background:var(--accent)}
-  .gridkey .k-none::before{display:none}
+  table.tl{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+  .tl th,.tl td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;
+    font-family:"Roboto Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .tl tbody th{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;font-family:Barlow,Arial,sans-serif;
+    font-weight:600;color:var(--muted);border-right:1px solid var(--border)}
+  .tl thead th{background:var(--surface-2);padding:0}
+  .tl thead th:first-child{position:sticky;left:0;z-index:2;padding:6px 8px;text-align:left;font-family:Barlow,Arial,sans-serif;color:var(--muted);font-weight:600}
+  .tl thead button{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;cursor:pointer;width:100%;padding:6px 8px;text-align:right}
+  .tl thead button small{display:block;font-weight:500;color:var(--muted);font-size:10px}
+  .tl thead button:hover{color:var(--accent)}
+  .tl thead button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .tl .on{background:rgba(0,255,135,.07)}
+  .tl thead th.on{background:var(--accent)} .tl thead th.on button,.tl thead th.on button small{color:var(--accent-ink)}
+  .tl td.mv{white-space:normal;min-width:118px;text-align:left;font-family:Barlow,Arial,sans-serif;font-size:12px;line-height:1.35}
+  .tl td.mv span{display:block}
+  .tl td.mv .o{color:var(--muted);text-decoration:line-through}
+  .tl td.mv .i{color:var(--accent);font-weight:600}
+  .tl td.bad{color:#FF8AA3} .tl td.dim{color:var(--muted)}
+  .tl tr.tot td{font-weight:700;color:var(--ink);font-size:13.5px}
+  .tl tr.cum td{color:var(--muted)}
+  .tl td.up{color:var(--accent)} .tl td.down{color:#FF8AA3}
+  .tl .chip{display:inline-block;background:var(--warn);color:var(--ground);border-radius:3px;padding:0 5px;font-weight:700;font-size:10.5px}
+  .tlnote{margin:10px 0 0;font-size:12px;color:var(--muted);max-width:110ch}
+  .tlnote b{color:var(--ink);font-weight:600}
+  #planExport{margin-top:10px}
+  .slot:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .p:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .p.find{box-shadow:inset 3px 0 0 var(--accent)}
+  .tlist li .g{font-family:"Roboto Mono",monospace;font-size:11px;color:var(--muted);margin-left:4px}
+  .tlist li .g.up{color:var(--accent)} .tlist li .g.down{color:#FF8AA3}
+  .idhelp{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+  .idhelp summary{cursor:pointer;color:var(--accent);width:max-content}
+  .idhelp summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  .idhelp ol{margin:8px 0 0;padding-left:20px} .idhelp li{margin:3px 0}
+  .idhelp p{margin:6px 0 0}
+  .idhelp b,.idhelp code b{color:var(--ink)}
+  .idhelp code{font-family:"Roboto Mono",monospace;font-size:11.5px;background:var(--surface-2);padding:1px 4px;border-radius:4px}
+  .wonly{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+  .selbar a.lnk{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;padding:7px 4px}
+  .selbar a.lnk:hover{text-decoration:underline}
+  /* the pitch holds its height while the data arrives, so nothing below it jumps */
+  .grass{min-height:990px}
 
   /* ---- the week being edited ---- */
   .weekctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
@@ -298,7 +266,6 @@
   .slot.subok::after{content:"\21C5";position:absolute;bottom:-9px;left:calc(50% - 9px);width:18px;height:18px;border-radius:50%;
     background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;line-height:18px}
   .slot.subno{opacity:.38;cursor:default}
-  .grid td.c.subok{box-shadow:inset 0 0 0 2px var(--accent);background:rgba(0,255,135,.12)}
   .pitchhint{margin:10px 0 8px;font-size:12.5px;color:var(--muted)}
   .pitchhint b{color:var(--ink)}
   .pickmsg{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
@@ -364,7 +331,6 @@
     .cols{grid-template-columns:1fr}
     .wrap{padding:16px 0 44px}
     .mast,.cols,.note,.key,.banner,.plan,.import{margin-left:12px;margin-right:12px}
-    .grid .who{min-width:104px;max-width:118px}
     .slot{width:68px}
     .slot .nm{font-size:11px;padding:2px 2px}
     .slot img.kit{width:48px;margin:5px auto 3px}
@@ -380,23 +346,22 @@
     .slot .fxs .cell.mini{padding:2px 0 2px 2px}
     .slot .fxs .cell.mini .o{font-size:8px}
     .slot .fxs .cell.mini .o small{font-size:7px}
-    .grass{padding:42px 2px 12px}
+    .grass{padding:42px 2px 12px;min-height:880px}
     .adboard{height:24px;font-size:12px;padding:0 8px;top:8px}
     .adboard svg{height:14px}
     .adboard.l{left:8px} .adboard.r{right:8px}
 
-    .nav{margin-left:0;width:100%}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
 
 <!-- GoatCounter: cookieless visit counting. Dashboard at
      https://fantasydatabase.goatcounter.com/ -->
 <script data-goatcounter="https://fantasydatabase.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <!-- One shirt outline, shared by every kit on the page. The kits are drawn from
      club colours rather than loaded as images: nothing to fetch, nothing borrowed. -->
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -408,7 +373,7 @@
   <header class="mast">
     <div>
       <span class="eyebrow" id="stamp">Loading…</span>
-      <div class="brand">
+      <a class="brand" href="/" aria-label="Fantasy DataBase — home">
         <svg class="mark" viewBox="0 0 68 54" fill="none" aria-hidden="true" focusable="false">
           <rect x="8" y="3" width="52" height="35" rx="4.5" stroke="#00FF87" stroke-width="4.5"/>
           <g fill="#00FF87">
@@ -421,9 +386,9 @@
           <path d="M3 47.5h62a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 47.5Z" fill="#00FF87"/>
           <path d="M28 43.5h12l-1.5 1.8h-9L28 43.5Z" fill="#1E0021"/>
         </svg>
-        <h1><em>Fantasy</em> DataBase</h1>
-      </div>
-      <p class="sect">Squad planner</p>
+        <span class="word"><em>Fantasy</em> DataBase</span>
+      </a>
+      <h1 class="sect">FPL squad planner</h1>
       <div class="socials">
         <span class="lab">Follow</span>
         <a class="tt" href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on TikTok (@fantasydbapp)" title="TikTok · @fantasydbapp"><img src="/social/tiktok.png" alt="" width="28" height="28"></a>
@@ -431,21 +396,31 @@
         <a class="yt" href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on YouTube (@FDBApp)" title="YouTube · @FDBApp"><img src="/social/youtube.png" alt="" width="40" height="28"></a>
       </div>
     </div>
-    <nav class="nav">
+    <nav class="nav" aria-label="Main">
       <a href="/">Fixtures</a>
       <a href="/players">Players</a>
       <a href="/compare">Compare</a>
       <a href="/planner" aria-current="page">Planner</a>
-      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener" title="Buy me a coffee">☕ Support</a>
+      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support</a>
     </nav>
   </header>
+  <p class="stalebar" id="stale" hidden></p>
+  <main id="main">
 
   <div class="import">
     <div class="hd">
-      <h3>Load your FPL team</h3>
-      <input type="text" id="teamId" inputmode="numeric" placeholder="Team ID" autocomplete="off">
+      <h2>Load your FPL team</h2>
+      <label class="vh" for="teamId">FPL team ID, or the address of your Points page</label>
+      <input type="text" id="teamId" inputmode="numeric" placeholder="Team ID" autocomplete="off" aria-describedby="idHelp">
       <button type="button" class="go" id="loadTeam">Load</button>
-      <span class="hint" style="margin:0">Your ID is the number in your FPL "Points" page address.</span>
+      <details class="idhelp" id="idHelp"><summary>Where is my team ID?</summary>
+        <ol>
+          <li>Open <b>fantasy.premierleague.com</b> in a browser (the FPL app does not show it) and go to <b>Points</b>.</li>
+          <li>The address reads like <code>fantasy.premierleague.com/entry/<b>1234567</b>/event/12</code>. The number after <code>entry/</code> is your ID.</li>
+          <li>Type it here, or paste the whole address: the ID is picked out of it.</li>
+        </ol>
+        <p>Only public data is read: the same squad anyone can see on FPL. Nothing is sent back and no login is needed.</p>
+      </details>
     </div>
     <div id="importSteps" hidden></div>
     <p class="msg" id="importMsg"></p>
@@ -472,10 +447,11 @@
             <span class="stepper"><button type="button" id="ftDown" aria-label="One fewer free transfer">&minus;</button><b id="ftNow">1</b><button type="button" id="ftUp" aria-label="One more free transfer">+</button></span>
             <span class="src" id="ftSrc"></span></span>
           <label>Chip <select id="chip"></select></label>
-          <div class="act"><button type="button" id="resetWeek">Undo this week</button></div>
+          <div class="act"><button type="button" id="undo" disabled title="Undo the last change to the plan (Ctrl+Z)">Undo</button>
+            <button type="button" id="resetWeek">Clear this week</button></div>
         </div>
         <ul class="tlist" id="tlist"></ul>
-        <ul class="problems" id="problems"></ul>
+        <ul class="problems" id="problems"><li>Click an empty shirt to pick a player for that spot, or load your FPL team above. Captain and vice are picked for you once all 15 are in.</li></ul>
         <p class="pitchhint" id="pitchHint" hidden>Click any player to <b>transfer</b> him, make him <b>captain</b> or <b>vice</b>, or <b>substitute</b> him. To reorder the bench, substitute one sub for another.</p>
 
         <div class="stadium">
@@ -509,7 +485,7 @@
           <button type="button" class="pri" id="toPlan" hidden>Plan transfers with this squad &rarr;</button>
           <button type="button" id="autoXI">Pick the best XI I can</button>
           <button type="button" id="editSquad" hidden title="Change the squad you start from, before any transfers">Change starting squad</button>
-          <button type="button" id="resetPlan" hidden>Undo every week</button>
+          <button type="button" id="resetPlan" hidden>Clear every week</button>
           <button type="button" id="clear">Clear squad</button>
         </div>
       </div>
@@ -530,7 +506,7 @@
           <input type="search" id="q" placeholder="Search player or team" autocomplete="off">
         </div>
         <div class="ctl">
-          <select id="sort">
+          <select id="sort" aria-label="Sort the list">
             <option value="xp">Sort: projected points</option>
             <option value="fx">Sort: easiest fixtures</option>
             <option value="pts">Sort: points so far</option>
@@ -538,12 +514,26 @@
             <option value="cheap">Sort: cheapest</option>
             <option value="own">Sort: most owned</option>
           </select>
+          <label class="wonly"><input type="checkbox" id="watchOnly"> Watchlist only</label>
         </div>
         <div class="listhd" id="listHd"></div>
         <div class="list" id="list"></div>
       </div>
     </section>
   </div>
+
+  <section class="card plan" id="planCard" hidden aria-labelledby="planHead">
+    <h2 id="planHead"><span>Your plan, gameweek by gameweek</span><span class="sum" id="planSum"></span></h2>
+    <div class="body">
+      <div class="gridwrap"><table class="tl" id="tl"></table></div>
+      <p class="tlnote"><b>Expected points</b> are your best eleven on our projections (or the players you have
+        picked to start), with the captain counted twice, three times on a Triple Captain, the bench added on a
+        Bench Boost, and 4 taken off for each hit. If the captain is projected nothing (no game, or ruled out),
+        the vice-captain&rsquo;s points are doubled instead. <b>Automatic substitutions are not counted</b>; each player&rsquo;s projection already allows
+        for his chance of playing. <b>vs no transfers</b> runs the same weeks with every planned transfer taken out.</p>
+      <div class="toolrow" id="planExport"></div>
+    </div>
+  </section>
 
   <div class="banner" id="about" hidden></div>
 
@@ -554,21 +544,16 @@
     or pasted by hand sells at today's prices. Automatic substitutions are not counted.
     Load your team again after each deadline to bring in the transfers you actually made.
   </p>
+  </main>
 </div>
 <div class="selbar" id="selbar" hidden></div>
 
 <script type="module" id="app">
 import { DEFAULT_RULES, sellPrice, validateSquad, validateXI, chipAvailable,
-         simulate, ftFromHistory, chipsFromHistory, purchasePrices, priceInWeek } from "./planner.js?v=20261106";
-import { fromData, marketByTeamId, goodClamped, bandOf } from "./model.js?v=20261106";
-
-const CLUB={ars:"#EF0107",avl:"#670E36",bou:"#DA291C",bre:"#E30613",bha:"#0057B8",
-che:"#034694",cov:"#6CACE4",cry:"#1B458F",eve:"#003399",ful:"#CC0000",hul:"#F18A01",
-ips:"#3A64A3",lee:"#FFCD00",liv:"#C8102E",mci:"#6CABDD",mun:"#DA291C",new:"#41B6E6",
-nfo:"#DD0000",tot:"#132257",sun:"#EB172B"};
-// A club crest from /crests, falling back to the club-colour bar if it fails.
-const crest=(short,size)=>`<span class="crest" style="--c:${CLUB[short]||"#888"};--cs:${size}px">`
-  + `<img src="/crests/${short}.png" alt="" width="${size}" height="${size}" decoding="async" onerror="this.remove()"></span>`;
+         simulate, ftFromHistory, chipsFromHistory, purchasePrices, priceInWeek } from "./planner.js?v=20261129";
+import { fromData, marketByTeamId, goodClamped, bandOf } from "./model.js?v=20261129";
+import { crest, esc, getJSON, stamp, failHtml, watchlist } from "./site.js?v=20261129";
+import { exportButtons, MAXCOLS } from "./export.js?v=20261129";
 const POSNAME={1:"GK",2:"DEF",3:"MID",4:"FWD"};
 // Home kits, drawn rather than downloaded: body colour, trim colour, and which
 // of three patterns to use. Close enough to be recognised at 34 pixels, and it
@@ -644,6 +629,8 @@ let R=[];               // the plan, run
 let staleNote="";
 let editing=false;       // changing the starting squad by hand, in the builder
 let importSeq=0;         // the latest import; an older one's late reply is ignored
+let FIND=null;           // a player sent here from another page, marked in the list
+let DEADLINES=[];
 
 /* ---------------------------------------------------------------------------
  * The fixture colours are model.js, the same file the ticker and the
@@ -678,7 +665,6 @@ let BUY={};
 let PRICES={};             // today's price of every player, by id
 const owned=p=>({...toRules(p), buy: typeof BUY[p.i]==="number" ? BUY[p.i] : p.c});
 const teamName=id=>(TEAMS[id]?TEAMS[id][0]:"team "+id);
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=v=>"£"+(v/10).toFixed(1)+"m";
 const f1=v=>(Math.round(v*10)/10).toFixed(1);
 
@@ -721,6 +707,35 @@ function load(){
 function savePlan(){
   try{ localStorage.setItem(PLAN_KEY,JSON.stringify({...plan, forGw:NEXT_GW})); }catch(e){}
   saveDrafts();
+  remember();
+}
+/* Undo. Each saved change to the weeks being edited (your team's, or the
+ * draft on screen) is kept as a snapshot; Undo steps back one. The history is
+ * for this page visit and this tab only, and starts again when you switch
+ * between your team and a draft, or load a team. */
+let HIST=[];
+// Empty weeks are left out: drawing a week creates an empty entry for it, and
+// that is not a change anyone made.
+const snapshot=()=>{ const W=curWeeks(), o={};
+  for(const g of Object.keys(W).sort((a,b)=>a-b)){ const w=W[g];
+    if(w.transfers.length||w.chip||w.start.length||w.bench.length||w.order.length||w.captain!=null||w.vice!=null) o[g]=w; }
+  return JSON.stringify(o); };
+function remember(){
+  const s=snapshot();
+  if(HIST[HIST.length-1]!==s){ HIST.push(s); if(HIST.length>60) HIST.shift(); }
+  const u=document.getElementById("undo"); if(u) u.disabled=HIST.length<2;
+}
+function undo(){
+  if(HIST.length<2) return;
+  HIST.pop();
+  const prev=JSON.parse(HIST[HIST.length-1]), weeks={};
+  for(const g in prev) weeks[g]=cleanWeek(prev[g]);
+  const d=cur!==null?draftById(cur):null;
+  if(d) d.weeks=weeks; else plan.weeks=weeks;
+  sel=null; selling=false; subbing=false;
+  try{ localStorage.setItem(PLAN_KEY,JSON.stringify({...plan, forGw:NEXT_GW})); }catch(e){}
+  saveDrafts(); render();
+  $("#undo").disabled=HIST.length<2;
 }
 function loadPlan(){
   try{
@@ -820,7 +835,7 @@ function suggestName(ws){
   return (s||"Draft").slice(0,40);
 }
 function switchTo(id){
-  cur=id; sel=null; selling=false; subbing=false;
+  cur=id; sel=null; selling=false; subbing=false; HIST=[];
   dui={mode:null,name:"",touched:false,del:false};
   saveDrafts(); render();
 }
@@ -1168,15 +1183,18 @@ function render(){
       saveDrafts();
     }
     R=runPlan(curWeeks());
+    if(!HIST.length) remember();
     const w=resultFor(active);
     if(sel!==null && !(w&&w.state.squad.some(p=>p.id===sel))){ sel=null; selling=false; subbing=false; }
     SUBOK = subbing&&sel!==null ? subPartners(w,sel) : new Set();
     renderPlan();
     renderWeek(w);
     renderDrafts();
+    renderTimeline();
   }else{
     R=[]; sel=null; selling=false; subbing=false; SUBOK=new Set();
     $("#drafts").hidden=true;
+    $("#planCard").hidden=true;
     renderBuilder();
   }
   renderSelbar();
@@ -1242,6 +1260,58 @@ function renderBuilder(){
   $("#problems").innerHTML = done
     ? `<li>A legal squad, inside budget.</li>`
     : problems.slice(0,6).map(p=>`<li>${esc(p)}</li>`).join("");
+}
+
+/* ---- the plan, gameweek by gameweek ------------------------------------
+ * Everything the plan does, in one table: the transfers, what they cost, the
+ * chip, who wears the armband, the bank, and the expected points week by
+ * week and in total. "vs no transfers" runs the same weeks again with every
+ * planned transfer taken out (chips and armband choices kept), so the bottom
+ * line is what the transfers themselves are projected to add. */
+let BASE_R=[];
+const nm=id=>{ const p=byId(id); return p?p.n:String(id); };
+function renderTimeline(){
+  const card=$("#planCard"); card.hidden=false;
+  const W=curWeeks(), noMoves={};
+  for(const g in W) noMoves[g]={...W[g], transfers:[]};
+  BASE_R=runPlan(noMoves);
+  let cum=0, cumBase=0;
+  const cols=R.map((w,i)=>{ cum+=w.points.total; cumBase+=BASE_R[i].points.total; return {w, cum, diff:cum-cumBase}; });
+  const head=`<thead><tr><th scope="col">Gameweek</th>${cols.map(({w})=>`<th scope="col" class="${w.gw===active?"on":""}">`
+    + `<button type="button" data-goto="${w.gw}" aria-label="Show gameweek ${w.gw} on the pitch"${w.gw===active?' aria-current="true"':""}>GW${w.gw}<small>${esc(dayMonthShort(w.gw))}</small></button></th>`).join("")}</tr></thead>`;
+  const row=(label,cell,cls="")=>`<tr class="${cls}"><th scope="row">${label}</th>${cols.map(c=>cell(c)).join("")}</tr>`;
+  const on=c=>c.w.gw===active?" on":"";
+  const body=[
+    row("Transfers",({w})=>{ const ts=w.state.transfers;
+      return `<td class="mv${on({w})}">${ts.length ? ts.map(t=>`<span><span class="o">${esc(nm(t.out))}</span> &rarr; <span class="i">${esc(t.in.name||nm(t.in.id))}</span></span>`).join("") : '<span class="dim">None</span>'}</td>`; }),
+    row("Free transfers",({w})=>`<td class="${on({w}).trim()}" title="Used / available">${w.chip==="wildcard"||w.chip==="freehit"?"Unlimited":`${w.made} / ${w.ft}`}</td>`),
+    row("Hits",({w})=>`<td class="${w.cost?"bad":"dim"}${on({w})}">${w.cost?`−${w.cost}`:"0"}</td>`),
+    row("Chip",({w})=>`<td class="${on({w}).trim()}">${w.chip?`<span class="chip">${chipShort(w.chip)}</span>`:'<span class="dim">–</span>'}</td>`),
+    row("Captain",({w})=>`<td class="mv${on({w})}">${w.armband!=null?esc(nm(w.armband))+(w.chip==="triple"?" (TC)":""):"–"}</td>`),
+    row("Bank",({w})=>`<td class="${w.bank<0?"bad":""}${on({w})}">${money(w.bank)}</td>`),
+    row("Expected points",({w})=>`<td class="${on({w}).trim()}" title="XI ${f1(w.points.xi)} + captain ${f1(w.points.captain)}${w.points.bench?` + bench ${f1(w.points.bench)}`:""}${w.cost?` − hits ${w.cost}`:""}">${f1(w.points.total)}</td>`,"tot"),
+    row("Running total",({w,cum})=>`<td class="${on({w}).trim()}">${f1(cum)}</td>`,"cum"),
+    row("vs no transfers",({w,diff})=>`<td class="${Math.abs(diff)<0.05?"dim":diff>0?"up":"down"}${on({w})}">${Math.abs(diff)<0.05?"±0.0":(diff>0?"+":"−")+f1(Math.abs(diff))}</td>`),
+  ].join("");
+  $("#tl").innerHTML=`<caption class="vh">The plan for each gameweek</caption>${head}<tbody>${body}</tbody>`;
+  const last=cols[cols.length-1]||{cum:0,diff:0}, hits=R.reduce((t,w)=>t+w.cost,0);
+  $("#planSum").innerHTML=`GW${PLAN_GWS[0]}–GW${PLAN_GWS[PLAN_GWS.length-1]}: <b>${f1(last.cum)}</b> xP`
+    + ` · vs no transfers <b class="${last.diff>0.05?"up":last.diff<-0.05?"down":""}">${Math.abs(last.diff)<0.05?"±0.0":(last.diff>0?"+":"−")+f1(Math.abs(last.diff))}</b>`
+    + (hits?` · hits <b class="down">−${hits}</b>`:"");
+}
+const dayMonthShort=gw=>{ const iso=DEADLINES[gw-1]; if(!iso) return ""; const [,m,d]=iso.slice(0,10).split("-").map(Number);
+  return d+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]; };
+
+/* What one transfer is projected to gain: the incoming player's expected
+   points minus the outgoing player's, from that week until the end of the plan
+   or until the new man is sold again. Before captaincy and bench choices, so
+   it is the swap itself, not the whole week. */
+function transferGain(gw,t){
+  let end=PLAN_GWS[PLAN_GWS.length-1];
+  for(const g of PLAN_GWS) if(g>gw && (curWeeks()[g]?.transfers||[]).some(x=>x.out===t.in)){ end=g-1; break; }
+  let d=0;
+  for(const g of PLAN_GWS) if(g>=gw && g<=end) d+=(xpAt(t.in,g)||0)-(xpAt(t.out,g)||0);
+  return {d, end};
 }
 
 // One gameweek at a time: the pitch, the fixtures under each player and the
@@ -1355,8 +1425,9 @@ function renderWeek(w){
 
   const ts=week(w.gw).transfers;
   $("#tlist").innerHTML=ts.map((t,k)=>{
-    const o=byId(t.out), n=byId(t.in);
-    return `<li><span class="o">${esc(o?o.n:t.out)}</span>&rarr;<span class="i">${esc(n?n.n:t.in)}</span>`
+    const o=byId(t.out), n=byId(t.in), {d,end}=transferGain(w.gw,t);
+    const g=`<span class="g ${d>0.05?"up":d<-0.05?"down":""}" title="His projected points minus ${esc(o?o.n:"the player sold")}'s, GW${w.gw}–GW${end}">${d>=0?"+":"−"}${f1(Math.abs(d))} xP to GW${end}</span>`;
+    return `<li><span class="o">${esc(o?o.n:t.out)}</span>&rarr;<span class="i">${esc(n?n.n:t.in)}</span>${g}`
       + `<button type="button" data-undo="${k}" title="Undo this transfer" aria-label="Undo this transfer">&times;</button></li>`;
   }).join("");
 
@@ -1411,6 +1482,7 @@ function renderSelbar(){
     + `<button type="button" data-act="cap"${isCap?" disabled":""}>${isCap?"Captain":"Make captain"}</button>`
     + `<button type="button" data-act="vice"${isVice?" disabled":""}>${isVice?"Vice-captain":"Make vice"}</button>`
     + `<button type="button" data-act="sub">Substitute</button>`
+    + `<a class="lnk" href="/compare?p=${p.i}">Compare</a>`
     + `<button type="button" class="x" data-act="cancel" aria-label="Close">&times;</button>`;
 }
 
@@ -1435,7 +1507,9 @@ function renderList(){
       : `To make a transfer, click a player on the pitch, then <b>Transfer out</b>.`;
   }else pm.hidden=true;
 
+  const onlyWatch=$("#watchOnly").checked, WL=onlyWatch?watchlist():null;
   let rows=PLAYERS.filter(p=>p.p===pos)
+    .filter(p=>!WL || WL.has(p.i))
     .filter(p=>!q || p.n.toLowerCase().includes(q) || (TEAMS[p.t]&&TEAMS[p.t][0].toLowerCase().includes(q)));
 
   const clubCount={};
@@ -1471,7 +1545,7 @@ function renderList(){
         : (clubCount[p.t]||0)>=DEFAULT_RULES.maxPerClub ? `Already 3 from ${t[0]}`
         : p.c>bank() ? "Not enough money left" : "Click to add";
     }
-    return `<div class="p${has?" in":""}" data-id="${p.i}" aria-disabled="${blocked}" title="${esc(why)}${p.news?" · "+esc(p.news):""}">
+    return `<div class="p${has?" in":""}${p.i===FIND?" find":""}" data-id="${p.i}" role="button" tabindex="0" aria-disabled="${blocked}" title="${esc(why)}${p.news?" · "+esc(p.news):""}"><span class="vh">${esc(why)}: </span>
       ${crest(t[1],18)}
       <span class="nm">${esc(p.n)}${flagHtml(flagOf(p))}</span>
       <span class="tm">${t[1]}</span>
@@ -1479,7 +1553,7 @@ function renderList(){
       <span class="num">${(p.c/10).toFixed(1)}</span>
       <span class="num${hasXP()?" xp":""}">${hasXP()?f1(xw.get(p.i)):p.pts}</span>
     </div>`;}).join("")
-    : `<div class="empty">No players match that search.</div>`;
+    : `<div class="empty">${onlyWatch&&!watchlist().size?"Your watchlist is empty. Add players to it from the Players page.":"No players match that search."}</div>`;
 }
 
 /* -------------------------------- events -------------------------------- */
@@ -1596,7 +1670,48 @@ function stepFt(d){
 }
 $("#ftDown").addEventListener("click",()=>stepFt(-1));
 $("#ftUp").addEventListener("click",()=>stepFt(1));
-["#q","#sort"].forEach(s=>$(s).addEventListener("input",renderList));
+["#q","#sort","#watchOnly"].forEach(s=>$(s).addEventListener("input",renderList));
+// The list's rows are buttons to the keyboard as well as the mouse.
+$("#list").addEventListener("keydown",e=>{
+  if(e.key!=="Enter" && e.key!==" ") return;
+  const row=e.target.closest(".p"); if(!row) return;
+  e.preventDefault(); const id=row.dataset.id; row.click();
+  const again=$(`#list .p[data-id="${id}"]`); if(again) again.focus();
+});
+$("#undo").addEventListener("click",undo);
+addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey) && !e.shiftKey && e.key.toLowerCase()==="z" && planMode()
+     && !e.target.closest("input,textarea,select")){ e.preventDefault(); undo(); }
+});
+$("#tl").addEventListener("click",e=>{ const b=e.target.closest("[data-goto]"); if(b) goTo(+b.dataset.goto); });
+
+/* The plan as an image: one row a squad place, one column a gameweek. A place
+   whose player has been changed by a transfer names the new man; C / TC marks
+   the armband as it will be worn, and a substitute's number is greyed. The last row is the week's
+   expected points after hits, the same figure as the table. */
+const oppShort=(team,gw)=>{ const fx=M.fixtures(gw,gw)[team]||[];
+  return fx.length ? fx.map(f=>`${(TEAMS[f.opp]||["","?"])[1].toUpperCase()} ${f.home?"H":"A"}`).join("+") : "blank"; };
+exportButtons($("#planExport"),format=>{
+  if(!planMode()||!R.length) return null;
+  const ws=R.slice(0,MAXCOLS[format]);
+  const base=ws[0].state.squad, d=cur!==null?draftById(cur):null;
+  const made=ws.reduce((t,w)=>t+w.made,0), hits=ws.reduce((t,w)=>t+w.cost,0);
+  const rows=base.map((p0,k)=>({
+    label:nm(p0.id), sub:`${POSNAME[p0.pos]} · ${(TEAMS[p0.team]||["","?"])[1].toUpperCase()}`, crest:(TEAMS[p0.team]||[])[1],
+    cells:ws.map(w=>{ const pl=w.state.squad[k], x=xpAt(pl.id,w.gw);
+      const arm = w.armband===pl.id ? (w.chip==="triple"?" TC":" C") : "";
+      const bench = !w.xi.includes(pl.id) && w.chip!=="bench";
+      return {text:(x==null?"–":f1(x))+arm, dim:bench, sub: pl.id!==p0.id ? nm(pl.id) : oppShort(pl.team,w.gw)}; })}));
+  rows.push({label:"Expected points", sub:"after hits",
+    cells:ws.map(w=>({text:f1(w.points.total), sub:w.chip?CHIPNAME[w.chip]:w.cost?`hits \u2212${w.cost}`:""}))});
+  return {
+    title:`${d?d.name:"FPL plan"} · GW${ws[0].gw}–GW${ws[ws.length-1].gw}`,
+    subtitle:`${f1(ws.reduce((t,w)=>t+w.points.total,0))} expected points · ${made} transfer${made===1?"":"s"}${hits?` · hits \u2212${hits}`:""} · captain counted twice, no automatic substitutions`,
+    corner:"Squad place", columns:ws.map(w=>({label:`GW${w.gw}`, sub:dayMonthShort(w.gw)})), rows,
+    note:"C captain · TC triple captain · grey: on the bench. Projections, not results.",
+    filename:`fdb-plan-gw${ws[0].gw}-${ws[ws.length-1].gw}`,
+  };
+});
 $("#autoXI").addEventListener("click",()=>{
   if(squad.length<15){ shapeXI(); captain=null; vice=null; } else autoXI();
   save(); render();});
@@ -1697,7 +1812,7 @@ function applyPicks(j,note){
   cur=null; dui={mode:null,name:"",touched:false,del:false};
   if(drafts.length && draftBase!==squadSig())
     wipeDrafts("Your drafts were cleared because the team you loaded is not the one they started from.");
-  resetPlan(); staleNote=""; editing=false; importSeq++;
+  resetPlan(); staleNote=""; editing=false; importSeq++; HIST=[];
 
   save(); savePlan(); render();
   $("#importSteps").hidden=true;
@@ -1761,8 +1876,12 @@ async function fetchPaid(id,seq,h){
 }
 
 $("#loadTeam").addEventListener("click",async()=>{
-  const id=$("#teamId").value.trim();
-  if(!/^\d{1,10}$/.test(id)) return msg("Enter your team ID — digits only.","err");
+  // The ID, or the whole address of a Points page with the ID in it.
+  const raw=$("#teamId").value.trim(), m=raw.match(/entry\/(\d{1,10})(?:\/|$)/);
+  const id=m ? m[1] : raw;
+  if(!/^\d{1,10}$/.test(id))
+    return msg("That is not a team ID. It is the number after entry/ in the address of your FPL Points page; open \u201cWhere is my team ID?\u201d for help.","err");
+  $("#teamId").value=id;
   try{ localStorage.setItem("fdb-team-id",id); }catch(e){}
   if(!PROXY) return showSteps(id);
   msg("Loading your team\u2026","");
@@ -1775,7 +1894,7 @@ $("#loadTeam").addEventListener("click",async()=>{
     const timer=setTimeout(()=>stop.abort(),8000);
     let r;
     try{ r=await fetch(PROXY+encodeURIComponent(url),{signal:stop.signal}); }
-    catch(e){ throw new Error(stop.signal.aborted ? "it took too long to answer" : "the proxy could not be reached"); }
+    catch(e){ throw new Error(stop.signal.aborted ? "FPL took too long to answer" : "the connection to FPL failed"); }
     finally{ clearTimeout(timer); }
     return {r, body:await r.json().catch(()=>null)};
   };
@@ -1786,7 +1905,7 @@ $("#loadTeam").addEventListener("click",async()=>{
     // plainly instead of dropping them into the copy-and-paste fallback.
     if(r.status===404)
       return msg((body&&body.error) || "No team found with that ID. Check the number in the address of your FPL \u201cPoints\u201d page.","err");
-    if(!r.ok) throw new Error((body&&body.error) || ("the server said "+r.status));
+    if(!r.ok) throw new Error(r.status===429||r.status>=500 ? "FPL is busy or updating (it often is around a deadline)" : "FPL refused the request");
     let note;
     if(body && body.active_chip==="freehit" && NEXT_GW-2>=1){
       const prev=await get(picksUrl(id,NEXT_GW-2));
@@ -1806,12 +1925,11 @@ $("#teamId").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#loadTeam").
 
 
 /* --------------------------------- boot --------------------------------- */
-Promise.all([
-  fetch("data.json?t="+Date.now()).then(r=>{if(!r.ok)throw new Error("data.json "+r.status);return r.json();}),
-  fetch("players.json?t="+Date.now()).then(r=>{if(!r.ok)throw new Error("players.json "+r.status);return r.json();}),
+Promise.all([getJSON("data.json"), getJSON("players.json"),
   // Optional: without it the model's own numbers are used, as on the ticker.
-  fetch("market.json?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)
+  getJSON("market.json",{optional:true})
 ]).then(([d,pl,mk])=>{
+  DEADLINES=d.deadlines||[];
   for(const id in d.teams) TEAMS[id]=[d.teams[id].name,d.teams[id].short];
   for(const id in d.teams) if(Number.isFinite(d.teams[id].code)) CODES[d.teams[id].short]=d.teams[id].code;
   FX=d.fixtures;
@@ -1837,8 +1955,7 @@ Promise.all([
       + "still works, with fixtures coloured by the same model as the ticker. The planner comes back "
       + "with the next data update.";
   }
-  $("#stamp").textContent=`${d.season} · next GW${NEXT_GW} · updated `
-    + new Date(d.generated).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  stamp([d.season, `next GW${NEXT_GW}`], pl.generated||d.generated);
   load();
   loadPlan();
   loadDrafts();
@@ -1846,13 +1963,22 @@ Promise.all([
   try{ const savedId=localStorage.getItem("fdb-team-id"); if(savedId) $("#teamId").value=savedId; }catch(e){}
   if(squad.length && squad.length<15 && !planMode()){ shapeXI(); captain=null; vice=null; }
   else if(squad.length && !xi.length) autoXI();
+  // Sent here from another page with a player in mind (?find=id): open the
+  // list on his position with him in it, and say how to bring him in.
+  const f=BYID.get(+new URLSearchParams(location.search).get("find"));
+  if(f){ FIND=f.i; pos=f.p; setPosSeg(); $("#q").value=f.n; }
   render();
+  if(f){
+    const m=$("#pickMsg"); m.hidden=false; m.className="pickmsg go";
+    m.innerHTML = planMode()
+      ? `To bring in <b>${esc(f.n)}</b>, click the player he would replace on the pitch, then <b>Transfer out</b>.`
+      : squad.length<15 ? `Load your team above, or click <b>${esc(f.n)}</b> in the list to add him to the squad you are building.`
+      : `Click <b>${esc(f.n)}</b> in the list to add him.`;
+  }
   if(staleNote) msg(staleNote,"err");
 }).catch(err=>{
-  $("#pitch").innerHTML=`<div class="empty">Could not load the data files.<br>
-    If you opened this page from your own computer rather than the web address, the browser
-    blocks it from reading them — that is expected. Open it at
-    fantasydatabase.app instead.</div>`;
+  $("#pitch").innerHTML=failHtml("The player data could not be loaded.");
+  $("#stamp").textContent="Could not load the data";
   console.error(err);
 });
 </script>
@@ -1867,23 +1993,24 @@ addEventListener("error",function(e){
   var s=document.querySelector("#stamp"); if(s) s.textContent="Could not load";
   var box=document.querySelector("#pitch"); if(!box) return;
   box.innerHTML='<div class="empty">'
-    +"Could not load the ratings model. Refresh the page \u2014 if it keeps happening, "
-    +"the site is probably mid-update.</div>";
+    +"<b>The page could not finish loading.</b> Refresh it; if this keeps happening, "
+    +"the site is probably part-way through an update.</div>";
 },true);
 </script>
 
 <footer class="site-legal">
-  <style>
-    .site-legal{max-width:1220px;margin:0 auto;padding:0 18px 36px;font-family:Barlow,Arial,Helvetica,sans-serif;
-      font-size:12px;line-height:1.6;color:#B9A3BE}
-    .site-legal p{margin:0;padding-top:14px;border-top:1px solid #4B1A52}
-    .site-legal a{color:#B9A3BE;text-decoration:underline;text-underline-offset:2px}
-    .site-legal a:hover{color:#FFFFFF}
-    @media (max-width:700px){.site-legal{padding:0 12px 30px}}
-  </style>
+  <nav class="fl" aria-label="More">
+    <a href="/methodology">Methodology</a>
+    <a href="/privacy">Privacy</a>
+    <a href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support the site</a>
+    <a href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://x.com/FDBApp" target="_blank" rel="noopener">X</a>
+    <a href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener">YouTube</a>
+  </nav>
   <p>Fantasy DataBase is an independent fan site, not affiliated with or endorsed by the Premier League or
-    Fantasy Premier League. Ratings are estimates, not advice. &middot; Team projections draw on
-    <a href="https://elevenify.com/" rel="noopener">elevenify.com</a>, with thanks. &middot; <a href="/privacy">Privacy</a></p>
+    Fantasy Premier League. Projections are estimates, not advice. Data from the Fantasy Premier League API,
+    <a href="https://understat.com/" rel="noopener">Understat</a>, <a href="https://elevenify.com/" rel="noopener">Elevenify</a>
+    (with thanks) and bookmakers&rsquo; odds.</p>
 </footer>
 </body>
 </html>

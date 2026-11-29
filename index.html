@@ -3,25 +3,29 @@
 <head>
 <meta charset="utf-8">
                           <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Premier League fixture difficulty rated on expected goals, with attack and defence scored separately.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231E0021'/><g fill='%2300FF87'><rect x='10' y='42' width='8' height='12' rx='2'/><rect x='22' y='34' width='8' height='20' rx='2'/><rect x='34' y='26' width='8' height='28' rx='2'/><rect x='46' y='16' width='8' height='38' rx='2'/></g></svg>">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1E0021">
-<meta name="apple-mobile-web-app-title" content="Fantasy DB">
-<title>Fantasy DataBase</title>
+<title>FPL Fixture Difficulty &amp; xG Ticker – Fantasy DataBase</title>
+<meta name="description" content="Premier League fixture difficulty rated on expected goals: an attack and defence ticker, clean-sheet chances, rotation pairs and every match of the next gameweek projected.">
+<link rel="canonical" href="https://fantasydatabase.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fantasy DataBase">
-<meta property="og:title" content="Fantasy DataBase">
-<meta property="og:description" content="Premier League fixture difficulty rated on expected goals, with attack and defence scored separately.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="FPL Fixture Difficulty &amp; xG Ticker – Fantasy DataBase">
+<meta property="og:description" content="Premier League fixture difficulty rated on expected goals: an attack and defence ticker, clean-sheet chances, rotation pairs and every match of the next gameweek projected.">
 <meta property="og:url" content="https://fantasydatabase.app/">
-<link rel="canonical" href="https://fantasydatabase.app/">
 <meta property="og:image" content="https://fantasydatabase.app/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fantasy DataBase">
+<meta property="og:image:alt" content="Fantasy DataBase — FPL fixture ticker, player database and squad planner">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FDBApp">
+<meta name="twitter:title" content="FPL Fixture Difficulty &amp; xG Ticker – Fantasy DataBase">
+<meta name="twitter:description" content="Premier League fixture difficulty rated on expected goals: an attack and defence ticker, clean-sheet chances, rotation pairs and every match of the next gameweek projected.">
+<meta name="apple-mobile-web-app-title" content="Fantasy DB">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://fantasydatabase.app/#website","url":"https://fantasydatabase.app/",
@@ -33,46 +37,12 @@
   "sameAs":["https://x.com/FDBApp","https://www.youtube.com/@FDBApp","https://www.tiktok.com/@fantasydbapp"]}
 ]}
 </script>
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/ui.css?v=20261101d">
+<link rel="stylesheet" href="/ui.css?v=20261129">
 <style>
-    :root{
-    --ground:#1E0021; --surface:#2E0634; --surface-2:#3D0F44; --surface-3:#4A1752;
-    --border:#4B1A52; --border-strong:#663570;
-    --ink:#FFFFFF; --muted:#B9A3BE; --accent:#00FF87; --accent-ink:#1E0021;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
-  }
-
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--ground);color:var(--ink);
-    font-family:Barlow,Arial,Helvetica,sans-serif;
-    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1200px;margin:0 auto;padding:26px 18px 60px}
-  .mono{font-family:"Roboto Mono",ui-monospace,monospace}
-
-  .mast{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;
-    padding-bottom:16px;border-bottom:3px solid var(--accent)}
-  .mast h1{font-family:Barlow,Arial,Helvetica,sans-serif;font-weight:800;font-size:clamp(28px,4.6vw,42px);
-    line-height:.98;letter-spacing:-.03em;margin:0;text-wrap:balance}
-  .mast h1 em{font-style:normal;color:var(--accent)}
-  .brand{display:flex;align-items:center;gap:13px}
-  .brand .mark{flex:none;height:clamp(34px,5.4vw,50px);width:auto;display:block}
-  .mast .sect{margin:6px 0 0;font-family:"Roboto Mono",ui-monospace,monospace;
-    font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted)}
-  .mast p{margin:0;color:var(--muted);max-width:46ch;font-size:13.5px}
-  .nav{margin-left:auto;display:flex;gap:8px;order:3;flex-wrap:wrap}
-  .nav a{font-weight:600;font-size:13px;text-decoration:none;color:var(--muted);
-    padding:7px 14px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border)}
-  .nav a[aria-current]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-  .nav a.coffee{color:var(--accent);border-color:var(--accent)}
-  .nav a.coffee:hover{background:var(--accent);color:var(--accent-ink)}
-  .nav a:hover{color:var(--ink)}
-  .nav a[aria-current]:hover{color:var(--accent-ink)}
-  @media (max-width:700px){.nav{margin-left:0;order:0;width:100%}}
-  .eyebrow{font-family:"Roboto Mono",ui-monospace,monospace;font-weight:600;font-size:10.5px;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
-
   .views{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:20px}
   .ctl{display:flex;align-items:center;gap:9px}
   .seglabel{font-family:"Roboto Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.14em;
@@ -134,12 +104,40 @@
   .pairname{font-weight:800;font-size:15px;letter-spacing:.03em}
   .pairname s{text-decoration:none;color:var(--muted);font-weight:600;margin:0 5px}
   .pairname em{font-style:normal;font-weight:500;font-size:12px;color:var(--muted);letter-spacing:0;margin-left:8px}
-  .pairval{font-family:"Roboto Mono",ui-monospace,monospace;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
-  .pairval .sub{font-size:11px}
   .pairstrip{display:flex;gap:3px;overflow-x:auto;scrollbar-width:thin}
   .rotwhen{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
   .rotwhen strong{color:var(--ink);font-weight:600}
 
+  /* sharing tools sit at the end of the controls row */
+  .views .tools{margin-left:auto}
+  /* the next deadline's column, marked once in its header */
+  thead th.nx{color:var(--ink)}
+  thead th .nxt{display:inline-block;margin-left:5px;padding:0 4px;border-radius:3px;background:var(--accent);color:var(--accent-ink);
+    font-size:8.5px;letter-spacing:.08em;line-height:13px;vertical-align:1px}
+  td.dgw{vertical-align:top}
+  tr.skelrow td{padding:2px 12px}
+  a.team{color:inherit;text-decoration:none;border-radius:4px}
+  a.team:hover b{text-decoration:underline;text-underline-offset:3px}
+  a.team:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .pairmeta{font-family:"Roboto Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .rotsum{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+  .rotsum b{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700}
+  .rotsum .up b{color:var(--accent)}
+  /* the round's best openings, above the match cards */
+  .mtop{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0 0 12px}
+  .mtop h3{margin:0 0 4px;font-family:"Roboto Mono",ui-monospace,monospace;font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .mtop ol{margin:0;padding:0;list-style:none;counter-reset:m}
+  .mtop li{counter-increment:m;display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px}
+  .mtop li::before{content:counter(m);width:12px;color:var(--muted);font-family:"Roboto Mono",monospace;font-size:11px}
+  .mtop li a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none}
+  .mtop li a:hover b{text-decoration:underline}
+  .mtop li a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  .mtop li b{font-weight:800;letter-spacing:.03em}
+  .mtop .vs{color:var(--muted);font-family:"Roboto Mono",monospace;font-size:11px}
+  .mtop .n{margin-left:auto;font-family:"Roboto Mono",monospace;font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+  .mtop .mnote{grid-column:1/-1;margin:0;font-size:11.5px;color:var(--muted)}
+  .foot a{white-space:nowrap}
+  .readout small.dl{color:var(--ink);opacity:.85}
   .foot{margin:18px 2px 0;font-size:12px;line-height:1.6;color:var(--muted);max-width:78ch}
   .foot a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
   .foot a:hover{color:var(--ink)}
@@ -178,8 +176,6 @@
   @media (max-width:700px){
     .wrap{padding:16px 0 44px}
     .mast,.views,.viewnote,.panel,.tablecard,.rot,.gwv,.foot{margin-left:12px;margin-right:12px}
-    .mast h1{font-size:30px}
-    .mast p{font-size:12.5px}
     .views{gap:8px 14px}
   
     .tablecard{border-radius:10px}
@@ -202,10 +198,12 @@
     .mscore em{font-style:normal;font-weight:500;color:var(--muted);font-size:10px}
 
     .rot{padding:14px 13px 15px}
-    .pairname em,.wide{display:none}
+    .pairname em{display:none}
     #rows .cell{min-width:58px}
     .gwv{padding:14px 13px 13px}
     .mlist{grid-template-columns:1fr}
+    .mtop{grid-template-columns:1fr}
+    .views .tools{margin-left:0}
     .mcard{gap:6px;padding:11px 12px}
     .mside{gap:7px}
     .mside .crest{--cs:26px !important}
@@ -220,19 +218,19 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}</style>
 
 <!-- GoatCounter: cookieless visit counting. Dashboard at
      https://fantasydatabase.goatcounter.com/ -->
 <script data-goatcounter="https://fantasydatabase.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="mast">
     <div>
       <span class="eyebrow" id="stamp">Loading…</span>
-      <div class="brand">
+      <a class="brand" href="/" aria-label="Fantasy DataBase — home">
         <svg class="mark" viewBox="0 0 68 54" fill="none" aria-hidden="true" focusable="false">
           <rect x="8" y="3" width="52" height="35" rx="4.5" stroke="#00FF87" stroke-width="4.5"/>
           <g fill="#00FF87">
@@ -245,9 +243,9 @@
           <path d="M3 47.5h62a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 47.5Z" fill="#00FF87"/>
           <path d="M28 43.5h12l-1.5 1.8h-9L28 43.5Z" fill="#1E0021"/>
         </svg>
-        <h1><em>Fantasy</em> DataBase</h1>
-      </div>
-      <p class="sect">Fixture ticker</p>
+        <span class="word"><em>Fantasy</em> DataBase</span>
+      </a>
+      <h1 class="sect">FPL fixture ticker</h1>
       <div class="socials">
         <span class="lab">Follow</span>
         <a class="tt" href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on TikTok (@fantasydbapp)" title="TikTok · @fantasydbapp"><img src="/social/tiktok.png" alt="" width="28" height="28"></a>
@@ -255,14 +253,16 @@
         <a class="yt" href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on YouTube (@FDBApp)" title="YouTube · @FDBApp"><img src="/social/youtube.png" alt="" width="40" height="28"></a>
       </div>
     </div>
-    <nav class="nav">
+    <nav class="nav" aria-label="Main">
       <a href="/" aria-current="page">Fixtures</a>
       <a href="/players">Players</a>
       <a href="/compare">Compare</a>
       <a href="/planner">Planner</a>
-      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener" title="Buy me a coffee">☕ Support</a>
+      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support</a>
     </nav>
   </header>
+  <p class="stalebar" id="stale" hidden></p>
+  <main id="main">
 
   <div class="views">
     <div class="ctl"><span class="seglabel" id="sideLab">Show</span>
@@ -277,13 +277,28 @@
         <button data-sort="worst" aria-pressed="false">Hardest</button>
         <button data-sort="az" aria-pressed="false">A&ndash;Z</button>
       </div></div>
+    <div class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this exact view">Copy link</button>
+      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></div>
   </div>
 
-  <p class="viewnote" id="viewNote"></p>
+  <p class="viewnote" id="viewNote"><b>How many goals should they score?</b> Their own attack, against those defences. Every number is <b>xG</b> &mdash; expected goals for that fixture.</p>
+  <details class="defs">
+    <summary>What the numbers and colours mean</summary>
+    <dl>
+      <dt>xG</dt><dd>Expected goals: how many the side should score in that fixture. Our model, or the bookmakers&rsquo; odds where a dot shows.</dd>
+      <dt>CS</dt><dd>Clean-sheet chance: how likely the side is to concede nothing, worked out from the opponent&rsquo;s expected goals.</dd>
+      <dt>Fixtures</dt><dd>Expected goal difference (goals for minus goals against). Green: they should outscore the opponent. Red: they should be outscored.</dd>
+      <dt>H / A</dt><dd>Home or away. Home advantage is built into every number.</dd>
+      <dt>Colours</dt><dd>Five fixed bands, shown in the key above the table. Green is always good for the side in that row, in every view, so a dark-red Defence cell means a low clean-sheet chance.</dd>
+      <dt>&mdash;</dt><dd>A blank gameweek: no fixture that week. A double gameweek stacks two fixtures in one cell.</dd>
+      <dt>Total / avg</dt><dd>Attack adds up the xG across the window, so a double gameweek counts twice. Defence averages the clean-sheet chance per game.</dd>
+    </dl>
+    <p>How the ratings are built is on the <a href="/methodology">methodology page</a>.</p>
+  </details>
 
   <section class="panel gwwin" aria-label="Gameweek window">
     <div class="winhead">
-      <div><h2 class="kick">Gameweek window</h2><div class="readout" id="gwReadout"></div></div>
+      <div><h2 class="kick">Gameweek window</h2><div class="readout" id="gwReadout">&nbsp;</div></div>
       <div class="seg sm" id="presets" role="group" aria-label="Quick windows">
         <button data-next="1">Next GW</button>
         <button data-next="3">Next 3</button>
@@ -302,15 +317,16 @@
   <div class="tablecard">
     <div class="keybar" id="keybar"><div class="legend" id="legend"></div><p class="kbsrc" id="kbsrc"></p></div>
     <div class="tscroll"><table>
-      <thead><tr id="thead"></tr></thead>
-      <tbody id="rows"></tbody>
+      <caption class="vh" id="tcap">Fixture ratings for each team</caption>
+      <thead><tr id="thead"><th class="lft" scope="col">#</th><th class="lft" scope="col">Team</th></tr></thead>
+      <tbody id="rows"><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr></tbody>
     </table></div>
   </div>
 
   <section class="rot" aria-label="Build your own pair">
     <div class="rothead">
       <div><h2 class="kick">Build your own pair</h2>
-        <p id="myRotIntro">Two sides you are thinking of rotating. Play whichever has the better week, over the gameweek window and the view you have set.</p></div>
+        <p id="myRotIntro">Two sides you might rotate, such as two cheap defences. Play whichever has the better fixture each week, in the view you have set.</p></div>
       <div class="rslots">
         <button type="button" class="rslot" id="slotA" data-slot="a"></button>
         <span class="over" aria-hidden="true">/</span>
@@ -320,47 +336,50 @@
       </div>
     </div>
     <div class="rgrid" id="tgrid" role="group" aria-label="Pick two teams"></div>
-    <div id="rotOut"></div>
+    <div id="rotOut" aria-live="polite"></div>
   </section>
 
   <section class="gwv">
     <h2 class="kick">Next gameweek, match by match <span id="mvWhen"></span></h2>
-    <p>Every fixture in the round, both sides at once &mdash; the same numbers as the table above,
-      a match at a time rather than a team at a time. The big figures are <b>xG</b>, what each side
-      is expected to score; under them, <b>CS</b> is each side&rsquo;s chance of a clean sheet. Each
-      number is coloured by how good it is for the side it sits beside. Always the next
-      gameweek, whatever window you set up there.</p>
-    <div class="mlist" id="mlist"></div>
+    <p>Every fixture in the coming round, from the same numbers as the table. The large figures are
+      <b>xG</b>, what each side should score; under them, <b>CS</b> is each side&rsquo;s clean-sheet chance.
+      Each number is coloured by how good it is for the side beside it. This always shows the next
+      gameweek, whatever window is set above.</p>
+    <div class="mtop" id="mtop"><div><span class="skel" style="--h:118px"></span></div><div><span class="skel" style="--h:118px"></span></div></div>
+    <div class="mlist" id="mlist"><span class="skel" style="--h:66px"></span><span class="skel" style="--h:66px"></span><span class="skel" style="--h:66px"></span><span class="skel" style="--h:66px"></span><span class="skel" style="--h:66px"></span><span class="skel" style="--h:66px"></span><span class="skel" style="--h:66px"></span><span class="skel" style="--h:66px"></span><span class="skel" style="--h:66px"></span><span class="skel" style="--h:66px"></span></div>
     <p class="kbsrc" id="mvSrc"></p>
   </section>
 
-  <p class="foot">xG from <a href="https://understat.com/" rel="noopener">Understat</a> (2025/26 full season, 2026/27 to date).
-    Fixtures and difficulty ratings from the Fantasy Premier League API. Team ratings also lean on
-    <a href="https://elevenify.com/" rel="noopener">Elevenify</a>&rsquo;s projections and the bookmakers&rsquo; odds. Data is a snapshot, not live.</p>
+  <p class="foot">Team ratings start from <a href="https://understat.com/" rel="noopener">Understat</a> xG (2025/26 and 2026/27),
+    leaned toward <a href="https://elevenify.com/" rel="noopener">Elevenify</a>&rsquo;s projections and the bookmakers&rsquo; odds.<span id="xgAsOf"></span>
+    Fixtures from the Fantasy Premier League API. The data is a snapshot, rebuilt every two hours, not live.
+    <a href="/methodology">How the model works</a>.</p>
 
+  </main>
 </div>
 
 <script type="module" id="app">
 import { fromData, marketByTeamId, rotate,
          good as goodness, goodClamped, bandOf, bandLabels,
-         formatVal } from "./model.js?v=20261106";
-import { ribbon } from "./ribbon.js?v=20261101";
+         formatVal } from "./model.js?v=20261129";
+import { ribbon } from "./ribbon.js?v=20261129";
+import { crest, esc, getJSON, stamp, failHtml, dayMonth, ageHours,
+         rememberWindow, recallWindow, shareLink } from "./site.js?v=20261129";
+import { exportButtons, MAXCOLS } from "./export.js?v=20261129";
 
 // Always expected returns: the opponent-only index was removed on 26 Sep 2026
 // as too hard to read. MODE stays a variable only because renderMatches()
 // and the shared helpers take it as an argument.
-let SIDE="atk", MODE="proj", SORT="best";
+//
+// The view, the sort and the window are in the address (?view=def&sort=worst
+// &from=14&to=19), so a link opens exactly what was on screen.
+const Q=new URLSearchParams(location.search);
+let SIDE=["atk","def","fix"].includes(Q.get("view"))?Q.get("view"):"atk", MODE="proj";
+let SORT=["best","worst","az"].includes(Q.get("sort"))?Q.get("sort"):"best";
 const PROMOTED_K=4;
-const OVR=(()=>{const q=new URLSearchParams(location.search), o={};
-  for(const k of ["kAtk","kDef","kp","home","kMarket","kEleven"]){const v=parseFloat(q.get(k)); if(Number.isFinite(v)) o[k]=v;}
+const OVR=(()=>{const o={};
+  for(const k of ["kAtk","kDef","kp","home","kMarket","kEleven"]){const v=parseFloat(Q.get(k)); if(Number.isFinite(v)) o[k]=v;}
   return o;})();
-const CLUB={ars:"#EF0107",avl:"#670E36",bou:"#DA291C",bre:"#E30613",bha:"#0057B8",
-che:"#034694",cov:"#6CACE4",cry:"#1B458F",eve:"#003399",ful:"#CC0000",hul:"#F18A01",
-ips:"#3A64A3",lee:"#FFCD00",liv:"#C8102E",mci:"#6CABDD",mun:"#DA291C",new:"#41B6E6",
-nfo:"#DD0000",tot:"#132257",sun:"#EB172B"};
-// A club crest from /crests, falling back to the club-colour bar if it fails.
-const crest=(short,size)=>`<span class="crest" style="--c:${CLUB[short]||"#888"};--cs:${size}px">`
-  + `<img src="/crests/${short}.png" alt="" width="${size}" height="${size}" decoding="async" onerror="this.remove()"></span>`;
 // D is the file as it arrived; M is the model built from it. Everything the
 // page draws goes through M, so the ticker, the planner and the comparison page
 // cannot disagree about a fixture -- they run the same code, not copies of it.
@@ -413,15 +432,24 @@ function legendHtml(){
     + `<span class="end">Easiest</span>`;
 }
 
+// "GW13 deadline Sat 6 Dec, 11:00", in the reader's own time zone.
+function nextDeadline(){
+  const t=D && D.deadlineTimes && D.deadlineTimes[NEXT_GW-1];
+  if(!t) return "";
+  const d=new Date(t);
+  return `<small class="dl">GW${NEXT_GW} deadline ${d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}, `
+    + `${d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</small>`;
+}
 function render(){
   const from=WIN.from, to=WIN.to, span=to-from+1;
 
   // "GW3 – GW3, 1 gameweek" reads like a mistake; a single week says itself.
   // Only the round that has not started yet is "next"; any other single week
   // just names itself, because "this gameweek" would point at the wrong one.
-  $("#gwReadout").innerHTML = span===1
+  $("#gwReadout").innerHTML = (span===1
     ? `GW${from} <small>${from===NEXT_GW?"next gameweek":"one gameweek"} · ${fmtDate(DEADLINES[from-1])}</small>`
-    : `GW${from}&thinsp;–&thinsp;GW${to} <small>${span} gameweeks · ${fmtDate(DEADLINES[from-1])} – ${fmtDate(DEADLINES[to-1])}</small>`;
+    : `GW${from}&thinsp;–&thinsp;GW${to} <small>${span} gameweeks · ${fmtDate(DEADLINES[from-1])} – ${fmtDate(DEADLINES[to-1])}</small>`)
+    + nextDeadline();
   const NOTE={
     atk_proj:"<b>How many goals should they score?</b> Their own attack, against those defences. Every number is <b>xG</b> &mdash; expected goals for that fixture.",
     def_proj:"<b>How often should they keep a clean sheet?</b> Their own defence, against those attacks. Every number is <b>CS</b> &mdash; the chance of conceding nothing.",
@@ -481,23 +509,33 @@ function render(){
                   : (b.score-a.score||a.code.localeCompare(b.code)));
 
   const colName = SIDE==="atk" ? "Total xG" : "Clean sheet %";
-  $("#thead").innerHTML=`<th class="lft">#</th><th class="lft">Team</th>`
-    + gws.map(g=>`<th>GW${g}<b>${fmtDate(DEADLINES[g-1]).replace(" ","&nbsp;")}</b></th>`).join("")
-    + (SIDE==="fix" ? "" : `<th class="rgt">${colName}</th>`);
+  $("#thead").innerHTML=`<th class="lft" scope="col">#</th><th class="lft" scope="col">Team</th>`
+    + gws.map(g=>`<th scope="col"${g===NEXT_GW?' class="nx" title="The next deadline"':""}>GW${g}${g===NEXT_GW?' <span class="nxt">next</span>':""}<b>${fmtDate(DEADLINES[g-1]).replace(" ","&nbsp;")}</b></th>`).join("")
+    + (SIDE==="fix" ? "" : `<th class="rgt" scope="col">${colName}</th>`);
+  $("#tcap").textContent = `${{atk:"Expected goals",def:"Clean-sheet chance",fix:"Expected goal difference"}[SIDE]} for each team, GW${from} to GW${to}`;
 
+  // One cell a GAMEWEEK, not a fixture: a double gameweek stacks its two
+  // tiles in one cell and a blank gameweek is an empty, labelled cell, so
+  // every column stays under its own heading whatever the calendar does.
+  const tile=(r,f)=>{
+    const v=rate(SIDE,r.id,f), b=band(SIDE,v);
+    const isPriced = priced(SIDE,r.id,f);
+    // Fixtures is the fixture and its colour, nothing else -- no number
+    // under it and none on hover either. Attack and Defence keep theirs.
+    const tip = SIDE==="fix" ? "" : ` · ${fmt(SIDE,v,true)}`;
+    return `<span class="cell b${b}${isPriced?" priced":""}${SIDE==="fix"?" plain":""}"`
+      + ` title="GW${f.gw} · ${TEAMS[f.opp][0]} ${f.home?"(home)":"(away)"}${tip}${isPriced?" · bookmakers' odds":""}">`
+      + `<span class="o">${code(f.opp)}<small>${f.home?"H":"A"}</small></span>`
+      + (SIDE==="fix" ? "" : `<span class="v">${fmt(SIDE,v)}</span>`)
+      + `<i class="mb" style="--w:${barW(SIDE,v)}"></i></span>`;
+  };
   $("#rows").innerHTML=rows.map((r,i)=>{
     const rank=i+1;
-    const tds=r.fx.map((f,j)=>{
-      const v=r.raws[j], b=band(SIDE,v);
-      const isPriced = priced(SIDE,r.id,f);
-      // Fixtures is the fixture and its colour, nothing else -- no number
-      // under it and none on hover either. Attack and Defence keep theirs.
-      const tip = SIDE==="fix" ? "" : ` · ${fmt(SIDE,v,true)}`;
-      return `<td><span class="cell b${b}${isPriced?" priced":""}${SIDE==="fix"?" plain":""}"`
-        + ` title="GW${f.gw} · ${TEAMS[f.opp][0]} ${f.home?"(home)":"(away)"}${tip}${isPriced?" · bookmakers' odds":""}">`
-        + `<span class="o">${code(f.opp)}<small>${f.home?"H":"A"}</small></span>`
-        + (SIDE==="fix" ? "" : `<span class="v">${fmt(SIDE,v)}</span>`)
-        + `<i class="mb" style="--w:${barW(SIDE,v)}"></i></span></td>`;
+    const tds=gws.map(g=>{
+      const list=r.fx.filter(f=>f.gw===g);
+      if(!list.length) return `<td><span class="cell blank${SIDE==="fix"?" plain":""}" title="GW${g}: no game">`
+        + `<span class="o">&mdash;<small>no game</small></span></span></td>`;
+      return `<td${list.length>1?' class="dgw" title="Double gameweek"':""}>${list.map(f=>tile(r,f)).join("")}</td>`;
     }).join("");
     // every column says whether the headline number is a total or an average
     const per = r.games ? r.shownVal / r.games : 0;
@@ -507,29 +545,43 @@ function render(){
     const shown = fmt(SIDE,r.shownVal);
     return `<tr class="${(SORT!=="az"&&rank<=6)?"top6":""}">
       <td class="rank">${rank}</td>
-      <td class="pad"><span class="mrank">${rank}</span><span class="team" title="${r.name}">${crest(TEAMS[r.id][1],22)}<b>${r.code}</b><em>${r.name}</em></span>${r.promoted?'<span class="prov" title="Promoted — started from the relegated-three average"></span>':""}${SIDE==="fix" ? "" : `<span class="mscore">${shown}${SIDE==="atk"?` <em>· avg ${per.toFixed(2)}</em>`:" <em>avg</em>"}</span>`}</td>
+      <td class="pad"><span class="mrank">${rank}</span><a class="team" href="/players?team=${r.id}" title="${esc(r.name)}: see the squad's players">${crest(TEAMS[r.id][1],22)}<b>${r.code}</b><em>${esc(r.name)}</em></a>${r.promoted?'<span class="prov" title="Promoted — started from the relegated-three average"></span>':""}${SIDE==="fix" ? "" : `<span class="mscore">${shown}${SIDE==="atk"?` <em>· avg ${per.toFixed(2)}</em>`:" <em>avg</em>"}</span>`}</td>
       ${tds}
       ${SIDE==="fix" ? "" : `<td class="pad score">${shown} ${sub}</td>`}</tr>`;
   }).join("");
 
-  /* ---- per-gameweek series for the build-your-own pair ---- */
+  /* ---- per-gameweek series for the build-your-own pair ----
+   * One value per gameweek in the window, in the view's own units, null for a
+   * week the side does not play. That is the shape rotate() in model.js takes.
+   * A double gameweek ADDS its two games: two fixtures are two chances to
+   * score and two chances of a clean sheet, so in Defence the unit is
+   * expected clean sheets (the chances added up), not a percentage. This used
+   * to keep only the second game of a double, which undersold every one. */
   const ids=Object.keys(TEAMS);
-  const byGw={}, byGwRaw={};
-  ids.forEach(id=>{byGw[id]={}; byGwRaw[id]={}; data[id].fx.forEach((f,j)=>{
-    byGw[id][f.gw] = data[id][SIDE][j];
-    byGwRaw[id][f.gw] = data[id][SIDE+"Raw"][j];});});
-  // One value per gameweek in the window, null for a week the side does not
-  // play. That is the shape rotate() in model.js takes; the comparison page
-  // builds the same shape out of a player's fixtures, so two teams and two
-  // players are now rotated by one function rather than two copies of a rule.
-  const series={}, seriesRaw={};
-  ids.forEach(id=>{ series[id]=gws.map(g=>byGw[id][g]??null);
-                    seriesRaw[id]=gws.map(g=>byGwRaw[id][g]??null); });
+  const unit=v=>SIDE==="def" ? v/100 : v;
+  const series={};
+  ids.forEach(id=>{ series[id]=gws.map(g=>{
+    const vs=data[id].fx.map((f,j)=>f.gw===g ? data[id][SIDE+"Raw"][j] : null).filter(v=>v!==null);
+    return vs.length ? vs.reduce((a,v)=>a+unit(v),0) : null; }); });
   paintPairPicker();
-  renderMyPair(series,data,gws,from,to,seriesRaw);
+  renderMyPair(series,data,gws,from,to);
   renderMatches();
 
   if(RIB) RIB.paint(from,to);
+  syncUrl();
+}
+
+/* The address follows the page, so "copy link" (or the browser's own share)
+   opens the same view, sort and window. Defaults are left out to keep it short. */
+function syncUrl(){
+  const q=new URLSearchParams();
+  for(const k of ["kAtk","kDef","kp","home","kMarket","kEleven"]) if(Q.has(k)) q.set(k,Q.get(k));
+  if(SIDE!=="atk") q.set("view",SIDE);
+  if(SORT!=="best") q.set("sort",SORT);
+  if(WIN.from!==NEXT_GW || WIN.to!==Math.min(38,NEXT_GW+5)){ q.set("from",WIN.from); q.set("to",WIN.to); }
+  const s=q.toString();
+  history.replaceState(null,"",location.pathname+(s?"?"+s:""));
+  rememberWindow(WIN.from,WIN.to);
 }
 
 /* ---- build your own pair -------------------------------------------------
@@ -541,11 +593,10 @@ function render(){
 // The rule itself is rotate() in model.js, shared with the comparison page.
 // This only puts the page's own labels back on the answer: which gameweek each
 // pick belongs to and which of the two teams it names.
-function pairStats(series,gws,A,B,raw){
+function pairStats(series,gws,A,B){
   const r=rotate(series[A],series[B]);
   return {A,B,avg:r.avg,gain:r.gain,
-    pick:r.pick.map(p=>({gw:gws[p.i], team:p.take?B:A, v:p.v, blank:p.blank,
-                         raw:raw ? raw[p.take?B:A][p.i] : null}))};
+    pick:r.pick.map(p=>({gw:gws[p.i], team:p.take?B:A, v:p.v, blank:p.blank}))};
 }
 
 /* ---- next gameweek, match by match ---------------------------------------
@@ -570,7 +621,7 @@ function renderMatches(){
   const fx=FX.filter(f=>f[0]===gw);      // fixtures are [gw, home, away, homeFdr, awayFdr]
   if(!fx.length){
     box.innerHTML=`<p class="rothint">No fixtures are listed for GW${gw}.</p>`;
-    $("#mvSrc").innerHTML=""; return;
+    $("#mvSrc").innerHTML=""; $("#mtop").innerHTML=""; return;
   }
 
   // Both numbers are expected returns whichever way the page is set, so the mode
@@ -587,6 +638,25 @@ function renderMatches(){
     };
     const side=(id,right)=>`<span class="mside${right?" r":""}" title="${TEAMS[id][0]} ${right?"away":"at home"}">`
       + `${crest(TEAMS[id][1],30)}<span><b>${code(id)}</b><small>${TEAMS[id][0]}</small></span></span>`;
+    // The round's best openings, from the same numbers as the cards: the three
+    // sides expected to score most, and the three likeliest clean sheets.
+    // A side with two games this round is ranked on their total.
+    const sides={};
+    for(const [g,H,A] of fx) for(const [t,o,h] of [[H,A,true],[A,H,false]]){
+      const f={gw:g,opp:o,home:h}, s=sides[t]||(sides[t]={t,xg:0,cs:0,opp:[]});
+      const c=rate("def",t,f);
+      s.xg+=rate("atk",t,f); s.cs+=c/100; s.csPct=c; s.opp.push(`${code(o)} ${h?"H":"A"}`);
+    }
+    const all=Object.values(sides);
+    const top=(k,show)=>[...all].sort((a,b)=>b[k]-a[k]).slice(0,3).map(s=>
+      `<li><a href="/players?team=${s.t}" title="${esc(TEAMS[s.t][0])}: see the squad's players">${crest(TEAMS[s.t][1],18)}<b>${code(s.t)}</b></a>`
+      + `<span class="vs">${s.opp.join(" + ")}</span><span class="n">${show(s)}</span></li>`).join("");
+    const dbl=all.some(s=>s.opp.length>1);
+    $("#mtop").innerHTML=`<div><h3>Most expected goals</h3><ol>${top("xg",s=>s.xg.toFixed(2)+" xG")}</ol></div>`
+      + `<div><h3>Best clean-sheet chance</h3><ol>${top("cs",s=>s.opp.length>1
+          ? s.cs.toFixed(2)+" CS" : fmt("def",s.csPct))}</ol></div>`
+      + (dbl?`<p class="mnote">Sides with two games this round are ranked on both together; their clean sheets are shown as an expected count.</p>`:"");
+
     box.innerHTML=fx.map(([g,H,A])=>{
       const hf={gw:g,opp:A,home:true}, af={gw:g,opp:H,home:false};
       // the bookmakers price a fixture, not a side: one dot for the card
@@ -612,7 +682,7 @@ const ROT={a:"", b:"", active:"a"};
 
 function buildPairPicker(){
   try{ ROT.a=localStorage.getItem("fdb-rot-a")||""; ROT.b=localStorage.getItem("fdb-rot-b")||""; }catch(e){}
-  if(!TEAMS[ROT.a]) ROT.a=""; if(!TEAMS[ROT.b] || ROT.b===ROT.a) ROT.b="";
+  if(!Object.hasOwn(TEAMS,ROT.a)) ROT.a=""; if(!Object.hasOwn(TEAMS,ROT.b) || ROT.b===ROT.a) ROT.b="";
   ROT.active = !ROT.a ? "a" : !ROT.b ? "b" : "b";
   const ids=Object.keys(TEAMS).sort((x,y)=>code(x).localeCompare(code(y)));
   $("#tgrid").innerHTML=ids.map(id=>`<button type="button" class="rtb" data-id="${id}" title="${TEAMS[id][0]}"`
@@ -659,39 +729,70 @@ $("#tgrid").addEventListener("click",e=>{
 $("#rotSwap").addEventListener("click",()=>{ [ROT.a,ROT.b]=[ROT.b,ROT.a]; saveRot(); });
 $("#rotClear").addEventListener("click",()=>{ ROT.a=ROT.b=""; ROT.active="a"; saveRot(); });
 
-function renderMyPair(series,data,gws,from,to,seriesRaw){
+/* How a pair's numbers read, in the view's own units. `v` is a week's (or
+   the window's) figure from the series above: xG, expected clean sheets, or
+   expected goal difference. */
+const PAIRUNIT={
+  atk:{tot:v=>`${v.toFixed(2)} xG`, gain:v=>`${v>=0?"+":"−"}${Math.abs(v).toFixed(2)} xG`, noun:"expected goals"},
+  def:{tot:v=>`${v.toFixed(2)} clean sheets`, gain:v=>`${v>=0?"+":"−"}${Math.abs(v).toFixed(2)} clean sheets`, noun:"expected clean sheets"},
+  fix:{tot:v=>`${v>=0?"+":"−"}${Math.abs(v).toFixed(2)} goal difference`, gain:v=>`${v>=0?"+":"−"}${Math.abs(v).toFixed(2)} goal difference`, noun:"expected goal difference"},
+};
+function renderMyPair(series,data,gws,from,to){
   const out=$("#rotOut"), A=ROT.a, B=ROT.b;
   const hint=t=>{out.innerHTML=`<p class="rothint">${t}</p>`;};
-  if(!A||!B) return hint(`Pick two teams above to see how well they cover each other across GW${from}–${to}.`);
+  if(!A||!B) return hint(`Pick two teams above to see which to play each gameweek across GW${from}–${to}, and what rotating gains over owning one of them.`);
 
-  const {avg,pick,gain}=pairStats(series,gws,A,B,seriesRaw);
+  const {pick}=pairStats(series,gws,A,B);
+  const U=PAIRUNIT[SIDE];
+  // Totals over the window, from the picks actually shown in the strip. (In
+  // Fixtures a goal difference can be negative, and a week the other side
+  // blanks is still played, so the total is the sum of the picks, not the
+  // best-of-each-week average rotate() reports.)
+  const total=pick.reduce((t,x)=>t+(x.blank?0:x.v),0), sum=t=>series[t].reduce((s,v)=>s+(v||0),0);
+  const better=sum(A)>=sum(B)?A:B;
 
-  const fxOf=(t,gw)=>data[t].fx.find(f=>f.gw===gw);
   const strip=pick.map(x=>{
-    const f=fxOf(x.team,x.gw);
-    if(!f) return `<div class="pcell blank" title="GW${x.gw}: neither side plays">`
+    const fs=data[x.team].fx.filter(f=>f.gw===x.gw);
+    if(!fs.length) return `<div class="pcell blank" title="GW${x.gw}: neither side plays">`
       +`<b>GW${x.gw}</b><strong>&mdash;</strong><u>blank</u></div>`;
-    return `<div class="pcell b${band(SIDE,x.raw)}"`
-      +` title="GW${x.gw}: play ${TEAMS[x.team][0]} vs ${TEAMS[f.opp][0]} ${f.home?"(home)":"(away)"}${SIDE==="fix"?"":" · "+fmt(SIDE,x.raw,true)}">`
-      +`<b>GW${x.gw}</b><strong>${code(x.team)}</strong><u>${code(f.opp)} ${f.home?"H":"A"}${SIDE==="fix"?"":" "+fmt(SIDE,x.raw)}</u></div>`;
+    const raws=fs.map(f=>rate(SIDE,x.team,f));
+    const opp=fs.map(f=>`${code(f.opp)} ${f.home?"H":"A"}`).join(" + ");
+    // a single game takes its own band; a double takes the band of its average game
+    const shownBand=band(SIDE,raws.reduce((a,v)=>a+v,0)/raws.length);
+    return `<div class="pcell b${shownBand}"`
+      +` title="GW${x.gw}: play ${esc(TEAMS[x.team][0])} · ${fs.map(f=>`${esc(TEAMS[f.opp][0])} ${f.home?"(home)":"(away)"}`).join(" and ")}${SIDE==="fix"?"":" · "+raws.map(v=>fmt(SIDE,v,true)).join(" + ")}">`
+      +`<b>GW${x.gw}${fs.length>1?" ×2":""}</b><strong>${code(x.team)}</strong><u>${opp}${SIDE==="fix"?"":" "+raws.map(v=>fmt(SIDE,v)).join("+")}</u></div>`;
   }).join("");
 
   // Spell the split out in words. Reading it off the strip is the thing people
   // get wrong, and it is the whole point of picking the pair.
-  const played=pick.filter(x=>fxOf(x.team,x.gw));
+  const played=pick.filter(x=>!x.blank);
   const weeks=t=>played.filter(x=>x.team===t).map(x=>"GW"+x.gw).join(", ");
   const wa=weeks(A), wb=weeks(B);
   let when;
   if(!played.length) when=`Neither side has a fixture between GW${from} and GW${to}.`;
-  else if(!wa||!wb) when=`<strong>${TEAMS[wa?A:B][0]}</strong> has the better fixture every single week here, `
-    +`so there is nothing to rotate — you may as well just own them.`;
-  else when=`Play <strong>${TEAMS[A][0]}</strong> in ${wa}. `
-    +`Play <strong>${TEAMS[B][0]}</strong> in ${wb}.`;
+  else if(!wa||!wb) when=`<strong>${esc(TEAMS[wa?A:B][0])}</strong> has the better fixture every week here, `
+    +`so there is nothing to rotate. Owning them alone does as well as the pair.`;
+  else when=`Play <strong>${esc(TEAMS[A][0])}</strong> in ${wa}. `
+    +`Play <strong>${esc(TEAMS[B][0])}</strong> in ${wb}.`;
+  // The benefit, against the better of the two owned on its own. Rounded to
+  // the precision shown, so "+0.00" never reads as a gain.
+  const g=total-sum(better);
+  const verdict = !played.length ? "" :
+    `<p class="rotsum"><span><b>${U.tot(total)}</b> rotating</span>`
+    + `<span><b>${U.tot(sum(better))}</b> ${code(better)} alone</span>`
+    + (Math.abs(g)<0.005 ? `<span>Rotation adds <b>nothing</b></span>`
+       : g>0 ? `<span class="up">Rotation adds <b>${U.gain(g)}</b></span>`
+             // Only possible in Fixtures, where a goal difference can be below zero:
+             // the other side only ever plays the weeks the better one has no game.
+             : `<span>${code(better===A?B:A)} only covers ${code(better)}&rsquo;s blank weeks</span>`)
+    + `</p>`;
 
   out.innerHTML=`<div class="pair">
-    <div class="pairhead"><span class="pairname">${code(A)}<s>/</s>${code(B)}<em>${TEAMS[A][0]} and ${TEAMS[B][0]}</em></span>
-    ${SIDE==="fix" ? "" : `<span class="pairval">${avg.toFixed(2)} <span class="sub">${gain<0?"":"+"}${gain.toFixed(2)}<span class="wide"> from rotating</span></span></span>`}</div>
+    <div class="pairhead"><span class="pairname">${code(A)}<s>/</s>${code(B)}<em>${esc(TEAMS[A][0])} and ${esc(TEAMS[B][0])}</em></span>
+      <span class="pairmeta">${U.noun}, GW${from}–${to}</span></div>
     <div class="pairstrip">${strip}</div>
+    ${verdict}
     <p class="rotwhen">${when}</p></div>`;
 }
 
@@ -719,40 +820,78 @@ function applyData(d){
   // round's `finished` flag false long after it has been played. fromData takes
   // whichever is further ahead, the file or the deadline calendar.
   NEXT_GW=M.nextGw;
-  setWin(NEXT_GW, NEXT_GW+5);
+  // The window: from the address if it names one, else the one set on this
+  // visit (on either Fixtures or Compare), else the next six.
+  const qf=parseInt(Q.get("from"),10), qt=parseInt(Q.get("to"),10), mem=recallWindow(NEXT_GW);
+  if(Number.isInteger(qf)) setWin(qf, Number.isInteger(qt) ? qt : qf+5);
+  else if(mem) setWin(mem.from,mem.to);
+  else setWin(NEXT_GW, NEXT_GW+5);
   RIB=ribbon({pick:$("#gwPick"), prev:$("#gwPrev"), next:$("#gwNext"), hint:$("#gwHint"),
     presets:[...document.querySelectorAll("#presets button")], deadlines:DEADLINES, first:NEXT_GW,
     change:(a,b)=>{ WIN.from=a; WIN.to=b; render(); }});
+  for(const [sel,key,val] of [["#sideSeg","side",SIDE],["#sortSeg","sort",SORT]])
+    [...$(sel).children].forEach(x=>x.setAttribute("aria-pressed",x.dataset[key]===val?"true":"false"));
   buildPairPicker();
-  const when=new Date(d.generated);
-  const dm=t=>t.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
-  // One date only: the last refresh. The ratings also draw on the bookmakers and
-  // Elevenify, so they are current even while Understat is down.
-  $("#stamp").textContent=`${d.season} · ${d.matchesPlayed} match${d.matchesPlayed===1?"":"es"} played · data updated ${dm(when)}`;
+  stamp([d.season, `${d.matchesPlayed} match${d.matchesPlayed===1?"":"es"} played`], d.generated);
+  // Understat has been unreachable at times; the team ratings then keep the
+  // last xG it gave and stay current through the bookmakers and Elevenify.
+  // Say which date the xG is from rather than implying it is today's.
+  const xgAge=d.ratingsAsOf ? ageHours(d.ratingsAsOf, Date.parse(d.generated)) : null;
+  $("#xgAsOf").innerHTML = xgAge!==null && xgAge>48
+    ? ` Understat has been unavailable since <b>${dayMonth(d.ratingsAsOf)}</b>; until it returns, the odds and Elevenify keep the ratings current.`
+    : "";
   render();
 }
 
 // Bookmakers' expected goals, by gameweek. Absent, stale or unreachable simply
 // means the ticker falls back to our own ratings everywhere, which is the
 // normal state for every gameweek beyond the next one or two.
-fetch("market.json?t="+Date.now())
-  .then(r=>r.ok?r.json():null)
+getJSON("market.json",{optional:true})
   // The two files race. Whichever lands second rebuilds the model, so the odds
   // are picked up whether they arrive before data.json or after it.
-  .then(m=>{ MKT_RAW=(m&&m.gw)||null; if(MKT_RAW&&D){ buildModel(); render(); } })
-  .catch(()=>{});
+  .then(m=>{ MKT_RAW=(m&&m.gw)||null; if(MKT_RAW&&D){ buildModel(); render(); } });
 
-fetch("data.json?t="+Date.now())
-  .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+getJSON("data.json")
   .then(applyData)
   .catch(err=>{
-    document.querySelector("#rows").innerHTML=
-      `<tr><td colspan="9" style="padding:26px 14px;color:var(--muted)">
-        Could not load the ratings file. If you are opening this page straight from your
-        computer rather than from the web address, the browser blocks it from reading
-        <code>data.json</code> &mdash; that is expected, and it works once published.</td></tr>`;
+    $("#rows").innerHTML=`<tr><td colspan="12">${failHtml("The fixture ratings could not be loaded.")}</td></tr>`;
+    $("#stamp").textContent="Could not load the data";
+    for(const id of ["#mlist","#rotOut","#mtop"]) $(id).innerHTML="";
     console.error("data.json failed:", err);
   });
+
+/* Sharing: the link to this exact view, and the table as an image. The image
+   is built from the same rows and numbers the table shows. */
+$("#copyLink").addEventListener("click",e=>{
+  const u=new URL(location.href); u.searchParams.set("from",WIN.from); u.searchParams.set("to",WIN.to);
+  shareLink(u.href,e.currentTarget);});
+exportButtons($("#exportBtns"),format=>{
+  if(!M) return null;
+  // An image holds so many columns; it covers the first of them and says so.
+  const gws=[]; for(let g=WIN.from; g<=Math.min(WIN.to, WIN.from+MAXCOLS[format]-1); g++) gws.push(g);
+  const last=gws[gws.length-1];
+  const fx=M.fixtures(WIN.from,WIN.to);
+  const rows=[...$("#rows").querySelectorAll("tr")].map(tr=>tr.querySelector("a.team"))
+    .filter(Boolean).map(a=>+new URL(a.href).searchParams.get("team"));
+  const VIEW={atk:"Attack · expected goals",def:"Defence · clean-sheet chance",fix:"Fixtures · expected goal difference"}[SIDE];
+  return {
+    title:`FPL fixture ticker · ${VIEW}`,
+    subtitle:`GW${WIN.from}${last>WIN.from?"–GW"+last:""}${last<WIN.to?` (first ${gws.length} of ${WIN.to-WIN.from+1})`:""} · sorted ${({best:"easiest first",worst:"hardest first",az:"A–Z"})[SORT]} · ${D.season}`,
+    corner:"Team",
+    columns:gws.map(g=>({label:`GW${g}`, sub:fmtDate(DEADLINES[g-1])})),
+    rows:rows.map(id=>({label:code(id), sub:TEAMS[id][0], crest:TEAMS[id][1],
+      cells:gws.map(g=>{
+        const l=fx[id].filter(f=>f.gw===g);
+        if(!l.length) return {text:"—", sub:"no game"};
+        const vs=l.map(f=>rate(SIDE,id,f));
+        const opp=l.map(f=>`${code(f.opp)} ${f.home?"H":"A"}`).join(" + ");
+        const b=band(SIDE,vs.reduce((a,v)=>a+v,0)/vs.length);
+        return SIDE==="fix" ? {text:opp, band:b} : {text:vs.map(v=>fmt(SIDE,v)).join("+"), sub:opp, band:b};
+      })})),
+    note:`Colour bands: ${(bandLabels(SIDE,MODE)||[]).join(" | ")}.`,
+    filename:`fdb-fixtures-${SIDE}-gw${WIN.from}-${WIN.to}`,
+  };
+});
 </script>
 <script>
 /* model.js is a separate file now. If it ever fails to arrive -- a browser
@@ -765,23 +904,24 @@ addEventListener("error",function(e){
   var s=document.querySelector("#stamp"); if(s) s.textContent="Could not load";
   var box=document.querySelector("#rows"); if(!box) return;
   box.innerHTML='<tr><td colspan="9" style="padding:26px 14px;color:var(--muted)">'
-    +"Could not load the ratings model. Refresh the page \u2014 if it keeps happening, "
-    +"the site is probably mid-update.</td></tr>";
+    +"<b>The page could not finish loading.</b> Refresh it; if this keeps happening, "
+    +"the site is probably part-way through an update.</td></tr>";
 },true);
 </script>
 
 <footer class="site-legal">
-  <style>
-    .site-legal{max-width:1200px;margin:0 auto;padding:0 18px 36px;font-family:Barlow,Arial,Helvetica,sans-serif;
-      font-size:12px;line-height:1.6;color:#B9A3BE}
-    .site-legal p{margin:0;padding-top:14px;border-top:1px solid #4B1A52}
-    .site-legal a{color:#B9A3BE;text-decoration:underline;text-underline-offset:2px}
-    .site-legal a:hover{color:#FFFFFF}
-    @media (max-width:700px){.site-legal{padding:0 12px 30px}}
-  </style>
+  <nav class="fl" aria-label="More">
+    <a href="/methodology">Methodology</a>
+    <a href="/privacy">Privacy</a>
+    <a href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support the site</a>
+    <a href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://x.com/FDBApp" target="_blank" rel="noopener">X</a>
+    <a href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener">YouTube</a>
+  </nav>
   <p>Fantasy DataBase is an independent fan site, not affiliated with or endorsed by the Premier League or
-    Fantasy Premier League. Ratings are estimates, not advice. &middot; Team projections draw on
-    <a href="https://elevenify.com/" rel="noopener">elevenify.com</a>, with thanks. &middot; <a href="/privacy">Privacy</a></p>
+    Fantasy Premier League. Projections are estimates, not advice. Data from the Fantasy Premier League API,
+    <a href="https://understat.com/" rel="noopener">Understat</a>, <a href="https://elevenify.com/" rel="noopener">Elevenify</a>
+    (with thanks) and bookmakers&rsquo; odds.</p>
 </footer>
 </body>
 </html>

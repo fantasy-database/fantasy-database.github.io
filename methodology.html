@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231E0021'/><g fill='%2300FF87'><rect x='10' y='42' width='8' height='12' rx='2'/><rect x='22' y='34' width='8' height='20' rx='2'/><rect x='34' y='26' width='8' height='28' rx='2'/><rect x='46' y='16' width='8' height='38' rx='2'/></g></svg>">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1E0021">
+<title>FPL Expected Points Model – Fantasy DataBase</title>
+<meta name="description" content="How Fantasy DataBase projects FPL points: team expected goals, clean-sheet chances, bookmakers' odds, projected minutes, data sources, refresh times and the model's limits.">
+<link rel="canonical" href="https://fantasydatabase.app/methodology">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fantasy DataBase">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="FPL Expected Points Model – Fantasy DataBase">
+<meta property="og:description" content="How Fantasy DataBase projects FPL points: team expected goals, clean-sheet chances, bookmakers' odds, projected minutes, data sources, refresh times and the model's limits.">
+<meta property="og:url" content="https://fantasydatabase.app/methodology">
+<meta property="og:image" content="https://fantasydatabase.app/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fantasy DataBase — FPL fixture ticker, player database and squad planner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FDBApp">
+<meta name="twitter:title" content="FPL Expected Points Model – Fantasy DataBase">
+<meta name="twitter:description" content="How Fantasy DataBase projects FPL points: team expected goals, clean-sheet chances, bookmakers' odds, projected minutes, data sources, refresh times and the model's limits.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"How the Fantasy DataBase FPL model works",
+ "url":"https://fantasydatabase.app/methodology","inLanguage":"en-GB",
+ "about":["Fantasy Premier League","expected goals","expected points"],
+ "publisher":{"@type":"Organization","name":"Fantasy DataBase","url":"https://fantasydatabase.app/"}}
+</script>
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/ui.css?v=20261129">
+<style>
+  .doc{display:grid;grid-template-columns:200px minmax(0,72ch);gap:32px;margin-top:24px;align-items:start}
+  .doc > *{min-width:0}
+  .toc{position:sticky;top:16px;font-size:13px}
+  .toc h2{font-family:"Roboto Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .toc ol{margin:0;padding:0;list-style:none;border-left:1px solid var(--border)}
+  .toc a{display:block;padding:4px 0 4px 12px;color:var(--muted);text-decoration:none}
+  .toc a:hover{color:var(--ink)}
+  .toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  article{line-height:1.6}
+  article > p:first-child{font-size:16.5px;color:var(--ink);margin-top:0}
+  article h2{font-size:20px;font-weight:700;margin:34px 0 8px;letter-spacing:-.01em;scroll-margin-top:16px}
+  article h3{font-size:15px;font-weight:700;margin:20px 0 6px}
+  article p,article li,article dd{color:var(--muted)}
+  article b,article strong{color:var(--ink);font-weight:600}
+  article a{color:var(--accent);text-underline-offset:2px}
+  article ul{padding-left:20px;margin:8px 0} article li{margin:4px 0}
+  code,.f{font-family:"Roboto Mono",monospace;font-size:12.5px;color:var(--ink)}
+  .f{display:block;background:var(--surface);border-left:3px solid var(--accent);padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;overflow-x:auto;white-space:nowrap}
+  table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}
+  .t th,.t td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  .t th{font-family:"Roboto Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .t td{color:var(--muted)} .t td:first-child{color:var(--ink);font-weight:600}
+  .t td:first-child{white-space:nowrap}
+  .t td.n{font-family:"Roboto Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+  .scroll{overflow-x:auto}
+  .live{font-family:"Roboto Mono",monospace;color:var(--ink)}
+  .card{background:var(--surface);border-radius:10px;padding:14px 16px;margin:12px 0}
+  .card p{margin:6px 0 0}
+  .bands{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:"Roboto Mono",monospace;font-size:12px;margin:6px 0}
+  .bands .lg i{width:3px;height:12px}
+  @media (max-width:860px){.doc{grid-template-columns:1fr;gap:8px;margin:18px 12px 0}.toc{position:static}.toc ol{display:flex;flex-wrap:wrap;gap:2px 0;border:0}.toc a{padding:4px 12px 4px 0}}
+</style>
+<script data-goatcounter="https://fantasydatabase.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <span class="eyebrow" id="stamp">How the numbers are made</span>
+      <a class="brand" href="/" aria-label="Fantasy DataBase — home">
+        <svg class="mark" viewBox="0 0 68 54" fill="none" aria-hidden="true" focusable="false">
+          <rect x="8" y="3" width="52" height="35" rx="4.5" stroke="#00FF87" stroke-width="4.5"/>
+          <g fill="#00FF87">
+            <rect x="17" y="26" width="5.5" height="7" rx="1.2"/>
+            <rect x="25.5" y="22" width="5.5" height="11" rx="1.2"/>
+            <rect x="34" y="17.5" width="5.5" height="15.5" rx="1.2"/>
+            <rect x="42.5" y="12" width="5.5" height="21" rx="1.2"/>
+          </g>
+          <path d="M8 42h52l4 4.5H4L8 42Z" fill="#00FF87"/>
+          <path d="M3 47.5h62a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 47.5Z" fill="#00FF87"/>
+          <path d="M28 43.5h12l-1.5 1.8h-9L28 43.5Z" fill="#1E0021"/>
+        </svg>
+        <span class="word"><em>Fantasy</em> DataBase</span>
+      </a>
+      <h1 class="sect">FPL model methodology</h1>
+      <div class="socials">
+        <span class="lab">Follow</span>
+        <a class="tt" href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on TikTok (@fantasydbapp)" title="TikTok · @fantasydbapp"><img src="/social/tiktok.png" alt="" width="28" height="28"></a>
+        <a class="x" href="https://x.com/FDBApp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on X (@FDBApp)" title="X · @FDBApp"><img src="/social/x.png" alt="" width="28" height="28"></a>
+        <a class="yt" href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on YouTube (@FDBApp)" title="YouTube · @FDBApp"><img src="/social/youtube.png" alt="" width="40" height="28"></a>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Fixtures</a>
+      <a href="/players">Players</a>
+      <a href="/compare">Compare</a>
+      <a href="/planner">Planner</a>
+      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support</a>
+    </nav>
+  </header>
+  <p class="stalebar" id="stale" hidden></p>
+
+  <main id="main" class="doc">
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#sources">Data sources</a></li>
+        <li><a href="#teams">Team expected goals</a></li>
+        <li><a href="#market">Bookmakers&rsquo; odds</a></li>
+        <li><a href="#cs">Clean sheets</a></li>
+        <li><a href="#colours">Colour bands</a></li>
+        <li><a href="#minutes">Projected minutes</a></li>
+        <li><a href="#points">Expected points</a></li>
+        <li><a href="#doubles">Doubles and blanks</a></li>
+        <li><a href="#testing">Testing</a></li>
+        <li><a href="#refresh">Refresh and failures</a></li>
+        <li><a href="#limits">Limitations</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <p>Every number on the site comes from one chain: team ratings give each side&rsquo;s expected goals in a fixture,
+        those give clean-sheet chances, and with each player&rsquo;s projected minutes and record they give expected FPL
+        points. The Fixtures, Players, Compare and Planner pages all read the same files and run the same code, so a
+        fixture cannot be rated one way on one page and another way on the next.</p>
+
+      <h2 id="sources">Data sources</h2>
+      <div class="scroll"><table class="t">
+        <thead><tr><th scope="col">Source</th><th scope="col">What it provides</th><th scope="col">How often</th></tr></thead>
+        <tbody>
+          <tr><td>Fantasy Premier League API</td><td>Fixtures, deadlines, prices, ownership, minutes, points, defensive contributions, bookings, FPL&rsquo;s injury news and chance of playing</td><td>Every build</td></tr>
+          <tr><td><a href="https://understat.com/" rel="noopener">Understat</a></td><td>Team non-penalty xG for and against; player non-penalty xG, xA, goals and shots</td><td>Every build, when it is reachable</td></tr>
+          <tr><td>Bookmakers&rsquo; odds (via The Odds API)</td><td>Goal expectations for each side in the next round or two</td><td>About every seven hours, plus the day before and twice in the last three hours before each deadline</td></tr>
+          <tr><td><a href="https://elevenify.com/" rel="noopener">Elevenify</a></td><td>Projected goals and clean-sheet chance for each team in each gameweek, from its live projections sheet, used with thanks. Only fixtures that check out against FPL&rsquo;s calendar are used</td><td>Every build</td></tr>
+        </tbody>
+      </table></div>
+      <p>Players&rsquo; photos and shirts are loaded from the Premier League&rsquo;s and FPL&rsquo;s own image servers. No data is entered by hand.</p>
+
+      <h2 id="teams">Team expected goals</h2>
+      <p>Each side has an <b>attack</b> and a <b>defence</b> rating, built from non-penalty expected goals for and against,
+        adjusted for the opponents faced. Attack and defence are rated separately because scoring goals and keeping them
+        out do not track together.</p>
+      <h3>Blending this season with last</h3>
+      <p>Early in a season a few matches say little, so each rating starts from last season and moves toward this one as
+        matches are played:</p>
+      <span class="f">weight on this season = n / (n + k)</span>
+      <p>where <b>n</b> is matches played (<span class="live" data-k="matchesPlayed">12</span> so far). Defence needs more
+        evidence than attack, so it has a larger <b>k</b>: currently <span class="live" data-k="kAtk">24</span> for attack
+        and <span class="live" data-k="kDef">35</span> for defence. The defence value is re-measured each build from how
+        well one half of a side&rsquo;s matches predicts the other half. Promoted sides have no top-flight record, so they
+        start from the average of the fifteen sides promoted in the five seasons to 2025/26 and use k&nbsp;=&nbsp;4.</p>
+      <h3>One fixture</h3>
+      <span class="f">expected goals = league base × attack × opponent&rsquo;s defence × home factor × penalties × level</span>
+      <ul>
+        <li><b>Home factor</b>: <span class="live" data-k="home">1.113</span> for the home side, its inverse for the away side, measured from the season&rsquo;s results.</li>
+        <li><b>Penalties</b>: the ratings use non-penalty xG, so penalties are added back at the league&rsquo;s rate (×<span class="live" data-k="pen">1.061</span>).</li>
+        <li><b>Level</b>: ×<span class="live" data-k="level">0.95</span>. This season&rsquo;s Understat xG ran above what the bookmakers expected in every week tested; this removes that bias.</li>
+      </ul>
+
+      <h2 id="market">Bookmakers&rsquo; odds and Elevenify</h2>
+      <p>The xG ratings cannot see a summer of transfers or this week&rsquo;s team news; the betting market can. Two things follow.</p>
+      <ul>
+        <li><b>Priced fixtures use the odds directly.</b> Where the bookmakers have priced a round, the expected goals
+          implied by their prices replace the model&rsquo;s for that fixture. Those cells carry a small dot on the Fixtures and Compare pages.</li>
+        <li><b>Every rating leans toward outside views.</b> Each side&rsquo;s ratings are blended toward an attack and
+          defence solved from the last six priced rounds (weight mN / (mN + <span class="live" data-k="kMarket">10</span>), at most 6/16), then toward
+          Elevenify&rsquo;s projections (weight eN / (eN + <span class="live" data-k="kEleven">20</span>), at most 6/26).
+          A typical side ends up roughly half our xG model, a third bookmakers and a fifth Elevenify.</li>
+      </ul>
+      <p>The Elevenify weight was chosen, not fitted: its sheet re-simulates past rounds from today&rsquo;s ratings, so it
+        cannot be backtested honestly.</p>
+
+      <h2 id="cs">Clean sheets</h2>
+      <p>Goals are treated as a Poisson count, so the chance of conceding none is:</p>
+      <span class="f">clean-sheet chance = e<sup>−opponent&rsquo;s expected goals</sup></span>
+      <p>A side&rsquo;s clean-sheet chance and its opponent&rsquo;s xG are the same calculation seen from each end, which is why the two can never disagree.</p>
+
+      <h2 id="colours">Colour bands</h2>
+      <p>Colours are five fixed bands, not a scale stretched to whatever is on screen, so the same number is always the
+        same colour. Green is always good for the side in that row; red always bad.</p>
+      <div class="scroll"><table class="t">
+        <thead><tr><th scope="col">Band</th><th scope="col">Attack (xG)</th><th scope="col">Defence (CS)</th><th scope="col">Fixtures (xG difference)</th></tr></thead>
+        <tbody>
+          <tr><td><span class="lg b0"><i></i></span> Hardest</td><td class="n">&lt;1.00</td><td class="n">&lt;15%</td><td class="n">&minus;0.75 or worse</td></tr>
+          <tr><td><span class="lg b1"><i></i></span> </td><td class="n">1.00–1.29</td><td class="n">15–24%</td><td class="n">&minus;0.75 to &minus;0.25</td></tr>
+          <tr><td><span class="lg b2"><i></i></span> Even</td><td class="n">1.30–1.59</td><td class="n">25–34%</td><td class="n">&minus;0.25 to +0.25</td></tr>
+          <tr><td><span class="lg b3"><i></i></span> </td><td class="n">1.60–2.24</td><td class="n">35–44%</td><td class="n">+0.25 to +0.75</td></tr>
+          <tr><td><span class="lg b4"><i></i></span> Easiest</td><td class="n">2.25+</td><td class="n">45%+</td><td class="n">+0.75 or better</td></tr>
+        </tbody>
+      </table></div>
+      <p>The clean-sheet bands are deliberately stingier in the middle than a scale derived from the xG bands would be: a 28% clean sheet is not a good fixture, whatever the attack at the other end is rated.</p>
+
+      <h2 id="minutes">Projected minutes</h2>
+      <p>For every fixture a player&rsquo;s club plays, the model records whether he started and how long he played. From that it estimates three chances (that he starts, that he reaches 60 minutes, and that he appears at all) and his expected minutes.</p>
+      <ul>
+        <li><b>Two memories.</b> A short one (each older game worth half the next, so in practice the last two or three) and a long one (each worth 0.98 of the next, so the season, plus last season at a quarter).</li>
+        <li><b>Shrinkage.</b> Each rate is his own record pulled toward a prior: <code>(hits + k × prior) / (chances + k)</code>. The start prior depends on position and price, because price is the best guess there is about a player who has not played yet.</li>
+        <li><b>Horizon.</b> Next week leans on the short memory (80%); six weeks out, it leans on the long one, because a knock or a rested week has usually passed by then.</li>
+        <li><b>FPL&rsquo;s news on top.</b> The model knows nothing of injuries or suspensions itself. For the next gameweek, FPL&rsquo;s chance of playing is applied as given. Further ahead, a player with a return date in FPL&rsquo;s news is out until that date and fit from it; one injured or suspended with no date is out until FPL gives one; one who has left the club is out for good.</li>
+      </ul>
+
+      <h2 id="points">Expected points</h2>
+      <p>For each fixture, using FPL&rsquo;s scoring for his position:</p>
+      <div class="scroll"><table class="t">
+        <thead><tr><th scope="col">Part</th><th scope="col">How it is estimated</th></tr></thead>
+        <tbody>
+          <tr><td>Appearance</td><td>Chance he appears, plus chance he plays 60 minutes</td></tr>
+          <tr><td>Goals</td><td>His share of his side&rsquo;s xG × the side&rsquo;s expected goals in this fixture × expected minutes / 90 × points per goal</td></tr>
+          <tr><td>Assists</td><td>The same with his share of expected assists, × 3</td></tr>
+          <tr><td>Clean sheet</td><td>Chance he plays 60 × the side&rsquo;s clean-sheet chance × points for his position</td></tr>
+          <tr><td>Goals conceded</td><td>Keepers and defenders: −1 for every two expected while he plays</td></tr>
+          <tr><td>Saves</td><td>Keepers: 1 per 3 saves, from his saves per goal of opponent xG</td></tr>
+          <tr><td>Defensive contributions</td><td>2 × chance he plays 60 × how often he reaches the threshold in a 60-minute game</td></tr>
+          <tr><td>Cards</td><td>His yellow and red rates per 90 × expected minutes</td></tr>
+          <tr><td>Bonus</td><td>What each goal, assist, clean sheet and 60-minute game has been worth in bonus at his position</td></tr>
+        </tbody>
+      </table></div>
+      <p>His shares and rates are his own record, weighted toward recent matches, pulled toward a prior that depends on
+        position and price, exactly as with minutes. Because the side&rsquo;s expected goals come from the fixture model,
+        the projections cannot disagree with the fixture colours.</p>
+      <p>In the Planner, a week&rsquo;s expected points are the best eleven (or the players you pick), the captain counted
+        twice (three times on a Triple Captain), the bench added on a Bench Boost, minus 4 a hit. If the captain is projected
+        nothing (no game, or ruled out), the vice-captain&rsquo;s points are doubled instead. <b>Automatic substitutions are not modelled</b>; each projection already
+        allows for the chance he does not play.</p>
+
+      <h2 id="doubles">Double and blank gameweeks</h2>
+      <ul>
+        <li>A <b>double</b> adds both games, in expected points, in expected goals and in rotation totals; the ticker stacks the two fixtures in one cell.</li>
+        <li>A <b>blank</b> is zero points and is shown as a blank, never as a zero-rated fixture.</li>
+        <li>The bookmakers&rsquo; prices are one number per team per round, which cannot describe two games, so a team playing twice in a priced round is rated by the model for that round.</li>
+        <li>A postponed match with no new date is left out until FPL schedules it.</li>
+      </ul>
+
+      <h2 id="testing">Testing</h2>
+      <p>Only figures that can be reproduced from what the site publishes are quoted here.</p>
+      <div class="card" id="scorecard">
+        <b>Our expected goals against the bookmakers&rsquo;, <span id="scGw">next round</span></b>
+        <p id="scBody">Each odds build compares the model&rsquo;s expected goals for every side in the next round with the
+          bookmakers&rsquo; (<code>market.json</code>, <code>scorecard</code>).</p>
+      </div>
+      <p>This measures agreement with the betting market, the best public forecast there is, not accuracy against
+        results. A single round is noisy, so read it as a check that the model is in the right place, not as a
+        track record. The minutes and points models were tuned on 2024/25 and scored, unchanged, on 2025/26; those
+        backtests are not yet published, so no accuracy figure from them is quoted here.</p>
+
+      <h2 id="refresh">Refresh and failures</h2>
+      <ul>
+        <li>The data is rebuilt every two hours, and hourly in the six hours before a deadline. The time of the last
+          rebuild is at the top of every page.</li>
+        <li>A build that fails its checks (wrong number of teams, fixtures or deadlines, ratings out of range, a
+          &ldquo;next gameweek&rdquo; whose deadline has passed) publishes nothing, so the site keeps the last good data.</li>
+        <li>If a source is down, the rest still update: without Understat the ratings keep its last xG and the odds and Elevenify
+          keep them current; the Players page then labels its xG as FPL&rsquo;s own, penalties included.</li>
+        <li>If the data is more than eight hours old, every page says so under the masthead.</li>
+      </ul>
+
+      <h2 id="limits">Limitations</h2>
+      <ul>
+        <li><b>Team news arrives late.</b> Until a press conference or the bookmakers move, the model only knows FPL&rsquo;s chance-of-playing flag.</li>
+        <li><b>Set pieces and penalties</b> are not modelled player by player beyond each player&rsquo;s own record.</li>
+        <li><b>Fixtures are rated for teams, not players.</b> Two teammates always share a fixture colour.</li>
+        <li><b>Rotation and new signings</b> are estimated from price and the little evidence there is, and are the least reliable projections.</li>
+        <li><b>Further out is less certain.</b> Projections more than a few weeks ahead mostly reflect team strength and fixtures.</li>
+        <li><b>Free transfers from your history</b> follow the standing rules and cannot see one-off top-ups FPL sometimes hands out; the Planner lets you correct them.</li>
+      </ul>
+      <p>These are estimates to inform your own decisions, not advice. Fantasy DataBase is independent and not affiliated with the Premier League or Fantasy Premier League.</p>
+    </article>
+  </main>
+</div>
+
+<script type="module">
+import { getJSON, stamp, dayMonth } from "./site.js?v=20261129";
+// The constants above are read from the live files, so this page cannot fall
+// behind the model it describes. The values in the HTML are only the fallback.
+Promise.all([getJSON("data.json"), getJSON("market.json",{optional:true})]).then(([d,m])=>{
+  stamp([d.season, "methodology"], d.generated);
+  const f=d.fit||{}, v={matchesPlayed:d.matchesPlayed, kAtk:f.kAtk, kDef:f.kDef, home:f.home, pen:f.pen, level:f.level, kMarket:f.kMarket, kEleven:f.kEleven};
+  for(const el of document.querySelectorAll("[data-k]")){ const x=v[el.dataset.k];
+    if(x!=null) el.textContent = Number.isInteger(x) ? String(x) : (+x).toFixed(3).replace(/0+$/,"").replace(/\.$/,""); }
+  const sc=m&&m.scorecard, sb=m&&m.scorecardBlend;
+  if(sc && sc.rmse!=null){
+    document.getElementById("scGw").textContent=`GW${m.nextGw}`;
+    document.getElementById("scBody").innerHTML=
+      `Across <b>${sc.n}</b> team-fixtures, priced on ${dayMonth(m.generated)}: our xG model alone differs from the bookmakers by `
+      + `<b>${sc.rmse.toFixed(2)} goals</b> a side (root mean square), with a correlation of <b>${sc.r.toFixed(2)}</b> and an average bias of `
+      + `<b>${sc.bias>=0?"+":"−"}${Math.abs(sc.bias).toFixed(2)}</b>. The ratings as shown on the site, after leaning toward the market, differ by `
+      + `<b>${sb&&sb.rmse!=null?sb.rmse.toFixed(2):"–"} goals</b>. Source: <code>market.json</code>, rebuilt with each odds update.`;
+  }
+}).catch(()=>{});
+</script>
+
+<footer class="site-legal">
+  <nav class="fl" aria-label="More">
+    <a href="/methodology" aria-current="page">Methodology</a>
+    <a href="/privacy">Privacy</a>
+    <a href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support the site</a>
+    <a href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://x.com/FDBApp" target="_blank" rel="noopener">X</a>
+    <a href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener">YouTube</a>
+  </nav>
+  <p>Fantasy DataBase is an independent fan site, not affiliated with or endorsed by the Premier League or
+    Fantasy Premier League. Projections are estimates, not advice. Data from the Fantasy Premier League API,
+    <a href="https://understat.com/" rel="noopener">Understat</a>, <a href="https://elevenify.com/" rel="noopener">Elevenify</a>
+    (with thanks) and bookmakers&rsquo; odds.</p>
+</footer>
+</body>
+</html>
