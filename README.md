@@ -45,6 +45,8 @@ without odds.
 | `ui.css` | Shared tokens, page frame and components |
 | `site.js` | Shared page helpers: crests, data loading, freshness stamp, watchlist |
 | `export.js` | Branded image export (portrait 1080×1350, landscape 1600×900) |
+| `form.json` | Generated — each player's last 3 / 5 / 10 completed gameweeks and the season, from FPL's per-gameweek data (Compare page) |
+| `form_test.py` | Tests for the recent-form builder in `update.py` |
 | `fonts/` | Self-hosted Barlow and Roboto Mono, so no page calls Google |
 | `update.py` | Builds both data files |
-| `data.json` / `players.json` | Generated — do not edit by hand |
+| `data.json` / `players.json` / `form.json` | Generated — do not edit by hand |

@@ -54,12 +54,13 @@ jobs:
             git add data.json
             [ -f players.json ] && git add players.json
             [ -f market.json ] && git add market.json
+            [ -f form.json ] && git add form.json
           fi
           [ -f cadence.json ] && git add cadence.json
           if git diff --cached --quiet; then
             echo "Nothing to commit this run."
           else
-            if git diff --cached --quiet -- data.json players.json market.json; then
+            if git diff --cached --quiet -- data.json players.json market.json form.json; then
               git commit -m "Refresh schedule state"
             elif git diff --cached --quiet -- market.json; then
               git commit -m "Data refresh"
