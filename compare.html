@@ -39,7 +39,7 @@
   .bar .tools{margin-left:auto}
 
   /* ---- the players: one slot each, side by side ---- */
-  .vs{margin-top:14px;background:var(--surface);border-radius:10px;box-shadow:var(--shadow);padding:12px 14px}
+  .vs{padding:12px var(--compare-inset)}
   .slots,.player-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .slot{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;
     padding:10px 6px 8px;border-radius:8px;background:var(--surface-2);min-width:0}
@@ -87,7 +87,11 @@
   .msg{margin:6px 0 0;font-size:12px;color:var(--warn);min-height:0}
 
   /* ---- sections ---- */
-  .card{margin-top:14px;background:var(--surface);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+  .card,.compare-panel{margin-top:14px;background:var(--surface);border-radius:10px;box-shadow:var(--shadow)}
+  .card{overflow:hidden}
+  .compare-panel{--compare-inset:14px}
+  .compare-panel > .card{margin:0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--border)}
+  .compare-panel .cbody,.compare-panel .cbar{padding-inline:var(--compare-inset)}
   .card > h2{margin:0;padding:12px 14px;font-size:12px;font-weight:700;font-family:"Roboto Mono",monospace;
     letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);
     display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
@@ -157,8 +161,9 @@
   .chart .lab{fill:var(--ink);font:600 11px Barlow,Arial,sans-serif}
   .chart .xh{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
   .legend2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 6px;text-align:center}
+  .legend2 .sw,.chart .tip i{width:20px;height:0;background:none;border-top:2px solid var(--k);border-radius:0;flex:none}
+  .legend2 > :nth-child(2) .sw,.chart .tip span:last-child i{border-top-style:dashed}
   .chart .tip span{display:inline-flex;align-items:center;gap:6px}
-  .chart .tip i{width:12px;height:3px;border-radius:2px}
   .chart .tip{position:absolute;top:26px;z-index:5;min-width:140px;background:var(--surface-2);border:1px solid var(--border-strong);
     border-radius:8px;padding:7px 9px;font-size:12px;display:flex;flex-direction:column;gap:3px;pointer-events:none;box-shadow:var(--shadow)}
   .chart .tip b{font-family:"Roboto Mono",monospace;font-variant-numeric:tabular-nums}
@@ -214,9 +219,10 @@
   .hs.big{width:calc(var(--hs)*.786);height:var(--hs);border-radius:8px}
 
   @media (max-width:700px){
-    .bar,.vs,.card,.note,.gwctrl,.rot{margin-left:12px;margin-right:12px}
+    .bar,.compare-panel,.card,.note,.gwctrl,.rot{margin-left:12px;margin-right:12px}
     .bar .tools{margin-left:0}
-    .vs{padding:10px}
+    .compare-panel{--compare-inset:10px}
+    .vs{padding-block:10px}
     .slot .nm{font-size:14.5px}
     .cbody{padding:8px 10px 10px}
     .cbar{padding:8px 10px}
@@ -276,39 +282,6 @@
   <p class="stalebar" id="stale" hidden></p>
   <main id="main">
 
-  <div class="bar">
-    <span class="ctl"><span class="seglabel" id="posLab">Position</span>
-      <span class="seg" id="posSeg" role="group" aria-labelledby="posLab">
-        <button type="button" data-pos="1" aria-pressed="false">Goalkeepers</button>
-        <button type="button" data-pos="2" aria-pressed="true">Defenders</button>
-        <button type="button" data-pos="3" aria-pressed="false">Midfielders</button>
-        <button type="button" data-pos="4" aria-pressed="false">Forwards</button>
-      </span></span>
-    <span class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this comparison">Copy link</button>
-      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></span>
-  </div>
-
-  <section class="vs" aria-label="Players being compared">
-    <div class="slots" id="slots"><div class="slot"><span class="skel" style="--h:150px;width:100%"></span></div><div class="slot"><span class="skel" style="--h:150px;width:100%"></span></div></div>
-    <button type="button" class="btn sm" id="swapPlayers" hidden>Swap players</button>
-    <div class="search">
-      <label for="q" id="qLab">Find a player</label>
-      <div class="row">
-        <input type="search" id="q" placeholder="Type a name or a club" autocomplete="off"
-               role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
-        <button type="button" class="btn sm" id="cancelReplace" hidden>Cancel</button>
-      </div>
-      <div class="results" id="results" role="listbox" aria-label="Matching players" hidden></div>
-      <p class="msg" id="pickMsg" role="status"></p>
-    </div>
-  </section>
-
-  <section class="card" id="sumCard" aria-labelledby="sumHead">
-    <h2 id="sumHead">The trade-offs <span class="sub" id="sumSub"></span></h2>
-    <div class="player-key"></div>
-    <div class="cbody"><ul class="sumlist" id="sumList"><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li></ul></div>
-  </section>
-
   <section class="gwctrl gwwin" aria-label="Gameweek range">
     <div class="winhead">
       <div><h2 class="kick">Gameweek range</h2><div class="readout" id="gwRead">&nbsp;</div></div>
@@ -328,42 +301,75 @@
     <p class="horizon" id="horizon"></p>
   </section>
 
-  <section class="card" id="xpCard" aria-labelledby="xpHead">
-    <h2 id="xpHead">Expected points <span class="sub" id="xpSub"></span><span class="kind proj">Projection</span></h2>
-    <div class="player-key"></div>
-    <div class="cbody">
-      <div id="xpH2h"><span class="skel" style="--h:260px"></span></div>
-      <p class="subhead">Running total</p>
-      <figure class="chart" id="xpChart" aria-describedby="xpNote"><span class="skel" style="--h:230px"></span></figure>
-      <p class="subhead">Gameweek by gameweek</p>
-      <div class="scroll"><table id="xpTable"></table></div>
-    </div>
-    <p class="srcnote" id="xpNote">Our projection of the FPL points each player scores, allowing for his chance of playing. A double gameweek adds both games; a blank scores nothing.
-      <a href="/methodology" style="color:var(--accent)">How it is built</a>.</p>
-  </section>
+  <div class="bar">
+    <span class="ctl"><span class="seglabel" id="posLab">Position</span>
+      <span class="seg" id="posSeg" role="group" aria-labelledby="posLab">
+        <button type="button" data-pos="1" aria-pressed="false">Goalkeepers</button>
+        <button type="button" data-pos="2" aria-pressed="true">Defenders</button>
+        <button type="button" data-pos="3" aria-pressed="false">Midfielders</button>
+        <button type="button" data-pos="4" aria-pressed="false">Forwards</button>
+      </span></span>
+    <span class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this comparison">Copy link</button>
+      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></span>
+  </div>
 
-  <section class="card" id="histCard" aria-labelledby="histHead">
-    <h2 id="histHead">Statistics <span class="sub" id="histSub"></span><span class="kind hist">Results so far</span></h2>
+  <div class="compare-panel">
+    <section class="vs" aria-label="Players being compared">
+      <div class="slots" id="slots"><div class="slot"><span class="skel" style="--h:150px;width:100%"></span></div><div class="slot"><span class="skel" style="--h:150px;width:100%"></span></div></div>
+      <button type="button" class="btn sm" id="swapPlayers" hidden>Swap players</button>
+      <div class="search">
+        <label for="q" id="qLab">Find a player</label>
+        <div class="row">
+          <input type="search" id="q" placeholder="Type a name or a club" autocomplete="off"
+                 role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+          <button type="button" class="btn sm" id="cancelReplace" hidden>Cancel</button>
+        </div>
+        <div class="results" id="results" role="listbox" aria-label="Matching players" hidden></div>
+        <p class="msg" id="pickMsg" role="status"></p>
+      </div>
+    </section>
+
+    <section class="card" id="xpCard" aria-labelledby="xpHead">
+      <h2 id="xpHead">Expected points <span class="sub" id="xpSub"></span><span class="kind proj">Projection</span></h2>
+      <div class="cbody">
+        <div id="xpH2h"><span class="skel" style="--h:260px"></span></div>
+        <p class="subhead">Running total</p>
+        <figure class="chart" id="xpChart" aria-describedby="xpNote"><span class="skel" style="--h:230px"></span></figure>
+        <p class="subhead">Gameweek by gameweek</p>
+        <div class="scroll"><table id="xpTable"></table></div>
+      </div>
+      <p class="srcnote" id="xpNote">Our projection of the FPL points each player scores, allowing for his chance of playing. A double gameweek adds both games; a blank scores nothing.
+        <a href="/methodology" style="color:var(--accent)">How it is built</a>.</p>
+    </section>
+
+    <section class="card" id="histCard" aria-labelledby="histHead">
+      <h2 id="histHead">Statistics <span class="sub" id="histSub"></span><span class="kind hist">Results so far</span></h2>
+      <div class="cbar">
+        <span class="ctl"><span class="seglabel" id="perLab">Period</span>
+          <span class="seg sm" id="perSeg" role="group" aria-labelledby="perLab">
+            <button type="button" data-per="all" aria-pressed="true">Season</button>
+            <button type="button" data-per="10" aria-pressed="false">Last 10</button>
+            <button type="button" data-per="5" aria-pressed="false">Last 5</button>
+            <button type="button" data-per="3" aria-pressed="false">Last 3</button>
+          </span></span>
+        <span class="ctl"><span class="seglabel" id="scaleLab">Scale</span>
+          <span class="seg sm" id="scaleSeg" role="group" aria-labelledby="scaleLab">
+            <button type="button" data-scale="tot" aria-pressed="true">Total</button>
+            <button type="button" data-scale="p90" aria-pressed="false">Per 90</button>
+          </span></span>
+      </div>
+      <div class="cbody">
+        <div id="histBody"><span class="skel" style="--h:420px"></span></div>
+        <p class="caution" id="sampleWarn" hidden></p>
+      </div>
+      <p class="srcnote" id="histNote"></p>
+    </section>
+  </div>
+
+  <section class="card" id="sumCard" aria-labelledby="sumHead">
+    <h2 id="sumHead">The trade-offs <span class="sub" id="sumSub"></span></h2>
     <div class="player-key"></div>
-    <div class="cbar">
-      <span class="ctl"><span class="seglabel" id="perLab">Period</span>
-        <span class="seg sm" id="perSeg" role="group" aria-labelledby="perLab">
-          <button type="button" data-per="all" aria-pressed="true">Season</button>
-          <button type="button" data-per="10" aria-pressed="false">Last 10</button>
-          <button type="button" data-per="5" aria-pressed="false">Last 5</button>
-          <button type="button" data-per="3" aria-pressed="false">Last 3</button>
-        </span></span>
-      <span class="ctl"><span class="seglabel" id="scaleLab">Scale</span>
-        <span class="seg sm" id="scaleSeg" role="group" aria-labelledby="scaleLab">
-          <button type="button" data-scale="tot" aria-pressed="true">Total</button>
-          <button type="button" data-scale="p90" aria-pressed="false">Per 90</button>
-        </span></span>
-    </div>
-    <div class="cbody">
-      <div id="histBody"><span class="skel" style="--h:420px"></span></div>
-      <p class="caution" id="sampleWarn" hidden></p>
-    </div>
-    <p class="srcnote" id="histNote"></p>
+    <div class="cbody"><ul class="sumlist" id="sumList"><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li><li><span class="skel" style="--h:30px"></span></li></ul></div>
   </section>
 
   <section class="card" id="fxCard" aria-labelledby="fxHead">
@@ -439,7 +445,7 @@ let picked=[null,null], hi=-1, activeSlot=null;
 let gwFrom=1, gwTo=6;
 const SIDE=["Left","Right"];
 // Muted player colours identify the chart series. Green marks the better figure.
-const SERIES=["#AE9ACD","#86A9BE"];
+const SERIES=["#BEA2DE","#CDA879"];
 const colourOf=id=>SERIES[picked.indexOf(id)];
 const playersNow=()=>picked.map(id=>BYID.get(id)).filter(Boolean);
 const playerName=p=>`<span class="player-name" style="--k:${colourOf(p.i)}"><i class="sw" aria-hidden="true"></i>${esc(p.n)}</span>`;
@@ -686,7 +692,7 @@ function drawChart(players,gws){
   for(let v=0; v<=top; v+=step) g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${L-6}" y="${y(v)+3.5}" class="ax" text-anchor="end">${v}</text>`;
   const tick=Math.ceil(gws.length/Math.max(1,Math.floor((W-L-R)/40)));
   gws.forEach((gw,i)=>{ if(i%tick===0) g+=`<text x="${x(i)}" y="${H-7}" class="ax" text-anchor="middle">GW${gw}</text>`; });
-  const lines=series.map(s=>`<polyline points="${s.pts.map((v,i)=>`${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="${colourOf(s.p.i)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+  const lines=series.map((s,i)=>`<polyline points="${s.pts.map((v,i)=>`${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="${colourOf(s.p.i)}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"${i===1?' stroke-dasharray="7 4"':""}/>`
     + s.pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===s.pts.length-1?4:2.5}" fill="${colourOf(s.p.i)}" stroke="var(--surface)" stroke-width="1.5"/>`).join("")).join("");
   let labels="";
   if(R>40){
@@ -703,7 +709,7 @@ function drawChart(players,gws){
   const show=i=>{ xh.setAttribute("x1",x(i)); xh.setAttribute("x2",x(i)); xh.setAttribute("visibility","visible");
     tip.hidden=false;
     tip.innerHTML=`<b>Up to GW${gws[i]}</b>`+series
-      .map(s=>`<span><i style="background:${colourOf(s.p.i)}"></i>${esc(s.p.n)} <b>${s.pts[i].toFixed(1)}</b></span>`).join("");
+      .map(s=>`<span><i style="--k:${colourOf(s.p.i)}"></i>${esc(s.p.n)} <b>${s.pts[i].toFixed(1)}</b></span>`).join("");
     const px=x(i)/W*svg.clientWidth; tip.style.left=Math.max(0,Math.min(px-70,svg.clientWidth-tip.offsetWidth))+"px"; };
   const at=e=>{ const r=svg.getBoundingClientRect(), vx=(e.clientX-r.left)/r.width*W;
     return Math.max(0,Math.min(gws.length-1,Math.round((vx-L)/((W-L-R)/Math.max(1,gws.length-1))))); };
