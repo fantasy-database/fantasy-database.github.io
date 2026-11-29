@@ -42,11 +42,11 @@ export async function exportComparison(format, playerIds, drawChart) {
     const stats = document.createElement("div");
     stats.append(panel.querySelector("#histCard"), rotation);
     const fixturesAndTradeoffs = document.createElement("div");
-    fixturesAndTradeoffs.append(tradeoffs, fixtures);
+    fixturesAndTradeoffs.append(fixtures, tradeoffs);
     columns.append(panel.querySelector("#xpCard"), stats, fixturesAndTradeoffs);
     image.append(panel, columns);
   } else {
-    image.append(panel, tradeoffs, fixtures, rotation);
+    image.append(panel, fixtures, tradeoffs, rotation);
   }
   image.append(copy("#foot"));
 
