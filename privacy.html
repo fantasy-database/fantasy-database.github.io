@@ -25,6 +25,9 @@
 <meta name="twitter:site" content="@FDBApp">
 <meta name="twitter:title" content="Privacy – Fantasy DataBase">
 <meta name="twitter:description" content="What Fantasy DataBase collects, what stays in your browser, and who else is involved when you use the site.">
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/ui.css?v=20261129">
 <style>
@@ -90,13 +93,13 @@
 
   <main id="main">
     <p class="lede">Fantasy DataBase has no accounts, no ads, no tracking cookies, and sells nothing about you.</p>
-    <p class="updated">Last updated 19 November 2026</p>
+    <p class="updated">Last updated 29 November 2026</p>
 
     <div class="box">
       <ul>
         <li><b>No sign-up.</b> You never give this site your name, email or FPL password.</li>
         <li><b>No cookies.</b> The site sets none, so there is no cookie banner to click through.</li>
-        <li><b>Your squad stays on your device.</b> Planner squads, drafts and settings are saved in your own browser, not on any server of ours.</li>
+        <li><b>Your squad stays on your device.</b> Planner squads, drafts, your watchlist and settings are saved in your own browser, not on any server of ours.</li>
         <li><b>Visits are counted, not tracked.</b> We see how many people use each page, not who they are.</li>
       </ul>
     </div>
@@ -122,8 +125,13 @@
     <ul>
       <li>the two teams you last picked in the Fixtures page's pair builder;</li>
       <li>your Planner squad, plans and saved drafts;</li>
-      <li>the FPL team ID you last loaded, so you don't have to type it again.</li>
+      <li>the FPL team ID you last loaded, so you don't have to type it again;</li>
+      <li>the players on your watchlist, and the columns you have chosen to hide on the Players page.</li>
     </ul>
+    <p>Two things are kept only until you close the tab (session storage): the gameweek window you last set on
+      the Fixtures or Compare page, and the players you were comparing.</p>
+    <p>Images you download with the &ldquo;Image&rdquo; buttons are drawn in your browser from what is on screen; nothing
+      is uploaded to make them. &ldquo;Copy link&rdquo; puts the page&rsquo;s address on your clipboard and sends nothing anywhere.</p>
     <p>These are only saved because you used the feature. To remove them, clear this site's data in your browser
       settings.</p>
 
@@ -146,7 +154,7 @@
         which of our pages you were on. The Premier League handles that request under its own
         <a href="https://www.premierleague.com/en/privacy-policy" rel="noopener">privacy policy</a>; it receives no team IDs or anything else from us.</li>
       <li><b>Fonts.</b> The site's fonts are served from this site itself, so loading a page does not contact Google or any other font provider.</li>
-      <li><b>Buy Me a Coffee.</b> The ☕ Support button takes you to <a href="https://buymeacoffee.com/privacy-policy" rel="noopener">Buy Me a Coffee</a>,
+      <li><b>Buy Me a Coffee.</b> The Support link takes you to <a href="https://buymeacoffee.com/privacy-policy" rel="noopener">Buy Me a Coffee</a>,
         a separate site with its own privacy policy. If you choose to support the site, we see only what you choose to share there, such as a name and message; payment details are handled by them and never reach us.</li>
     </ul>
 

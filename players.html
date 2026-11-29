@@ -26,6 +26,9 @@
 <meta name="twitter:title" content="FPL Player Statistics &amp; Expected Points – Fantasy DataBase">
 <meta name="twitter:description" content="Every FPL player's season statistics and projected points: npxG, xA, defensive contributions, minutes, price and ownership, filtered by position, team, price and availability.">
 <meta name="apple-mobile-web-app-title" content="Fantasy DB">
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/ui.css?v=20261129">
 <style>
@@ -259,7 +262,7 @@
         <button type="button" data-xn="8" aria-pressed="false">8</button>
       </span></span>
     <span class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this exact view">Copy link</button>
-      <span class="toolrow" id="exportBtns"></span></span>
+      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></span>
   </div>
 
   <div class="filters" role="search">
@@ -285,7 +288,7 @@
     <span>FPL&rsquo;s chance he plays the next match.</span>
     <span class="flag out" aria-hidden="true">OUT</span>
     <span>Injured, suspended or unavailable.</span>
-    <span class="hint">Select a player&rsquo;s name to compare him, plan with him or add him to your watchlist.</span>
+    <span class="hint">Select a player&rsquo;s name for the news, and to compare him, plan with him or watch him.</span>
   </p>
 
   <p class="note" id="note">&nbsp;</p>
@@ -574,9 +577,8 @@ function render(){
   $("#rows").innerHTML=draw.map((p,i)=>{
     const t=T[p.t]||{name:"?",short:"?"};
     const flag = p.st==="a" ? ""
-      : `<button type="button" class="flag ${p.st==="d"?"doubt":"out"}" data-fit="${p.i}"`
-        + ` aria-label="${p.st==="d"?(p.cop??"?")+"% chance of playing":"Out"}: ${esc(p.n)}, read the news">`
-        + `${p.st==="d"?(p.cop??"?")+"%":"OUT"}</button>`;
+      : `<span class="flag ${p.st==="d"?"doubt":"out"}" title="${esc(p.news||"")}">`
+        + `${p.st==="d"?(p.cop??"?")+"%":"OUT"}<span class="vh"> ${p.st==="d"?"chance of playing":"unavailable"}</span></span>`;
     const star = WATCH.has(p.i) ? `<span class="star" title="On your watchlist" aria-label="On your watchlist">&#9733;</span>` : "";
     return `<tr>
       <td class="lft"><span class="who"><span class="rk">${i+1}</span>${headshot(p,t.short,26)}`

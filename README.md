@@ -35,7 +35,14 @@ without odds.
 | --- | --- |
 | `index.html` | Fixture ticker |
 | `players.html` | Player database |
+| `compare.html` | Player comparison |
+| `planner.html` / `planner.js` | Squad and transfer planner / its rules engine |
+| `methodology.html` | How the model works (linked from every page's footer) |
 | `privacy.html` | Privacy notice (linked from every page's footer) |
+| `model.js` | The fixture model, shared by every page |
+| `ui.css` | Shared tokens, page frame and components |
+| `site.js` | Shared page helpers: crests, data loading, freshness stamp, watchlist |
+| `export.js` | Branded image export (portrait 1080×1350, landscape 1600×900) |
 | `fonts/` | Self-hosted Barlow and Roboto Mono, so no page calls Google |
 | `update.py` | Builds both data files |
 | `data.json` / `players.json` | Generated — do not edit by hand |

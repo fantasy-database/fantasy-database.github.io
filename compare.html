@@ -26,6 +26,9 @@
 <meta name="twitter:title" content="FPL Player Comparison Tool – Fantasy DataBase">
 <meta name="twitter:description" content="Compare FPL players side by side: the statistics that matter for their position, expected points by gameweek, upcoming fixtures and the price difference.">
 <meta name="apple-mobile-web-app-title" content="Fantasy DB">
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/ui.css?v=20261129">
 <style>
@@ -290,7 +293,7 @@
       <button type="button" data-scale="p90" aria-pressed="false">Per 90</button>
     </div>
     <span class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this comparison">Copy link</button>
-      <span class="toolrow" id="exportBtns"></span></span>
+      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></span>
   </div>
 
   <div class="pick">
@@ -304,14 +307,15 @@
 
   <div class="card" id="statCard">
     <h2 id="statTitle">Season statistics</h2>
-    <div class="scroll"><table id="statTable"><tbody><tr><td><span class="skel" style="--h:360px"></span></td></tr></tbody></table></div>
+    <div class="scroll"><table id="statTable"><tbody><tr><td><span class="skel" style="--h:800px"></span></td></tr></tbody></table></div>
     <p class="caution" id="sampleWarn" hidden></p>
   </div>
 
   <div class="card" id="xpCard">
     <h2 id="xpTitle">Expected points by gameweek</h2>
     <div class="xpbody">
-      <figure class="chart" id="xpChart" aria-describedby="xpChartNote"><span class="skel" style="--h:220px"></span></figure>
+      <figure class="chart" id="xpChart" aria-describedby="xpChartNote"><span class="skel" style="--h:250px"></span></figure>
+      <div class="xpskel" id="xpSkel"><span class="skel" style="--h:150px"></span></div>
       <div class="scroll"><table id="xpTable"></table></div>
     </div>
     <p class="srcnote" id="xpChartNote">Projections, not results: our expected FPL points for each player, allowing for his chance of playing.
@@ -374,7 +378,7 @@
 <script type="module" id="app">
 import { fromData, marketByTeamId, rotate,
          goodClamped, bandOf, bandLabels, formatVal } from "./model.js?v=20261129";
-import { ribbon } from "./ribbon.js?v=20261101";
+import { ribbon } from "./ribbon.js?v=20261129";
 import { crest, headshot, esc, getJSON, stamp, failHtml, dayMonth,
          rememberWindow, recallWindow, shareLink } from "./site.js?v=20261129";
 import { exportButtons, MAXCOLS } from "./export.js?v=20261129";
@@ -514,6 +518,7 @@ const playersNow=()=>picked.map(id=>BYID.get(id)).filter(Boolean);
 /* -------------------------------- render --------------------------------- */
 function render(){
   if(!M) return;
+  document.getElementById("xpSkel")?.remove();
   renderChips();
   const players=playersNow();
   const rows=STATS[pos];

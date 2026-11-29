@@ -37,6 +37,9 @@
   "sameAs":["https://x.com/FDBApp","https://www.youtube.com/@FDBApp","https://www.tiktok.com/@fantasydbapp"]}
 ]}
 </script>
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/ui.css?v=20261129">
 <style>
@@ -275,7 +278,7 @@
         <button data-sort="az" aria-pressed="false">A&ndash;Z</button>
       </div></div>
     <div class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this exact view">Copy link</button>
-      <span class="toolrow" id="exportBtns"></span></div>
+      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></div>
   </div>
 
   <p class="viewnote" id="viewNote"><b>How many goals should they score?</b> Their own attack, against those defences. Every number is <b>xG</b> &mdash; expected goals for that fixture.</p>
@@ -359,7 +362,7 @@
 import { fromData, marketByTeamId, rotate,
          good as goodness, goodClamped, bandOf, bandLabels,
          formatVal } from "./model.js?v=20261129";
-import { ribbon } from "./ribbon.js?v=20261101";
+import { ribbon } from "./ribbon.js?v=20261129";
 import { crest, esc, getJSON, stamp, failHtml, dayMonth, ageHours,
          rememberWindow, recallWindow, shareLink } from "./site.js?v=20261129";
 import { exportButtons, MAXCOLS } from "./export.js?v=20261129";

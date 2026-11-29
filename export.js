@@ -10,7 +10,7 @@
  *     format:  "portrait" (1080x1350, TikTok / Instagram) | "landscape" (1600x900, X),
  *     title, subtitle,              // two lines at the top
  *     columns: [{label, sub}],      // the value columns, left to right
- *     rows:    [{label, sub, crest, cells:[{text, sub, band} | null]}],
+ *     rows:    [{label, sub, crest, cells:[{text, sub, band, dim} | null]}],
  *     corner:  "Team",              // heading over the label column
  *     note,                         // one line above the footer: source and key
  *     filename
@@ -149,7 +149,7 @@ export async function renderImage(o) {
       }
       // Tall rows put the opponent under the number; short ones put it beside it.
       const two = cell.sub && ch >= 38;
-      ctx.fillStyle = b !== null ? C.bt[b] : C.ink;
+      ctx.fillStyle = cell.dim ? C.muted : b !== null ? C.bt[b] : C.ink;
       ctx.font = `700 ${Math.min(22, big * .9)}px ${MONO}`;
       const base = two ? cy + ch / 2 + 1 : cy + ch / 2 + Math.min(22, big * .9) * .36;
       const t = fit(ctx, cell.text, cw - 14);

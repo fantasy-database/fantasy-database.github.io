@@ -497,6 +497,12 @@ def score_against_market(data, market, blended=False):
 
 def log(msg):
     print(msg, flush=True)
+    # A part of the build that failed but did not stop it ("!! ...") used to
+    # leave a green tick and nothing else. On GitHub Actions it is also raised
+    # as a warning, so it shows on the run's summary page and in its list.
+    if os.environ.get("GITHUB_ACTIONS") == "true" and str(msg).lstrip().startswith("!!"):
+        print("::warning title=Data refresh::" + str(msg).strip().lstrip("!").strip()
+              .replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"), flush=True)
 
 
 # ---------------------------------------------------------------- players ---
