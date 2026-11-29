@@ -3,63 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Every FPL player ranked on points, minutes, defensive contributions, non-penalty xG and xA — totals and per 90.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231E0021'/><g fill='%2300FF87'><rect x='10' y='42' width='8' height='12' rx='2'/><rect x='22' y='34' width='8' height='20' rx='2'/><rect x='34' y='26' width='8' height='28' rx='2'/><rect x='46' y='16' width='8' height='38' rx='2'/></g></svg>">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1E0021">
-<meta name="apple-mobile-web-app-title" content="Fantasy DB">
-<title>Fantasy DataBase</title>
+<title>FPL Player Statistics &amp; Expected Points – Fantasy DataBase</title>
+<meta name="description" content="Every FPL player's season statistics and projected points: npxG, xA, defensive contributions, minutes, price and ownership, filtered by position, team, price and availability.">
+<link rel="canonical" href="https://fantasydatabase.app/players">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fantasy DataBase">
-<meta property="og:title" content="Fantasy DataBase">
-<meta property="og:description" content="Every FPL player ranked on points, minutes, defensive contributions, non-penalty xG and xA — totals and per 90.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="FPL Player Statistics &amp; Expected Points – Fantasy DataBase">
+<meta property="og:description" content="Every FPL player's season statistics and projected points: npxG, xA, defensive contributions, minutes, price and ownership, filtered by position, team, price and availability.">
 <meta property="og:url" content="https://fantasydatabase.app/players">
-<link rel="canonical" href="https://fantasydatabase.app/players">
 <meta property="og:image" content="https://fantasydatabase.app/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fantasy DataBase">
+<meta property="og:image:alt" content="Fantasy DataBase — FPL fixture ticker, player database and squad planner">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FDBApp">
+<meta name="twitter:title" content="FPL Player Statistics &amp; Expected Points – Fantasy DataBase">
+<meta name="twitter:description" content="Every FPL player's season statistics and projected points: npxG, xA, defensive contributions, minutes, price and ownership, filtered by position, team, price and availability.">
+<meta name="apple-mobile-web-app-title" content="Fantasy DB">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/ui.css?v=20261101d">
+<link rel="stylesheet" href="/ui.css?v=20261129">
 <style>
-  :root{
-    --ground:#1E0021; --surface:#2E0634; --surface-2:#3D0F44;
-    --border:#4B1A52; --border-strong:#663570;
-    --ink:#FFFFFF; --muted:#B9A3BE; --accent:#00FF87; --accent-ink:#1E0021;
-    --good:#05E585; --bad:#FF1751; --warn:#FFC845;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--ground);color:var(--ink);
-    font-family:Barlow,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;
-    -webkit-font-smoothing:antialiased}
-  .wrap{max-width:1220px;margin:0 auto;padding:26px 18px 60px}
-
-  .mast{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 26px;
-    padding-bottom:14px;border-bottom:3px solid var(--accent)}
-  .mast h1{font-weight:800;font-size:clamp(26px,4.4vw,40px);line-height:.98;
-    letter-spacing:-.03em;margin:0}
-  .mast h1 em{font-style:normal;color:var(--accent)}
-  .brand{display:flex;align-items:center;gap:13px}
-  .brand .mark{flex:none;height:clamp(34px,5.4vw,50px);width:auto;display:block}
-  .mast .sect{margin:6px 0 0;font-family:"Roboto Mono",ui-monospace,monospace;
-    font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted)}
-  .eyebrow{font-family:"Roboto Mono",monospace;font-weight:600;font-size:10.5px;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
-  .nav{margin-left:auto;display:flex;gap:8px}
-  .nav a{font-weight:600;font-size:13px;text-decoration:none;color:var(--muted);
-    padding:7px 14px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border)}
-  .nav a[aria-current]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-  .nav{flex-wrap:wrap}
-  .nav a.coffee{color:var(--accent);border-color:var(--accent)}
-  .nav a.coffee:hover{background:var(--accent);color:var(--accent-ink)}
-  .nav a:hover{color:var(--ink)}
-  .nav a[aria-current]:hover{color:var(--accent-ink)}
-
   .bar{display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center;margin-top:18px}
   .seglabel{font-family:"Roboto Mono",monospace;font-size:10px;letter-spacing:.14em;
     text-transform:uppercase;color:var(--muted);margin-right:-10px}
@@ -148,7 +117,7 @@
   .lead{font-weight:700;font-size:14px;color:var(--accent)}
   .flag{display:inline-block;font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px;
     margin-left:5px;vertical-align:1px;font-family:"Roboto Mono",monospace}
-  .flag.out{background:var(--bad);color:#fff}
+  .flag.out{background:var(--bad-solid);color:#fff}
   button.flag{font:inherit;font-size:9px;font-weight:700;cursor:pointer;border:0;
     line-height:1.5;vertical-align:middle}
   button.flag:hover{filter:brightness(1.15)}
@@ -174,13 +143,37 @@
   .flag.sus{margin-left:0}
   .dim{color:var(--muted)}
   .empty{padding:34px 16px;text-align:center;color:var(--muted)}
+  /* the player's name opens his panel: a button that still reads as a name */
+  td.lft button.wn{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:0;margin:0;cursor:pointer;
+    text-align:left;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  td.lft button.wn:hover{text-decoration:underline;text-underline-offset:3px}
+  td.lft button.wn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  .star{color:var(--accent);margin-left:5px;font-size:10px}
+  .wcount{font-family:"Roboto Mono",monospace;font-size:11px}
+  .bar .tools{margin-left:auto}
+  .filters select{font:inherit;font-size:12.5px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink);
+    border-radius:7px;padding:5px 6px}
+  .filters select:focus-visible,.filters input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .colpick{position:relative}
+  .colpick > summary{list-style:none}
+  .colpick > summary::-webkit-details-marker{display:none}
+  .colbox{position:absolute;z-index:50;right:0;top:calc(100% + 6px);width:240px;max-height:340px;overflow:auto;
+    background:var(--surface);border-radius:10px;box-shadow:var(--shadow),0 0 0 1px var(--border);padding:8px 10px;
+    display:flex;flex-direction:column;gap:2px}
+  .colbox label{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink);padding:3px 0}
+  .colbox .txtbtn{align-self:flex-start;margin-top:4px}
+  .pop .popmeta{font-family:"Roboto Mono",monospace;font-size:11px;margin-bottom:6px}
+  .popact{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .more{padding:10px;text-align:center;border-top:1px solid var(--border)}
+  tr.skelrow td{padding:3px 10px;border-bottom:0}
 
   @media (max-width:700px){
     .wrap{padding:16px 0 44px}
     .mast,.bar,.filters,.card,.note,.key{margin-left:12px;margin-right:12px}
     .seg .lng{display:none} .seg .sht{display:inline}
+    .bar .tools{margin-left:0}
+    .colbox{left:0;right:auto}
     .bar{gap:8px 12px}
-    .nav{margin-left:0;width:100%}
     thead th.lft, tbody td.lft{width:164px;min-width:164px;max-width:164px}
     td.lft .wn{font-size:12.5px}
   }
@@ -193,19 +186,19 @@
     background:var(--surface-2)}
   .hs.big{width:calc(var(--hs)*.786);height:var(--hs);border-radius:8px}
 </style>
-<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}</style>
 
 <!-- GoatCounter: cookieless visit counting. Dashboard at
      https://fantasydatabase.goatcounter.com/ -->
 <script data-goatcounter="https://fantasydatabase.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="mast">
     <div>
       <span class="eyebrow" id="stamp">Loading…</span>
-      <div class="brand">
+      <a class="brand" href="/" aria-label="Fantasy DataBase — home">
         <svg class="mark" viewBox="0 0 68 54" fill="none" aria-hidden="true" focusable="false">
           <rect x="8" y="3" width="52" height="35" rx="4.5" stroke="#00FF87" stroke-width="4.5"/>
           <g fill="#00FF87">
@@ -218,9 +211,9 @@
           <path d="M3 47.5h62a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 47.5Z" fill="#00FF87"/>
           <path d="M28 43.5h12l-1.5 1.8h-9L28 43.5Z" fill="#1E0021"/>
         </svg>
-        <h1><em>Fantasy</em> DataBase</h1>
-      </div>
-      <p class="sect">Player database</p>
+        <span class="word"><em>Fantasy</em> DataBase</span>
+      </a>
+      <h1 class="sect">FPL player database</h1>
       <div class="socials">
         <span class="lab">Follow</span>
         <a class="tt" href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on TikTok (@fantasydbapp)" title="TikTok · @fantasydbapp"><img src="/social/tiktok.png" alt="" width="28" height="28"></a>
@@ -228,107 +221,115 @@
         <a class="yt" href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on YouTube (@FDBApp)" title="YouTube · @FDBApp"><img src="/social/youtube.png" alt="" width="40" height="28"></a>
       </div>
     </div>
-    <nav class="nav">
+    <nav class="nav" aria-label="Main">
       <a href="/">Fixtures</a>
       <a href="/players" aria-current="page">Players</a>
       <a href="/compare">Compare</a>
       <a href="/planner">Planner</a>
-      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener" title="Buy me a coffee">☕ Support</a>
+      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support</a>
     </nav>
   </header>
+  <p class="stalebar" id="stale" hidden></p>
+  <main id="main">
 
   <div class="bar">
-    <span class="ctl"><span class="seglabel">View</span>
-      <span class="seg" id="viewSeg" role="group" aria-label="What the table shows">
-        <button data-view="stats" aria-pressed="true"><span class="lng">Season stats</span><span class="sht">Stats</span></button>
-        <button data-view="xp" aria-pressed="false"><span class="lng">Expected points</span><span class="sht">xP · next 5</span></button>
+    <span class="ctl"><span class="seglabel" id="viewLab">View</span>
+      <span class="seg" id="viewSeg" role="group" aria-labelledby="viewLab">
+        <button type="button" data-view="stats" aria-pressed="true"><span class="lng">Season stats</span><span class="sht">Stats</span></button>
+        <button type="button" data-view="xp" aria-pressed="false"><span class="lng">Expected points</span><span class="sht">xP</span></button>
       </span></span>
-    <span class="ctl"><span class="seglabel">Position</span>
-      <span class="seg" id="posSeg" role="group" aria-label="Position">
-        <button data-pos="0" aria-pressed="true">All</button>
-        <button data-pos="1"><span class="lng">Goalkeepers</span><span class="sht">GK</span></button>
-        <button data-pos="2"><span class="lng">Defenders</span><span class="sht">DEF</span></button>
-        <button data-pos="3"><span class="lng">Midfielders</span><span class="sht">MID</span></button>
-        <button data-pos="4"><span class="lng">Forwards</span><span class="sht">FWD</span></button>
+    <span class="ctl"><span class="seglabel" id="posLab">Position</span>
+      <span class="seg" id="posSeg" role="group" aria-labelledby="posLab">
+        <button type="button" data-pos="0" aria-pressed="true">All</button>
+        <button type="button" data-pos="1" aria-pressed="false"><span class="lng">Goalkeepers</span><span class="sht">GK</span></button>
+        <button type="button" data-pos="2" aria-pressed="false"><span class="lng">Defenders</span><span class="sht">DEF</span></button>
+        <button type="button" data-pos="3" aria-pressed="false"><span class="lng">Midfielders</span><span class="sht">MID</span></button>
+        <button type="button" data-pos="4" aria-pressed="false"><span class="lng">Forwards</span><span class="sht">FWD</span></button>
       </span></span>
-    <span class="ctl"><span class="seglabel">Scale</span>
-      <span class="seg" id="scaleSeg" role="group" aria-label="Scale">
-        <button data-scale="tot" aria-pressed="true">Total</button>
-        <button data-scale="p90">Per 90</button>
+    <span class="ctl" id="scaleCtl"><span class="seglabel" id="scaleLab">Scale</span>
+      <span class="seg" id="scaleSeg" role="group" aria-labelledby="scaleLab">
+        <button type="button" data-scale="tot" aria-pressed="true">Total</button>
+        <button type="button" data-scale="p90" aria-pressed="false">Per 90</button>
       </span></span>
+    <span class="ctl" id="xnCtl" hidden><span class="seglabel" id="xnLab">Gameweeks</span>
+      <span class="seg" id="xnSeg" role="group" aria-labelledby="xnLab">
+        <button type="button" data-xn="1" aria-pressed="false">Next 1</button>
+        <button type="button" data-xn="3" aria-pressed="false">3</button>
+        <button type="button" data-xn="5" aria-pressed="true">5</button>
+        <button type="button" data-xn="8" aria-pressed="false">8</button>
+      </span></span>
+    <span class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this exact view">Copy link</button>
+      <span class="toolrow" id="exportBtns"></span></span>
   </div>
 
-  <div class="filters">
-    <label>Search <input type="search" id="q" placeholder="player or team" autocomplete="off"></label>
-    <label>Max price <input type="range" id="maxc" min="38" max="160" step="1" value="160"><output id="maxcOut"></output></label>
-    <label>Min minutes <input type="range" id="minm" min="0" max="270" step="10" value="60"><output id="minmOut"></output></label>
-    <label class="reset"><button type="button" id="resetm" title="Back to the suggested minutes floor">reset</button></label>
+  <div class="filters" role="search">
+    <label>Search <input type="search" id="q" placeholder="Player or team" autocomplete="off"></label>
+    <label>Price <select id="minc" aria-label="Lowest price"></select><span aria-hidden="true">to</span><select id="maxc" aria-label="Highest price"></select></label>
+    <label>Min minutes <input type="range" id="minm" min="0" max="270" step="10" value="60"><output id="minmOut" for="minm"></output></label>
+    <span class="reset"><button type="button" id="resetm" title="Back to the suggested minutes floor">Reset</button></span>
     <label><input type="checkbox" id="avail"> Hide injured &amp; suspended</label>
+    <label><input type="checkbox" id="watchOnly"> Watchlist only <span class="wcount" id="wcount"></span></label>
     <div class="tpick"><span id="teamLab">Team</span>
       <input type="hidden" id="team" value="">
       <button type="button" class="tbtn" id="teamBtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="teamLab teamBtn"><i></i><span>All teams</span></button>
       <div class="tpop" id="teamPop" hidden><div class="rgrid" role="group" aria-label="Filter by team"></div></div>
     </div>
+    <details class="colpick" id="colPick">
+      <summary class="btn sm">Columns</summary>
+      <div class="colbox" id="colBox"></div>
+    </details>
   </div>
 
   <p class="key" id="fitKey">
     <span class="flag doubt" aria-hidden="true">75%</span>
-    <span>Chance of playing the next match, straight from FPL. Under 100% is a fitness doubt.</span>
+    <span>FPL&rsquo;s chance he plays the next match.</span>
     <span class="flag out" aria-hidden="true">OUT</span>
     <span>Injured, suspended or unavailable.</span>
-    <span class="hint">Tap any badge for the actual news.</span>
+    <span class="hint">Select a player&rsquo;s name to compare him, plan with him or add him to your watchlist.</span>
   </p>
 
-  <p class="note" id="note"></p>
+  <p class="note" id="note">&nbsp;</p>
+  <p class="note" id="xgNote" hidden></p>
 
-  <div id="pop" class="pop" hidden role="dialog" aria-live="polite">
+  <div id="pop" class="pop" hidden role="dialog" aria-modal="false" aria-labelledby="popTitle">
     <button type="button" class="popx" id="popx" aria-label="Close">&times;</button>
     <h4 id="popTitle"></h4>
+    <p id="popMeta" class="popmeta"></p>
     <p id="popNews"></p>
     <p class="popwhy" id="popWhy"></p>
+    <div class="popact" id="popAct"></div>
   </div>
-
-  <p class="note" id="xgNote" hidden></p>
 
   <div class="card">
     <div class="scroll">
       <table>
-        <thead><tr id="thead"></tr></thead>
-        <tbody id="rows"></tbody>
+        <caption class="vh" id="tcap">FPL players</caption>
+        <thead><tr id="thead"><th class="lft" scope="col">Player</th></tr></thead>
+        <tbody id="rows"><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr><tr class="skelrow"><td colspan="14"><span class="skel" style="--h:30px"></span></td></tr></tbody>
       </table>
     </div>
+    <div class="more" id="more" hidden><button type="button" class="btn" id="showAll"></button></div>
   </div>
 
-  <p class="note" style="margin-top:16px">
-    Points, minutes, defensive contributions, saves, clean sheets and expected goals conceded come from
-    the Fantasy Premier League API &mdash; the same numbers the game scores on. Non-penalty xG, xA and
-    shots come from Understat, because FPL's own expected goals include penalties and would flatter
-    whoever takes them. <b>Per 90</b> divides by minutes played, which is why switching to it also
-    raises the minutes floor further: a goal off twenty minutes reads as 4.5 xG per 90, and that is
-    arithmetic rather than form. Every view starts at <b>60 minutes</b>; in Per 90 the floor grows
-    to 30% of the football played so far, so it tightens as the season goes on instead of going
-    stale at a fixed number. Drag it to 0 whenever you want to see everyone &mdash; a new signing
-    with one cameo is hidden by design, not because he is bad. <b>Min/game</b> is minutes divided
-    by the matches his club has played, so it reads as availability and tops out at 90.
-  </p>
+  <details class="defs" id="defs">
+    <summary>Where the numbers come from, and what they mean</summary>
+    <dl>
+      <dt>Season stats</dt><dd>Points, minutes, defensive contributions, saves, clean sheets and goals conceded come from the FPL API, the figures the game scores on. Non-penalty xG, xA and shots come from Understat, because FPL&rsquo;s xG includes penalties and flatters whoever takes them.</dd>
+      <dt>Expected points</dt><dd>Our projection of the FPL points he scores in each gameweek, the same numbers the Planner uses. It already allows for his chance of playing. A double gameweek adds both games; a blank is 0. <a href="/methodology">How it is built</a>.</dd>
+      <dt>xMins</dt><dd>Projected minutes a gameweek, averaged over the window.</dd>
+      <dt>xP / £m</dt><dd>Projected points over the window divided by his price in millions. It favours cheap players by construction: a &pound;4.0m defender projected for 2 points a week beats a &pound;10.0m midfielder projected for 4. Use it to compare players at a similar price, not to choose between price bands. Your 15 squad places and 11 starters are the real limit, not money alone.</dd>
+      <dt>Per 90</dt><dd>Divides by minutes played. A goal off twenty minutes reads as 4.5 per 90, which is arithmetic, not form. That is why Per 90 raises the minutes floor to 30% of the football played so far.</dd>
+      <dt>Min minutes</dt><dd>Season stats start at 60 minutes so a single cameo cannot top a list. Set it to 0 to see everyone.</dd>
+      <dt>Min/game</dt><dd>Minutes divided by the matches his club has played, so it reads as availability and tops out at 90.</dd>
+      <dt>&ndash;</dt><dd>No data, or a statistic FPL does not score for his position. Never shown as zero.</dd>
+    </dl>
+  </details>
+  </main>
 </div>
 
-<script>
-const CLUB={ars:"#EF0107",avl:"#670E36",bou:"#DA291C",bre:"#E30613",bha:"#0057B8",
-che:"#034694",cov:"#6CACE4",cry:"#1B458F",eve:"#003399",ful:"#CC0000",hul:"#F18A01",
-ips:"#3A64A3",lee:"#FFCD00",liv:"#C8102E",mci:"#6CABDD",mun:"#DA291C",new:"#41B6E6",
-nfo:"#DD0000",tot:"#132257",sun:"#EB172B"};
-// A club crest from /crests, falling back to the club-colour bar if it fails.
-const crest=(short,size)=>`<span class="crest" style="--c:${CLUB[short]||"#888"};--cs:${size}px">`
-  + `<img src="/crests/${short}.png" alt="" width="${size}" height="${size}" decoding="async" onerror="this.remove()"></span>`;
-// A player's headshot from the Premier League's image server, built from his
-// FPL code (pc in players.json). His club crest sits underneath, so a missing
-// code or a photo that fails to load still shows something.
-const PHOTO=(code,size)=>`https://resources.premierleague.com/premierleague25/photos/players/${size}/${code}.png`;
-const headshot=(p,short,size,big)=>p.pc==null ? crest(short,size)
-  : `<span class="hs${big?" big":""}" style="--hs:${size}px">${crest(short,big?22:size)}`
-  + `<img src="${PHOTO(p.pc,big?"110x140":"40x40")}" alt="" loading="lazy" decoding="async"`
-  + ` referrerpolicy="no-referrer" onerror="this.remove()"></span>`;
+<script type="module" id="app">
+import { crest, headshot, esc, getJSON, stamp, failHtml, watchlist, toggleWatch, shareLink } from "./site.js?v=20261129";
+import { exportButtons } from "./export.js?v=20261129";
 
 // One table, every stat a column. `pos` is the positions FPL actually scores
 // the stat for: saves only for keepers, goals conceded only for keepers and
@@ -383,11 +384,23 @@ const COLS=[
 ];
 const NAMECOL={id:"n", label:"Player", alpha:true};
 const POSNAME={0:"players",1:"goalkeepers",2:"defenders",3:"midfielders",4:"forwards"};
+const SHORTPOS={1:"GK",2:"DEF",3:"MID",4:"FWD"};
 
-let DATA=null, POS=0, SCALE="tot", VIEW=location.hash==="#xp" ? "xp" : "stats";
+/* ---- state, and the address that carries it ------------------------------
+ * ?view=xp&pos=3&team=1&xn=3&sort=xpw&dir=asc&q=saka&watch=1 opens exactly
+ * that table. The old #xp address still opens Expected points. */
+const Q=new URLSearchParams(location.search);
+let DATA=null;
+let VIEW = Q.get("view")==="xp" || location.hash==="#xp" ? "xp" : "stats";
+let POS = [0,1,2,3,4].includes(+Q.get("pos")) ? +Q.get("pos") : 0;
+let SCALE = Q.get("scale")==="p90" ? "p90" : "tot";
+let XN = [1,3,5,8].includes(+Q.get("xn")) ? +Q.get("xn") : 5;
+let SHOWALL=false;
+const LIMIT=100;                           // rows drawn before "Show all"
 // Each view opens on its own headline column.
-const DEFAULT_SORT={stats:{id:"pts",desc:true}, xp:{id:"xp5",desc:true}};
-let SORT={...DEFAULT_SORT[VIEW]};
+const DEFAULT_SORT={stats:{id:"pts",desc:true}, xp:{id:"xpw",desc:true}};
+let SORT = Q.get("sort") ? {id:Q.get("sort"), desc:Q.get("dir")!=="asc"} : {...DEFAULT_SORT[VIEW]};
+let WATCH=watchlist();
 
 /* ---- Expected points ----------------------------------------------------
  * players.json carries, per player, `xp` (expected FPL points) and `xm`
@@ -395,8 +408,7 @@ let SORT={...DEFAULT_SORT[VIEW]};
  * the Planner uses, from minutes.py and points.py. They already allow for his
  * chance of playing, so a doubt shows as fewer points, not as a footnote.
  * A gameweek he has no fixture in is 0; a double adds both games.
- * The view shows the next five of them. XCOLS is built once the file is in. */
-const XN=5;
+ * The view shows the next XN of them (1, 3, 5 or 8). XCOLS is rebuilt when XN changes. */
 let XGW=[], XOFF=0, XCOLS=[], FXM=null;    // FXM: team id -> gw -> [{opp,home}] from data.json
 const xpAt=(p,i)=>Array.isArray(p.xp) && p.xp[XOFF+i]!=null ? p.xp[XOFF+i] : null;
 const xmAt=(p,i)=>Array.isArray(p.xm) && p.xm[XOFF+i]!=null ? p.xm[XOFF+i] : null;
@@ -405,7 +417,7 @@ function oppHtml(team,gw){
   const fx=(FXM[team]||{})[gw]||[], T=DATA.teams;
   if(!fx.length) return `<span class="opp">blank</span>`;
   return `<span class="opp${fx.length>1?" dgw":""}">`
-    + fx.map(f=>`${(T[f.opp]||{short:"?"}).short.toUpperCase()} ${f.home?"H":"A"}`).join(" + ") + `</span>`;
+    + fx.map(f=>`${esc((T[f.opp]||{short:"?"}).short.toUpperCase())} ${f.home?"H":"A"}`).join(" + ") + `</span>`;
 }
 function buildXpCols(){
   const m=DATA.minutes||{}, gws=m.gws||[];
@@ -413,12 +425,17 @@ function buildXpCols(){
   XGW=gws.slice(XOFF, XOFF+XN);
   const n=XGW.length;
   const sum=(p,f)=>{ let t=0, any=false; for(let i=0;i<n;i++){ const v=f(p,i); if(v!=null){ t+=v; any=true; } } return any?t:null; };
-  XCOLS=[
-    {id:"xp5", label:`Next ${n} xP`, pos:ALL, dec:1,
-      val:p=>sum(p,xpAt), tip:`Expected FPL points across GW${XGW[0]}–GW${XGW[n-1]}, added up`,
+  const span=n>1?`GW${XGW[0]}–GW${XGW[n-1]}`:`GW${XGW[0]}`;
+  XCOLS=n ? [
+    {id:"xpw", label:n>1?`xP next ${n}`:"xP", pos:ALL, dec:1,
+      val:p=>sum(p,xpAt), tip:`Expected FPL points across ${span}, added up`,
       note:`<b>Expected points</b> are our projection of the FPL points he scores, allowing for how likely he is to play — the same numbers the Planner uses.`},
-    ...XGW.map((g,i)=>({id:"xp"+i, label:`GW${g}`, pos:ALL, dec:1, val:p=>xpAt(p,i),
-      sub:p=>oppHtml(p.t,g), tip:`Expected FPL points in GW${g}. 0 means no fixture, or not expected to play`})),
+    ...(n>1 ? XGW.map((g,i)=>({id:"xp"+i, label:`GW${g}`, pos:ALL, dec:1, val:p=>xpAt(p,i),
+      sub:p=>oppHtml(p.t,g), tip:`Expected FPL points in GW${g}. 0 means no fixture, or not expected to play`})) : []),
+    {id:"xpm", label:"xP / £m", pos:ALL, dec:2, cls:"dim",
+      val:p=>{const t=sum(p,xpAt); return t==null||!p.c?null:t/(p.c/10);},
+      tip:`Expected points across ${span} divided by price in £m. Favours cheap players by construction`,
+      note:`<b>xP / £m</b> favours cheap players by construction; compare players at a similar price with it, not across price bands.`},
     {id:"xmin", label:"xMins", pos:ALL, dec:0, val:p=>{const t=sum(p,xmAt); return t==null?null:t/n;},
       tip:`Expected minutes a gameweek, averaged over the next ${n}`},
     {id:"ps", label:"Start %", pos:ALL, val:p=>p.ps==null?null:p.ps*100, show:p=>Math.round(p.ps*100)+"%",
@@ -426,31 +443,35 @@ function buildXpCols(){
     {id:"c", label:"£", pos:ALL, tip:"Current price", show:p=>(p.c/10).toFixed(1)},
     {id:"pts", label:"Season pts", pos:ALL, tip:"FPL points scored so far this season"},
     {id:"own", label:"Own", pos:ALL, cls:"dim", tip:"Selected by this share of FPL managers", show:p=>p.own.toFixed(1)+"%"},
-  ];
+  ] : [];
 }
 // A 20-minute cameo makes noise look like form, so the list starts at 60 minutes
 // in every view. Per 90 is the harsher case — it divides by that same small number
 // — so there the floor scales with the season: 30% of the minutes available so far.
-// At GW3 that is 60; by GW20 it is 540, which is the point. A fixed number stops
-// filtering anything once the season is long enough.
-let AVAIL=0, FLOOR=60, minmTouched=false;
+let AVAIL=0, FLOOR=60, minmTouched=Q.has("minm");
 // Expected points already allow for minutes, so that view starts with no floor:
 // a new signing with one cameo can still be the best pick for the next five.
 const suggested=()=>VIEW==="xp" ? 0 : SCALE==="p90" ? FLOOR : 60;
 function syncFloor(){ if(!minmTouched) $("#minm").value=suggested(); }
 const $=s=>document.querySelector(s);
-// Minutes per team game, not per start. Dividing by starts gave a man with one
-// start and two cameos 150 min/start, which is not a thing that can happen.
+// Minutes per team game, not per start.
 const mpg=p=>{
   if(p.mpg!==undefined && p.mpg!==null) return p.mpg;
   const g=DATA&&DATA.matchesPlayed;
   return g ? p.min/g : null;
 };
 
+/* ---- columns the reader has switched off, per view, kept in this browser ---- */
+const COLKEY="fdb-cols-v1";
+let HIDE=(()=>{ try{ const h=JSON.parse(localStorage.getItem(COLKEY)||"{}");
+  return {stats:new Set(h.stats||[]), xp:new Set(h.xp||[])}; }catch(e){ return {stats:new Set(),xp:new Set()}; } })();
+function saveHide(){ try{ localStorage.setItem(COLKEY,JSON.stringify({stats:[...HIDE.stats],xp:[...HIDE.xp]})); }catch(e){} }
+
 const p90=c=>c.scaled && SCALE==="p90" && VIEW==="stats";
-// the columns this position and scale show, in order
-const visibleCols=()=>VIEW==="xp" ? XCOLS
+// every column this view, position and scale can show; then the ones switched on
+const possibleCols=()=>VIEW==="xp" ? XCOLS
   : COLS.filter(c=>(POS===0 || c.pos.includes(POS)) && !(c.totOnly && SCALE!=="tot"));
+const visibleCols=()=>possibleCols().filter(c=>!HIDE[VIEW].has(c.id));
 const colById=id=>id===NAMECOL.id ? NAMECOL : visibleCols().find(c=>c.id===id);
 // a stat that does not apply to his position is null, so it shows "–" and sorts last
 function value(p,c){
@@ -461,33 +482,42 @@ function value(p,c){
 }
 function cell(p,c){
   const v=value(p,c);
-  if(v===null) return '<span class="dim">–</span>';
+  if(v===null) return '<span class="dim" title="No data">–</span>';
   if(c.show && !p90(c)) return c.show(p);
   return v.toFixed(p90(c) ? 2 : (c.dec??0)) + (c.sub ? c.sub(p) : "");
 }
+const plain=html=>{ const d=document.createElement("div"); d.innerHTML=html; return d.textContent; };
 const bestFirstDesc=c=>!(c.low||c.alpha);   // first click: best on top
-// keep the sort if its column is still on screen, otherwise back to Points
 function keepSort(){
   if(SORT.id!==NAMECOL.id && !visibleCols().some(c=>c.id===SORT.id)) SORT={...DEFAULT_SORT[VIEW]};
+  if(!colById(SORT.id)) SORT={id:visibleCols()[0]?.id||"n", desc:true};
 }
-const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let SHOWN=[];      // the filtered, sorted list, for the image export
+function filtered(){
+  const q=$("#q").value.trim().toLowerCase();
+  const minc=+$("#minc").value, maxc=+$("#maxc").value, minm=+$("#minm").value;
+  const onlyAvail=$("#avail").checked, teamFilter=$("#team").value, onlyWatch=$("#watchOnly").checked;
+  const T=DATA.teams;
+  const pool=DATA.players.filter(p=>POS===0 || p.p===POS);
+  const rows=pool
+    .filter(p=>p.c>=minc && p.c<=maxc && p.min>=minm)
+    .filter(p=>!teamFilter || String(p.t)===teamFilter)
+    .filter(p=>!onlyAvail || p.st==="a")
+    .filter(p=>!onlyWatch || WATCH.has(p.i))
+    .filter(p=>!q || p.n.toLowerCase().includes(q)
+                  || (T[p.t]&&T[p.t].name.toLowerCase().includes(q)));
+  return {pool, rows, minm};
+}
 
 function render(){
   if(!DATA) return;
-  const q=$("#q").value.trim().toLowerCase();
-  const maxc=+$("#maxc").value, minm=+$("#minm").value;
-  const onlyAvail=$("#avail").checked, teamFilter=$("#team").value;
-  $("#maxcOut").textContent="£"+(maxc/10).toFixed(1)+"m";
+  const minm=+$("#minm").value;
   $("#minmOut").textContent = minm ? minm+" min" : "any";
-
+  $("#wcount").textContent = WATCH.size ? `(${WATCH.size})` : "";
+  keepSort();
+  const {pool, rows}=filtered();
   const T=DATA.teams;
-  const pool=DATA.players.filter(p=>POS===0 || p.p===POS);
-  let rows=pool
-    .filter(p=>p.c<=maxc && p.min>=minm)
-    .filter(p=>!teamFilter || String(p.t)===teamFilter)
-    .filter(p=>!onlyAvail || p.st==="a")
-    .filter(p=>!q || p.n.toLowerCase().includes(q)
-                  || (T[p.t]&&T[p.t].name.toLowerCase().includes(q)));
 
   const cols=visibleCols(), sc=colById(SORT.id), sgn=SORT.desc?-1:1;
   // blanks always last, whichever way round; ties go to points, then name
@@ -497,16 +527,18 @@ function render(){
     else if(va!==vb) return sc.alpha ? sgn*va.localeCompare(vb) : sgn*(va-vb);
     return (b.pts-a.pts) || a.n.localeCompare(b.n);
   });
+  SHOWN=rows;
 
   const suffix=c=>p90(c) ? " /90" : "";
   const th=(c,lft)=>{
     const on=c.id===SORT.id;
-    return `<th class="${[lft?"lft":"",c.cls||""].join(" ").trim()}"${on?` data-active aria-sort="${SORT.desc?"descending":"ascending"}"`:""}`
+    return `<th scope="col" class="${[lft?"lft":"",c.cls||""].join(" ").trim()}"${on?` data-active aria-sort="${SORT.desc?"descending":"ascending"}"`:""}`
       + `${c.tip?` title="${esc(c.tip)}"`:""}><button type="button" class="sort" data-col="${c.id}">`
       + `${lft?"#&nbsp;&nbsp;":""}${c.label}${c.alpha?"":suffix(c)}<span class="arr" aria-hidden="true">${on?(SORT.desc?"▼":"▲"):""}</span></button></th>`;
   };
   $("#thead").innerHTML = th(NAMECOL,true) + cols.map(c=>th(c,false)).join("");
   const NCOL=cols.length+1;
+  $("#tcap").textContent = `${VIEW==="xp"?"Expected points":"Season statistics"} for FPL ${POSNAME[POS]}`;
 
   let dir;
   if(sc.alpha) dir=`Sorted by <b>player name</b>, ${SORT.desc?"Z to A":"A to Z"}.`;
@@ -514,42 +546,77 @@ function render(){
   else if(sc.risk) dir=`Sorted by <b>${sc.name}</b>, ${SORT.desc?"furthest from":"closest to"} a ban first. ${sc.note}`;
   else {
     const best = SORT.desc===bestFirstDesc(sc);
-    dir = `Sorted by <b>${sc.label}${suffix(sc)}</b>, ${SORT.desc?"highest":"lowest"} first`
-        + ` — ${sc.low?"lower":"higher"} is better, so `
-        + (best ? "the best are on top." : "this is worst first. Click the header again to flip it.");
+    dir = `Sorted by <b>${plain(sc.label)}${suffix(sc)}</b>, ${SORT.desc?"highest":"lowest"} first`
+        + (best ? "." : ` — ${sc.low?"lower":"higher"} is better, so this is worst first.`);
     if(sc.note) dir += " "+sc.note;
     else if(VIEW==="xp" && XCOLS[0]) dir += " "+XCOLS[0].note;
   }
   const hidden = pool.length - rows.length;
   let cut = "";
   if(minm>0){
-    cut = ` <b>Only players with ${minm}+ minutes are included</b>`
-        + (hidden ? ` — ${hidden} ${hidden===1?"player":"players"} hidden` : "")
-        + `. Drag the slider to 0 to see everyone.`;
-    if(SCALE==="p90" && minm===FLOOR && FLOOR>60)
-      cut += ` Per 90 raises the floor to 30% of the football played so far.`;
-  } else {
-    cut = VIEW==="xp"
-      ? ` <b>No minutes filter</b> — expected points already allow for how likely he is to play.`
-      : ` <b>No minutes filter</b> — short cameos will distort any per-90 number.`;
+    cut = ` Only players with <b>${minm}+ minutes</b>`
+        + (hidden ? ` (${hidden} ${hidden===1?"player":"players"} filtered out)` : "")
+        + `. Set the minutes to 0 to see everyone.`;
+  } else if(VIEW==="xp"){
+    cut = ` No minutes filter: expected points already allow for how likely he is to play.`;
   }
-  $("#note").innerHTML = `${dir} Showing ${rows.length} ${POSNAME[POS]}.${cut}`;
+  $("#note").innerHTML = `Showing <b>${rows.length}</b> ${POSNAME[POS]}. ${dir}${cut}`;
 
   closePop();
-  if(!rows.length){ $("#rows").innerHTML=`<tr><td colspan="${NCOL}" class="empty">No players match those filters.</td></tr>`; return; }
-
-  $("#rows").innerHTML=rows.map((p,i)=>{
+  syncUrl();
+  if(!rows.length){
+    $("#rows").innerHTML=`<tr><td colspan="${NCOL}" class="empty">${$("#watchOnly").checked&&!WATCH.size
+      ? "Your watchlist is empty. Select a player&rsquo;s name and choose <b>Add to watchlist</b>."
+      : "No players match those filters."}</td></tr>`;
+    $("#more").hidden=true; return;
+  }
+  const draw = SHOWALL ? rows : rows.slice(0,LIMIT);
+  $("#rows").innerHTML=draw.map((p,i)=>{
     const t=T[p.t]||{name:"?",short:"?"};
     const flag = p.st==="a" ? ""
-      : `<button type="button" class="flag ${p.st==="d"?"doubt":"out"}" data-nm="${esc(p.n)}"`
-        + ` data-cop="${p.cop===null||p.cop===undefined?"":p.cop}" data-st="${p.st}"`
-        + ` data-news="${esc(p.news)}" aria-label="Fitness status for ${esc(p.n)} — click for detail">`
+      : `<button type="button" class="flag ${p.st==="d"?"doubt":"out"}" data-fit="${p.i}"`
+        + ` aria-label="${p.st==="d"?(p.cop??"?")+"% chance of playing":"Out"}: ${esc(p.n)}, read the news">`
         + `${p.st==="d"?(p.cop??"?")+"%":"OUT"}</button>`;
+    const star = WATCH.has(p.i) ? `<span class="star" title="On your watchlist" aria-label="On your watchlist">&#9733;</span>` : "";
     return `<tr>
-      <td class="lft" title="${esc(p.n)} · ${esc(t.name)}"><span class="who"><span class="rk">${i+1}</span>${headshot(p,t.short,26)}`
-      + `<span class="wt"><span class="wn">${esc(p.n)}</span><span class="wc">${t.short}${flag}</span></span></span></td>
+      <td class="lft"><span class="who"><span class="rk">${i+1}</span>${headshot(p,t.short,26)}`
+      + `<span class="wt"><button type="button" class="wn" data-pl="${p.i}" title="${esc(p.n)} · ${esc(t.name)}: compare, plan or watch">${esc(p.n)}</button>`
+      + `<span class="wc">${esc(t.short)} · ${SHORTPOS[p.p]}${star}${flag}</span></span></span></td>
       ${cols.map(c=>`<td class="${[c.cls||"", c.id===SORT.id?"lead":""].join(" ").trim()}">${cell(p,c)}</td>`).join("")}
     </tr>`;}).join("");
+  $("#more").hidden = SHOWALL || rows.length<=LIMIT;
+  $("#showAll").textContent = `Show all ${rows.length} ${POSNAME[POS]}`;
+}
+
+/* The address follows the table. Defaults are left out to keep links short. */
+function syncUrl(){
+  const q=new URLSearchParams();
+  if(VIEW==="xp") q.set("view","xp");
+  if(POS) q.set("pos",POS);
+  if(SCALE==="p90"&&VIEW==="stats") q.set("scale","p90");
+  if(VIEW==="xp"&&XN!==5) q.set("xn",XN);
+  if($("#team").value) q.set("team",$("#team").value);
+  const s=$("#q").value.trim(); if(s) q.set("q",s);
+  const d=DEFAULT_SORT[VIEW]; if(SORT.id!==d.id||SORT.desc!==d.desc){ q.set("sort",SORT.id); if(!SORT.desc) q.set("dir","asc"); }
+  if($("#watchOnly").checked) q.set("watch","1");
+  const mi=$("#minc"), ma=$("#maxc");
+  if(mi.selectedIndex>0) q.set("min",mi.value);
+  if(ma.options.length && ma.selectedIndex<ma.options.length-1) q.set("max",ma.value);
+  if(minmTouched && +$("#minm").value!==suggested()) q.set("minm",$("#minm").value);
+  const str=q.toString();
+  history.replaceState(null,"",location.pathname+(str?"?"+str:""));
+}
+
+function paintSegs(){
+  for(const [sel,key,val] of [["#viewSeg","view",VIEW],["#posSeg","pos",String(POS)],["#scaleSeg","scale",SCALE],["#xnSeg","xn",String(XN)]])
+    [...$(sel).children].forEach(x=>x.setAttribute("aria-pressed",x.dataset[key]===val?"true":"false"));
+  $("#scaleCtl").hidden = VIEW==="xp";
+  $("#xnCtl").hidden = VIEW!=="xp";
+  paintColPick();
+}
+function paintColPick(){
+  $("#colBox").innerHTML = possibleCols().map(c=>`<label><input type="checkbox" data-col="${c.id}"${HIDE[VIEW].has(c.id)?"":" checked"}> ${c.name?esc(c.name):plain(c.label)}</label>`).join("")
+    + `<button type="button" class="txtbtn" id="colReset">Show all columns</button>`;
 }
 
 $("#thead").addEventListener("click",e=>{const b=e.target.closest("button.sort");if(!b)return;
@@ -558,24 +625,21 @@ $("#thead").addEventListener("click",e=>{const b=e.target.closest("button.sort")
   render();
   const again=$(`#thead button[data-col="${c.id}"]`); if(again) again.focus();});
 $("#posSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  POS=+b.dataset.pos;
-  [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-  keepSort(); render();});
-function paintView(){
-  [...$("#viewSeg").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.view===VIEW?"true":"false"));
-  // Total / Per 90 means nothing for a projection
-  [...$("#scaleSeg").children].forEach(x=>{ x.disabled=VIEW==="xp";
-    x.title = VIEW==="xp" ? "Expected points are per gameweek; the scale applies to season stats" : ""; });
-}
+  POS=+b.dataset.pos; SHOWALL=false; paintSegs(); keepSort(); render();});
 $("#viewSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.view===VIEW)return;
-  VIEW=b.dataset.view; SORT={...DEFAULT_SORT[VIEW]};
-  history.replaceState(null,"",VIEW==="xp" ? "#xp" : location.pathname+location.search);
-  paintView(); syncFloor(); render();});
+  VIEW=b.dataset.view; SORT={...DEFAULT_SORT[VIEW]}; SHOWALL=false;
+  paintSegs(); syncFloor(); render();});
 $("#scaleSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  SCALE=b.dataset.scale;
-  [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-  keepSort(); syncFloor(); render();});
-["#q","#maxc","#minm","#avail"].forEach(s=>$(s).addEventListener("input",render));
+  SCALE=b.dataset.scale; paintSegs(); keepSort(); syncFloor(); render();});
+$("#xnSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  XN=+b.dataset.xn; buildXpCols(); paintSegs(); keepSort(); render();});
+["#q","#minc","#maxc","#minm","#avail","#watchOnly"].forEach(s=>$(s).addEventListener("input",()=>{SHOWALL=false;render();}));
+$("#showAll").addEventListener("click",()=>{SHOWALL=true;render();});
+$("#colBox").addEventListener("change",e=>{const c=e.target.closest("input[data-col]"); if(!c) return;
+  if(c.checked) HIDE[VIEW].delete(c.dataset.col); else HIDE[VIEW].add(c.dataset.col);
+  saveHide(); keepSort(); render();});
+$("#colBox").addEventListener("click",e=>{ if(e.target.id!=="colReset") return;
+  HIDE[VIEW].clear(); saveHide(); paintColPick(); render(); });
 
 // Team filter: a button and a grid of codes. Picking closes it and filters.
 const teamPop=$("#teamPop");
@@ -583,14 +647,15 @@ function openTeams(open){
   teamPop.hidden=!open; $("#teamBtn").setAttribute("aria-expanded",open?"true":"false");
   if(open){ const on=teamPop.querySelector('[aria-pressed="true"]')||teamPop.querySelector(".rtb"); if(on) on.focus(); }
 }
-function setTeam(id){
+function setTeam(id,quiet){
   $("#team").value=id;
   const t=id&&DATA.teams[id];
-  $("#teamBtn").innerHTML = t ? `${crest(t.short,16)}<span>${t.short.toUpperCase()}</span>`
+  $("#teamBtn").innerHTML = t ? `${crest(t.short,16)}<span>${esc(t.short.toUpperCase())}</span>`
                               : `<i></i><span>All teams</span>`;
   $("#teamBtn").title = t ? t.name : "";
   for(const b of teamPop.querySelectorAll(".rtb")) b.setAttribute("aria-pressed", b.dataset.id===id ? "true":"false");
-  render();
+  SHOWALL=false;
+  if(!quiet) render();
 }
 $("#teamBtn").addEventListener("click",()=>openTeams(teamPop.hidden));
 teamPop.addEventListener("click",e=>{const b=e.target.closest(".rtb"); if(!b) return;
@@ -599,30 +664,55 @@ document.addEventListener("click",e=>{ if(!teamPop.hidden && !e.target.closest("
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !teamPop.hidden){ openTeams(false); $("#teamBtn").focus(); } });
 $("#minm").addEventListener("input",()=>{minmTouched=true;});
 
-// A bare "75%" badge means nothing on its own, and a title tooltip is invisible
-// on a phone. Tapping one explains the number and shows FPL's actual wording.
+/* One small panel for a player, opened from his name or his fitness badge:
+ * FPL's news if there is any, and the three things to do next. Works on a tap,
+ * so nothing depends on hover. */
 const pop=$("#pop");
-function closePop(){ pop.hidden=true; }
-$("#rows").addEventListener("click",e=>{
-  const f=e.target.closest("button.flag"); if(!f) return;
-  const st=f.dataset.st, cop=f.dataset.cop, news=f.dataset.news.trim();
-  $("#popTitle").textContent = st==="d"
-    ? `${f.dataset.nm} — ${cop!==""?cop+"% chance of playing":"a doubt"}`
-    : `${f.dataset.nm} — unavailable`;
-  $("#popNews").textContent = news || "FPL has not published a reason.";
-  $("#popWhy").textContent = st==="d"
-    ? "This is FPL's own estimate of his chance of featuring in the next match. It updates with press conferences, so it usually firms up on a Friday."
-    : "Injured, suspended or otherwise out. He will score nothing until this clears.";
-  pop.hidden=false;
-  const r=f.getBoundingClientRect(), pr=pop.getBoundingClientRect();
+let popFrom=null;
+function closePop(){ if(pop.hidden) return; pop.hidden=true; if(popFrom&&document.contains(popFrom)) popFrom.focus(); popFrom=null; }
+function openPop(btn,id){
+  const p=DATA.players.find(x=>x.i===id); if(!p) return;
+  const t=DATA.teams[p.t]||{name:"?",short:"?"};
+  $("#popTitle").textContent=p.n;
+  $("#popMeta").textContent=`${t.name} · ${SHORTPOS[p.p]} · £${(p.c/10).toFixed(1)}m · ${p.own.toFixed(1)}% owned`;
+  const news=(p.news||"").trim();
+  $("#popNews").textContent = p.st==="a" ? "" : (news || "FPL has not published a reason.");
+  $("#popNews").hidden = p.st==="a";
+  $("#popWhy").textContent = p.st==="d"
+    ? `FPL gives him a ${p.cop??"?"}% chance of playing the next match. It updates with press conferences, so it usually firms up the day before the deadline.`
+    : p.st==="a" ? "" : "Injured, suspended or otherwise out. He scores nothing until this clears.";
+  $("#popWhy").hidden = p.st==="a";
+  const on=WATCH.has(p.i);
+  $("#popAct").innerHTML=`<a class="btn sm pri" href="/compare?p=${p.i}">Compare</a>`
+    + `<a class="btn sm" href="/planner?find=${p.i}">Open in Planner</a>`
+    + `<button type="button" class="btn sm" data-watch="${p.i}" aria-pressed="${on}">${on?"Remove from watchlist":"Add to watchlist"}</button>`;
+  pop.hidden=false; popFrom=btn;
+  const r=btn.getBoundingClientRect(), pr=pop.getBoundingClientRect();
   const x=Math.min(r.left+window.scrollX, window.scrollX+document.documentElement.clientWidth-pr.width-12);
   pop.style.left=Math.max(window.scrollX+8,x)+"px";
   pop.style.top=(r.bottom+window.scrollY+8)+"px";
+  $("#popAct a").focus();
+}
+$("#rows").addEventListener("click",e=>{
+  const f=e.target.closest("[data-fit],[data-pl]"); if(!f) return;
+  e.stopPropagation();
+  openPop(f,+(f.dataset.fit||f.dataset.pl));
+});
+$("#popAct").addEventListener("click",e=>{
+  const b=e.target.closest("[data-watch]"); if(!b) return;
+  const id=+b.dataset.watch, on=toggleWatch(id); WATCH=watchlist();
+  b.setAttribute("aria-pressed",on); b.textContent=on?"Remove from watchlist":"Add to watchlist";
+  // the star in the row follows without redrawing the table under the panel
+  const cellWc=$(`#rows button[data-pl="${id}"]`)?.closest(".wt")?.querySelector(".wc");
+  if(cellWc){ const s=cellWc.querySelector(".star"); if(on&&!s) cellWc.insertAdjacentHTML("beforeend",'<span class="star" title="On your watchlist" aria-label="On your watchlist">&#9733;</span>'); if(!on&&s) s.remove(); }
+  $("#wcount").textContent = WATCH.size ? `(${WATCH.size})` : "";
 });
 $("#popx").addEventListener("click",closePop);
 document.addEventListener("click",e=>{
-  if(!pop.hidden && !e.target.closest(".pop") && !e.target.closest("button.flag")) closePop();});
+  if(!pop.hidden && !e.target.closest(".pop") && !e.target.closest("[data-fit],[data-pl]")) closePop();});
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closePop(); });
+window.addEventListener("resize",()=>{ if(!pop.hidden){ pop.hidden=true; popFrom=null; } });
+
 /* Understat is down: update.py fills npxg/xa/npg from FPL's Opta figures,
  * which include penalties. Say so, and label the columns for what they are. */
 function fplFallback(d){
@@ -637,65 +727,100 @@ function fplFallback(d){
   const asOf=d.understatAsOf
     ? new Date(d.understatAsOf).toLocaleDateString("en-GB",{day:"numeric",month:"short"}) : "earlier";
   const n=$("#xgNote");
-  n.textContent=`Understat is down, so xG, xA and goals are FPL's Opta figures (xG includes penalties). Shots last updated ${asOf}.`;
+  n.textContent=`Understat is unavailable, so xG, xA and goals are FPL's own (Opta) figures, and xG includes penalties. Shots were last updated on ${asOf}.`;
   n.hidden=false;
 }
 
-window.addEventListener("resize",closePop);
 $("#resetm").addEventListener("click",()=>{minmTouched=false;syncFloor();render();});
+$("#copyLink").addEventListener("click",e=>shareLink(location.href,e.currentTarget));
+exportButtons($("#exportBtns"),fmt=>{
+  if(!DATA||!SHOWN.length) return null;
+  const cols=visibleCols().filter(c=>!["own","starts","mpg"].includes(c.id)).slice(0,fmt==="portrait"?5:9);
+  const take=SHOWN.slice(0,fmt==="portrait"?20:16);
+  const T=DATA.teams, team=$("#team").value&&T[$("#team").value];
+  return {
+    title: VIEW==="xp" ? `FPL expected points · next ${XGW.length} gameweek${XGW.length===1?"":"s"}` : `FPL player stats · ${SCALE==="p90"?"per 90":"season totals"}`,
+    subtitle: [POS?POSNAME[POS][0].toUpperCase()+POSNAME[POS].slice(1):"All positions", team?team.name:"",
+      `sorted by ${plain(colById(SORT.id).label||"name")}`, `${DATA.season}`].filter(Boolean).join(" · "),
+    corner:"Player",
+    columns: cols.map(c=>({label:plain(c.label)+(p90(c)?" /90":"")})),
+    rows: take.map(p=>{ const t=T[p.t]||{short:"?",name:""};
+      return {label:p.n, sub:`${t.short.toUpperCase()} · ${SHORTPOS[p.p]} · £${(p.c/10).toFixed(1)}m`, crest:t.short,
+        cells: cols.map(c=>{ const v=value(p,c); if(v===null) return {text:"–"};
+          const txt=plain(c.show&&!p90(c)?c.show(p):v.toFixed(p90(c)?2:(c.dec??0)));
+          return {text:txt, sub:c.sub?plain(c.sub(p)):undefined}; })}; }),
+    note: VIEW==="xp" ? "Projected FPL points, allowing for each player's chance of playing." : "Season figures from the FPL API and Understat.",
+    filename:`fdb-players-${VIEW}`,
+  };
+});
 
-fetch("players.json?t="+Date.now())
-  .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d=>{
+Promise.all([getJSON("players.json"), getJSON("data.json",{optional:true})])
+  .then(([d,fd])=>{
     DATA=d;
     if(d.xgSource==="fpl") fplFallback(d);
-    const when=new Date(d.generated);
-    $("#stamp").textContent=`${d.season} · ${d.players.length} players · updated ${when.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}`;
+    stamp([d.season, `${d.players.length} players`], d.generated);
     teamPop.firstElementChild.innerHTML='<button type="button" class="rtb all" data-id="" aria-pressed="true">All teams</button>'
       + Object.entries(d.teams).sort((a,b)=>a[1].short.localeCompare(b[1].short))
-          .map(([id,t])=>`<button type="button" class="rtb" data-id="${id}" aria-pressed="false" title="${t.name}">`
-            + `${crest(t.short,18)}${t.short.toUpperCase()}</button>`).join("");
-    const maxCost=Math.max(...d.players.map(p=>p.c));
-    $("#maxc").max=maxCost; $("#maxc").value=maxCost;
+          .map(([id,t])=>`<button type="button" class="rtb" data-id="${id}" aria-pressed="false" title="${esc(t.name)}">`
+            + `${crest(t.short,18)}${esc(t.short.toUpperCase())}</button>`).join("");
+    // Price: every half-million the game uses, cheapest to dearest.
+    const lo=Math.min(...d.players.map(p=>p.c)), hi=Math.max(...d.players.map(p=>p.c));
+    const steps=[]; for(let v=Math.floor(lo/5)*5; v<hi+5; v+=5) steps.push(v);
+    const opt=(v,lab)=>`<option value="${v}">${lab??"£"+(v/10).toFixed(1)+"m"}</option>`;
+    $("#minc").innerHTML=steps.map(v=>opt(v)).join("");
+    $("#maxc").innerHTML=steps.map(v=>opt(v)).join("");
+    const qmin=+Q.get("min"), qmax=+Q.get("max");
+    $("#minc").value=steps.includes(qmin)?qmin:steps[0];
+    $("#maxc").value=steps.includes(qmax)?qmax:steps[steps.length-1];
     AVAIL=(d.matchesPlayed||0)*90;
     FLOOR=Math.max(60, Math.round(AVAIL*0.3/10)*10);
     $("#minm").max=Math.max(90, AVAIL);
-    $("#minm").value=suggested();
-    buildXpCols(); paintView();
-    render();
+    $("#minm").value = Q.has("minm") ? +Q.get("minm") : suggested();
+    $("#q").value=Q.get("q")||"";
+    $("#watchOnly").checked=Q.get("watch")==="1";
+    const qt=Q.get("team"); if(qt && d.teams[qt]) setTeam(qt,true);
+    buildXpCols(); paintSegs();
     // Opponents under each gameweek's xP. Optional: if data.json does not
     // arrive, the numbers stand on their own.
-    fetch("data.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(fd=>{
-      if(!fd||!fd.fixtures) return;
+    if(fd && fd.fixtures){
       FXM={};
       for(const [gw,h,a] of fd.fixtures){
         ((FXM[h]=FXM[h]||{})[gw]=FXM[h][gw]||[]).push({opp:a,home:true});
         ((FXM[a]=FXM[a]||{})[gw]=FXM[a][gw]||[]).push({opp:h,home:false});
       }
-      if(VIEW==="xp") render();
-    }).catch(()=>{});
+    }
+    render();
   })
   .catch(err=>{
-    $("#rows").innerHTML=`<tr><td colspan="${visibleCols().length+1}" class="empty">
-      No player file yet. Go to the repository's <b>Actions</b> tab, open <b>Refresh ratings</b>
-      and press <b>Run workflow</b> — that builds <code>players.json</code>. It will appear here a
-      minute later. (If you are opening this page from your own computer rather than the web
-      address, the browser blocks it from reading the file at all; that is expected.)</td></tr>`;
+    $("#rows").innerHTML=`<tr><td colspan="14">${failHtml("The player data could not be loaded.")}</td></tr>`;
+    $("#stamp").textContent="Could not load the data";
+    $("#note").textContent="";
     console.error("players.json failed:", err);
   });
 </script>
+<script>
+/* If a module fails to arrive (a cached page from before a deploy, say) the
+   page would sit on placeholders for ever. This catches exactly that. */
+addEventListener("error",function(e){
+  if(!e.target||e.target.id!=="app") return;
+  var s=document.querySelector("#stamp"); if(s) s.textContent="Could not load";
+  var box=document.querySelector("#rows"); if(!box) return;
+  box.innerHTML='<tr><td colspan="14" class="empty"><b>The page could not finish loading.</b> Refresh it; if this keeps happening, the site is probably part-way through an update.</td></tr>';
+},true);
+</script>
 <footer class="site-legal">
-  <style>
-    .site-legal{max-width:1220px;margin:0 auto;padding:0 18px 36px;font-family:Barlow,Arial,Helvetica,sans-serif;
-      font-size:12px;line-height:1.6;color:#B9A3BE}
-    .site-legal p{margin:0;padding-top:14px;border-top:1px solid #4B1A52}
-    .site-legal a{color:#B9A3BE;text-decoration:underline;text-underline-offset:2px}
-    .site-legal a:hover{color:#FFFFFF}
-    @media (max-width:700px){.site-legal{padding:0 12px 30px}}
-  </style>
+  <nav class="fl" aria-label="More">
+    <a href="/methodology">Methodology</a>
+    <a href="/privacy">Privacy</a>
+    <a href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support the site</a>
+    <a href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://x.com/FDBApp" target="_blank" rel="noopener">X</a>
+    <a href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener">YouTube</a>
+  </nav>
   <p>Fantasy DataBase is an independent fan site, not affiliated with or endorsed by the Premier League or
-    Fantasy Premier League. Ratings are estimates, not advice. &middot; Team projections draw on
-    <a href="https://elevenify.com/" rel="noopener">elevenify.com</a>, with thanks. &middot; <a href="/privacy">Privacy</a></p>
+    Fantasy Premier League. Projections are estimates, not advice. Data from the Fantasy Premier League API,
+    <a href="https://understat.com/" rel="noopener">Understat</a>, <a href="https://elevenify.com/" rel="noopener">Elevenify</a>
+    (with thanks) and bookmakers&rsquo; odds.</p>
 </footer>
 </body>
 </html>

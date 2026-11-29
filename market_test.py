@@ -132,6 +132,28 @@ check("happy path: every team gets market ratings", all("mA" in v and v["mN"] > 
 check("happy path: kMarket is set", d["fit"].get("kMarket") == U.MARKET_K)
 
 
+# A double gameweek. One price a team a round cannot describe two games, so a
+# team playing twice in a round is left to the model there; a team playing
+# once keeps its price. (This small league already has teams playing twice in
+# some rounds; one more fixture is added to round nxt to be sure.)
+t, d = fresh()
+h0, h1 = ROUNDS[str(nxt)][0][0], ROUNDS[str(nxt)][1][0]
+FIX2 = FIX + [[nxt, int(id_of[h0]), int(id_of[h1]), 3, 3]]
+priced2 = priced_now + [{"home": h0, "away": h1, "home_xg": 2.9, "away_xg": 0.2}]
+ok, by_gw, rem, hist = U.market_step(t, FIX2, nxt, H, d, prev, lambda: (priced2, "300"))
+row = by_gw.get(str(nxt), {})
+plays = {}
+for f in FIX2:
+    if f[0] == nxt:
+        for tid in (f[1], f[2]):
+            plays[TEAMS[tid]] = plays.get(TEAMS[tid], 0) + 1
+twice = {k for k, v in plays.items() if v > 1}
+once = {k for k, v in plays.items() if v == 1}
+check("double gameweek: this round really has teams playing twice and once", twice and once, str(plays))
+check("double gameweek: no team playing twice gets a single round price", not (twice & set(row)), str(row))
+check("double gameweek: every team playing once keeps its price", once <= set(row), str(row))
+
+
 def boom():
     raise OSError("network down")
 

@@ -294,6 +294,22 @@ def market_step(teams, fixtures, next_gw, hfac, data, prev_m, fetch_priced):
             slot[pf["away"]] = round(pf["away_xg"], 3)
             fx_by_gw.setdefault(str(gw), []).append(
                 [pf["home"], pf["away"], round(pf["home_xg"], 3), round(pf["away_xg"], 3)])
+        # by_gw holds ONE price per team per round. A team with two games in a
+        # round (a double gameweek) has two prices, and the second would
+        # silently overwrite the first and then be read for both games -- by
+        # the ticker and by the points model. Leave such a team to the model
+        # for that round. fx_by_gw keeps both fixtures for the scorecard.
+        games = {}
+        for f in fixtures:
+            for tid in (f[1], f[2]):
+                k = (str(f[0]), str(tid))
+                games[k] = games.get(k, 0) + 1
+        for gw in list(by_gw):
+            for short, tid in id_by_short.items():
+                if games.get((gw, str(tid)), 0) > 1:
+                    by_gw[gw].pop(short, None)
+            if not by_gw[gw]:
+                del by_gw[gw]
         if unjoined:
             log(f"   odds: {len(unjoined)} priced fixtures matched no scheduled "
                 f"game and were dropped ({', '.join(unjoined[:5])})")

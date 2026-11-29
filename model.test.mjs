@@ -452,6 +452,18 @@ for (const page of ["index.html", "planner.html", "compare.html"]) {
   });
 }
 
+// A double gameweek: one price a team a week cannot cover two games, so a
+// team playing twice is left to the model that week (and so is the clean
+// sheet of anyone facing it). Teams playing once keep their price.
+test("a team with two games in a priced week is left to the model", () => {
+  const fx = [[5, 1, 2, 3, 3], [5, 3, 4, 3, 3], [5, 1, 3, 3, 3], [6, 1, 2, 3, 3]];
+  const mk = { 5: { 1: 2.5, 2: 0.9, 3: 1.4, 4: 1.1 }, 6: { 1: 2.0 } };
+  const out = M.singleGameMarket(mk, fx);
+  assert.deepEqual(out, { 5: { 2: 0.9, 4: 1.1 }, 6: { 1: 2.0 } });
+  assert.equal(M.singleGameMarket(null, fx), null);
+  assert.equal(M.singleGameMarket({ 5: { 1: 2 } }, [[5, 1, 2], [5, 1, 3]]), null);
+});
+
 // A browser can hold an old model.js for ten minutes after a deploy while
 // fetching the new page, and a page drawn by the wrong model half-renders
 // (26 Sep: the Fixtures key over the Attack table). Every page asks for the

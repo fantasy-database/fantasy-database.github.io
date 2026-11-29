@@ -387,7 +387,30 @@ export function nextGwFrom(d) {
 }
 
 
+/**
+ * The bookmakers' prices hold one number per team per gameweek. A team with
+ * two games that week (a double gameweek) cannot be described by one number:
+ * read for both games, it would count the same price twice. Such a team is
+ * left to the model for that week. update.py drops them when it writes
+ * market.json; this keeps an older file from doing the damage.
+ */
+export function singleGameMarket(market, fixtures) {
+  if (!market) return null;
+  const games = {};
+  for (const [gw, h, a] of fixtures || []) {
+    for (const t of [h, a]) { const k = gw + ":" + t; games[k] = (games[k] || 0) + 1; }
+  }
+  const out = {};
+  for (const gw in market) {
+    const row = {};
+    for (const t in market[gw]) if ((games[gw + ":" + t] || 0) <= 1) row[t] = market[gw][t];
+    if (Object.keys(row).length) out[gw] = row;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 export function fromData(d, { kAtk, kDef, kPromoted = 4, kMarket, kEleven, home, pen, market = null } = {}) {
+  market = singleGameMarket(market, d.fixtures);
   const rec = recordsFrom(d.teams);
   const S = strengths(rec, d.matchesPlayed,
     kAtk ?? d.fit.kAtk, kDef ?? d.fit.kDef, kPromoted, kMarket ?? d.fit.kMarket ?? 0,

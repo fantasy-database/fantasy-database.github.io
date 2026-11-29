@@ -3,63 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Load your FPL team and plan up to eight gameweeks ahead: expected points for every player, transfers, bank, free transfers and chips carried week to week.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231E0021'/><g fill='%2300FF87'><rect x='10' y='42' width='8' height='12' rx='2'/><rect x='22' y='34' width='8' height='20' rx='2'/><rect x='34' y='26' width='8' height='28' rx='2'/><rect x='46' y='16' width='8' height='38' rx='2'/></g></svg>">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1E0021">
-<meta name="apple-mobile-web-app-title" content="Fantasy DB">
-<title>Fantasy DataBase</title>
+<title>Free FPL Transfer &amp; Team Planner – Fantasy DataBase</title>
+<meta name="description" content="Load your FPL team by ID and plan transfers, captains and chips up to eight gameweeks ahead, with expected points, bank, selling prices and free transfers tracked.">
+<link rel="canonical" href="https://fantasydatabase.app/planner">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fantasy DataBase">
-<meta property="og:title" content="Fantasy DataBase">
-<meta property="og:description" content="Load your FPL team and plan up to eight gameweeks ahead: expected points for every player, transfers, bank, free transfers and chips carried week to week.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Free FPL Transfer &amp; Team Planner – Fantasy DataBase">
+<meta property="og:description" content="Load your FPL team by ID and plan transfers, captains and chips up to eight gameweeks ahead, with expected points, bank, selling prices and free transfers tracked.">
 <meta property="og:url" content="https://fantasydatabase.app/planner">
-<link rel="canonical" href="https://fantasydatabase.app/planner">
 <meta property="og:image" content="https://fantasydatabase.app/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fantasy DataBase">
+<meta property="og:image:alt" content="Fantasy DataBase — FPL fixture ticker, player database and squad planner">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FDBApp">
+<meta name="twitter:title" content="Free FPL Transfer &amp; Team Planner – Fantasy DataBase">
+<meta name="twitter:description" content="Load your FPL team by ID and plan transfers, captains and chips up to eight gameweeks ahead, with expected points, bank, selling prices and free transfers tracked.">
+<meta name="apple-mobile-web-app-title" content="Fantasy DB">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/ui.css?v=20261101d">
+<link rel="stylesheet" href="/ui.css?v=20261129">
 <style>
-  :root{
-    --ground:#1E0021; --surface:#2E0634; --surface-2:#3D0F44;
-    --border:#4B1A52; --border-strong:#663570;
-    --ink:#FFFFFF; --muted:#B9A3BE; --accent:#00FF87; --accent-ink:#1E0021;
-    --good:#05E585; --bad:#FF1751; --warn:#FFC845;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--ground);color:var(--ink);
-    font-family:Barlow,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;
-    -webkit-font-smoothing:antialiased}
-  .wrap{max-width:1220px;margin:0 auto;padding:26px 18px 60px}
-
-  .mast{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 26px;
-    padding-bottom:14px;border-bottom:3px solid var(--accent)}
-  .mast h1{font-weight:800;font-size:clamp(26px,4.4vw,40px);line-height:.98;
-    letter-spacing:-.03em;margin:0}
-  .mast h1 em{font-style:normal;color:var(--accent)}
-  .brand{display:flex;align-items:center;gap:13px}
-  .brand .mark{flex:none;height:clamp(34px,5.4vw,50px);width:auto;display:block}
-  .mast .sect{margin:6px 0 0;font-family:"Roboto Mono",ui-monospace,monospace;
-    font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted)}
-  .eyebrow{font-family:"Roboto Mono",monospace;font-weight:600;font-size:10.5px;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
-  .nav{margin-left:auto;display:flex;gap:8px}
-  .nav a{font-weight:600;font-size:13px;text-decoration:none;color:var(--muted);
-    padding:7px 14px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border)}
-  .nav a[aria-current]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-  .nav{flex-wrap:wrap}
-  .nav a.coffee{color:var(--accent);border-color:var(--accent)}
-  .nav a.coffee:hover{background:var(--accent);color:var(--accent-ink)}
-  .nav a:hover{color:var(--ink)}
-  .nav a[aria-current]:hover{color:var(--accent-ink)}
-
   .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:18px;align-items:start}
   .card{background:var(--surface);border:0;
     border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
@@ -385,18 +354,17 @@
     .adboard svg{height:14px}
     .adboard.l{left:8px} .adboard.r{right:8px}
 
-    .nav{margin-left:0;width:100%}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
 
 <!-- GoatCounter: cookieless visit counting. Dashboard at
      https://fantasydatabase.goatcounter.com/ -->
 <script data-goatcounter="https://fantasydatabase.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <!-- One shirt outline, shared by every kit on the page. The kits are drawn from
      club colours rather than loaded as images: nothing to fetch, nothing borrowed. -->
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -408,7 +376,7 @@
   <header class="mast">
     <div>
       <span class="eyebrow" id="stamp">Loading…</span>
-      <div class="brand">
+      <a class="brand" href="/" aria-label="Fantasy DataBase — home">
         <svg class="mark" viewBox="0 0 68 54" fill="none" aria-hidden="true" focusable="false">
           <rect x="8" y="3" width="52" height="35" rx="4.5" stroke="#00FF87" stroke-width="4.5"/>
           <g fill="#00FF87">
@@ -421,9 +389,9 @@
           <path d="M3 47.5h62a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 47.5Z" fill="#00FF87"/>
           <path d="M28 43.5h12l-1.5 1.8h-9L28 43.5Z" fill="#1E0021"/>
         </svg>
-        <h1><em>Fantasy</em> DataBase</h1>
-      </div>
-      <p class="sect">Squad planner</p>
+        <span class="word"><em>Fantasy</em> DataBase</span>
+      </a>
+      <h1 class="sect">FPL squad planner</h1>
       <div class="socials">
         <span class="lab">Follow</span>
         <a class="tt" href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on TikTok (@fantasydbapp)" title="TikTok · @fantasydbapp"><img src="/social/tiktok.png" alt="" width="28" height="28"></a>
@@ -431,14 +399,16 @@
         <a class="yt" href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on YouTube (@FDBApp)" title="YouTube · @FDBApp"><img src="/social/youtube.png" alt="" width="40" height="28"></a>
       </div>
     </div>
-    <nav class="nav">
+    <nav class="nav" aria-label="Main">
       <a href="/">Fixtures</a>
       <a href="/players">Players</a>
       <a href="/compare">Compare</a>
       <a href="/planner" aria-current="page">Planner</a>
-      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener" title="Buy me a coffee">☕ Support</a>
+      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support</a>
     </nav>
   </header>
+  <p class="stalebar" id="stale" hidden></p>
+  <main id="main">
 
   <div class="import">
     <div class="hd">
@@ -554,13 +524,14 @@
     or pasted by hand sells at today's prices. Automatic substitutions are not counted.
     Load your team again after each deadline to bring in the transfers you actually made.
   </p>
+  </main>
 </div>
 <div class="selbar" id="selbar" hidden></div>
 
 <script type="module" id="app">
 import { DEFAULT_RULES, sellPrice, validateSquad, validateXI, chipAvailable,
-         simulate, ftFromHistory, chipsFromHistory, purchasePrices, priceInWeek } from "./planner.js?v=20261106";
-import { fromData, marketByTeamId, goodClamped, bandOf } from "./model.js?v=20261106";
+         simulate, ftFromHistory, chipsFromHistory, purchasePrices, priceInWeek } from "./planner.js?v=20261129";
+import { fromData, marketByTeamId, goodClamped, bandOf } from "./model.js?v=20261129";
 
 const CLUB={ars:"#EF0107",avl:"#670E36",bou:"#DA291C",bre:"#E30613",bha:"#0057B8",
 che:"#034694",cov:"#6CACE4",cry:"#1B458F",eve:"#003399",ful:"#CC0000",hul:"#F18A01",
@@ -1873,17 +1844,18 @@ addEventListener("error",function(e){
 </script>
 
 <footer class="site-legal">
-  <style>
-    .site-legal{max-width:1220px;margin:0 auto;padding:0 18px 36px;font-family:Barlow,Arial,Helvetica,sans-serif;
-      font-size:12px;line-height:1.6;color:#B9A3BE}
-    .site-legal p{margin:0;padding-top:14px;border-top:1px solid #4B1A52}
-    .site-legal a{color:#B9A3BE;text-decoration:underline;text-underline-offset:2px}
-    .site-legal a:hover{color:#FFFFFF}
-    @media (max-width:700px){.site-legal{padding:0 12px 30px}}
-  </style>
+  <nav class="fl" aria-label="More">
+    <a href="/methodology">Methodology</a>
+    <a href="/privacy">Privacy</a>
+    <a href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support the site</a>
+    <a href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://x.com/FDBApp" target="_blank" rel="noopener">X</a>
+    <a href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener">YouTube</a>
+  </nav>
   <p>Fantasy DataBase is an independent fan site, not affiliated with or endorsed by the Premier League or
-    Fantasy Premier League. Ratings are estimates, not advice. &middot; Team projections draw on
-    <a href="https://elevenify.com/" rel="noopener">elevenify.com</a>, with thanks. &middot; <a href="/privacy">Privacy</a></p>
+    Fantasy Premier League. Projections are estimates, not advice. Data from the Fantasy Premier League API,
+    <a href="https://understat.com/" rel="noopener">Understat</a>, <a href="https://elevenify.com/" rel="noopener">Elevenify</a>
+    (with thanks) and bookmakers&rsquo; odds.</p>
 </footer>
 </body>
 </html>
