@@ -168,6 +168,7 @@
     border-radius:8px;padding:7px 9px;font-size:12px;display:flex;flex-direction:column;gap:3px;pointer-events:none;box-shadow:var(--shadow)}
   .chart .tip b{font-family:"Roboto Mono",monospace;font-variant-numeric:tabular-nums}
   .subhead{margin:14px 0 6px;font-family:"Roboto Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  #xpTable thead th{padding:0;border:0}
   #xpTable td .opp,#fxTable .fxp{display:block;font-size:9.5px;color:var(--muted);margin-top:1px;font-weight:500}
 
   /* ---- fixtures ---- */
@@ -670,8 +671,8 @@ function renderXp(players){
   const colBest=gws.map(g=>{ const v=players.map(p=>{const x=xpAt(p,g); return x==null?null:r1(x);}); const m=Math.max(...v.filter(x=>x!=null)); return v.map(x=>x!=null&&x===m&&!v.every(y=>y===m)); });
   const totBest=(()=>{ const v=players.map(p=>r1(tot(p))), m=Math.max(...v); return v.map(x=>x===m&&!v.every(y=>y===m)); })();
   const dT=r1(tot(players[1]))-r1(tot(players[0]));
-  $("#xpTable").innerHTML=`<caption class="vh">Expected points by gameweek</caption><thead><tr><th class="lft" scope="col">GW</th>`
-      + players.map(p=>`<th scope="col">${playerName(p)}</th>`).join("") + `</tr></thead><tbody>`
+  $("#xpTable").innerHTML=`<caption class="vh">Expected points by gameweek</caption><thead><tr><th class="lft" scope="col"><span class="vh">Gameweek</span></th>`
+      + players.map(p=>`<th scope="col"><span class="vh">${esc(p.n)}</span></th>`).join("") + `</tr></thead><tbody>`
       + gws.map((g,j)=>`<tr><th class="lft" scope="row">GW${g}${g===M.nextGw?'<span class="nxt">next</span>':""}</th>`
         + players.map((p,i)=>{ const v=xpAt(p,g), o=oppText(p,g), best=o!=="blank"&&colBest[j][i];
             return `<td class="${o==="blank"?"dim":best?"win":""}">${v==null?"–":v.toFixed(1)}${best?'<span class="vh">, better</span>':""}<span class="opp">${esc(o)}</span></td>`; }).join("") + `</tr>`).join("")
