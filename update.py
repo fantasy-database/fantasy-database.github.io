@@ -27,6 +27,9 @@ OUT = pathlib.Path(__file__).parent / "data.json"
 OUT_P = pathlib.Path(__file__).parent / "players.json"
 OUT_M = pathlib.Path(__file__).parent / "market.json"
 OUT_S = pathlib.Path(__file__).parent / "cadence.json"   # refresh schedule state, cadence.py
+# Recent form: each player's last 3 / 5 / 10 completed gameweeks and the
+# season, from FPL's per-gameweek data. Only the Compare page reads it.
+OUT_F = pathlib.Path(__file__).parent / "form.json"
 # Last season's per-fixture minutes, for the minutes model. Built each
 # summer by minutes_prior.py; never edited by hand.
 PRIOR_MIN = pathlib.Path(__file__).parent / "minutes_prior.json"
@@ -958,6 +961,92 @@ def finished_fixtures(raw_fixtures):
             if f.get("event") and (f.get("finished") or f.get("finished_provisional"))}
 
 
+# ------------------------------------------------------------------ form ---
+# What each column of form.json holds, in order. Everything is FPL's own
+# per-gameweek figure: xG and xA are Opta's, penalties included (Understat,
+# which the season columns elsewhere use, has no per-gameweek feed here).
+FORM_FIELDS = ("apps", "min", "starts", "pts", "g", "a", "xg", "xa", "xgi",
+               "xgc", "cs", "gc", "sv", "dc", "bonus")
+FORM_WINDOWS = (3, 5, 10)
+_LIVE_KEYS = {"min": "minutes", "starts": "starts", "pts": "total_points", "g": "goals_scored",
+              "a": "assists", "xg": "expected_goals", "xa": "expected_assists",
+              "xgi": "expected_goal_involvements", "xgc": "expected_goals_conceded",
+              "cs": "clean_sheets", "gc": "goals_conceded", "sv": "saves",
+              "dc": "defensive_contribution", "bonus": "bonus"}
+
+
+def completed_gameweeks(raw_fixtures):
+    """Gameweeks every one of whose fixtures has been played, in order. A round
+    still in progress is left out, so it never shows as a short one."""
+    by_gw = {}
+    for f in raw_fixtures:
+        if f.get("event"):
+            done = bool(f.get("finished") or f.get("finished_provisional"))
+            by_gw[f["event"]] = by_gw.get(f["event"], True) and done
+    return sorted(g for g, done in by_gw.items() if done)
+
+
+def build_form(raw_fixtures, fetch=None):
+    """
+    Each player's record over the last 3, 5 and 10 completed gameweeks, and
+    over the season, summed from event/{gw}/live/ -- the rows FPL scores on.
+
+    Windows are gameweeks, not matches: a blank gameweek is one game fewer
+    and a double gameweek counts both games (FPL's live row already adds
+    them). "apps" is gameweeks in which he played at all. A player with no
+    minutes all season is left out; the page reads that as no record, not as
+    zeros.
+
+        {"gws": [...], "windows": {"3": [gws], "5": [...], "10": [...], "all": [...]},
+         "fields": [...], "players": {id: {"3": [values], ..., "all": [...]}}}
+    """
+    fetch = fetch or get_json
+    gws = completed_gameweeks(raw_fixtures)
+    if not gws:
+        raise ValueError("no completed gameweek yet")
+    windows = {str(n): gws[-n:] for n in FORM_WINDOWS}
+    windows["all"] = gws
+    per_gw = {}                                   # gw -> {player id: {field: value}}
+    for gw in gws:
+        rows = {}
+        for e in fetch(f"{FPL}/event/{gw}/live/").get("elements", []):
+            st = e.get("stats") or {}
+            r = {k: float(st.get(src) or 0) for k, src in _LIVE_KEYS.items()}
+            r["apps"] = 1.0 if r["min"] > 0 else 0.0
+            # one gameweek is at most two games
+            if not (0 <= r["min"] <= 180 and 0 <= r["starts"] <= 2 and -10 <= r["pts"] <= 40):
+                raise ValueError(f"GW{gw} live row out of range for player {e['id']}: "
+                                 f"{r['min']} min, {r['pts']} pts")
+            rows[e["id"]] = r
+        per_gw[gw] = rows
+    players = {}
+    ids = {pid for rows in per_gw.values() for pid, r in rows.items() if r["min"] > 0}
+    for pid in ids:
+        rec = {}
+        for name, wgws in windows.items():
+            tot = {k: 0.0 for k in FORM_FIELDS}
+            for gw in wgws:
+                r = per_gw[gw].get(pid)
+                if r:
+                    for k in FORM_FIELDS:
+                        tot[k] += r[k]
+            rec[name] = [round(tot[k], 2) if k in ("xg", "xa", "xgi", "xgc") else int(round(tot[k]))
+                         for k in FORM_FIELDS]
+        players[str(pid)] = rec
+    # Nothing goes out that cannot be true: at most two games a gameweek.
+    i = {k: n for n, k in enumerate(FORM_FIELDS)}
+    for pid, rec in players.items():
+        for name, v in rec.items():
+            n = len(windows[name])
+            if not (0 <= v[i["min"]] <= 180 * n and 0 <= v[i["apps"]] <= n
+                    and 0 <= v[i["starts"]] <= 2 * n and -10 * n <= v[i["pts"]] <= 40 * n
+                    and all(v[i[k]] >= 0 for k in ("g", "a", "xg", "xa", "xgi", "xgc", "cs", "gc", "sv", "dc", "bonus"))):
+                raise ValueError(f"form out of range for player {pid}, window {name}: {v}")
+            if rec["all"][i["min"]] < v[i["min"]]:
+                raise ValueError(f"form window {name} has more minutes than the season for {pid}")
+    return {"gws": gws, "windows": windows, "fields": list(FORM_FIELDS), "players": players}
+
+
 # ------------------------------------------------------------------ bans ---
 # Premier League 2026/27 yellow-card bans: (yellows, the club league game the
 # count must be reached before). 5 before the club's 19th game is a one-match
@@ -1652,6 +1741,16 @@ def main():
             for p in players:
                 p.pop("dch", None); p.pop("dcg", None)
             log(f"!! DefCon hit rate not built ({e}) -- players published without it")
+
+        # Recent form (form.json): its own file and its own try. If it fails,
+        # yesterday's form.json stays and nothing else is affected.
+        try:
+            form = build_form(fpl["rawFixtures"], fetch_live)
+            OUT_F.write_text(json.dumps({"generated": data["generated"], "season": data["season"],
+                                         "source": "fpl", **form}, separators=(",", ":")))
+            log(f"form: {len(form['players'])} players over GW{form['gws'][0]}-GW{form['gws'][-1]}")
+        except Exception as e:
+            log(f"!! form not built ({e}) -- keeping the previous form.json")
 
         # Yellow-card bans (yc / yth / ytb / sus): also in their own try.
         try:
