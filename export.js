@@ -10,7 +10,9 @@
  *     format:  "portrait" (1080x1350, TikTok / Instagram) | "landscape" (1600x900, X),
  *     title, subtitle,              // two lines at the top
  *     columns: [{label, sub}],      // the value columns, left to right
- *     rows:    [{label, sub, crest, cells:[{text, sub, band, dim} | null]}],
+ *     rows:    [{label, sub, crest, cells:[{text, sub, band, dim, best} | null]}],
+ *     tables:  [{heading, corner, columns, rows}]   // instead of one table: two,
+ *                                                   // stacked or side by side
  *     corner:  "Team",              // heading over the label column
  *     note,                         // one line above the footer: source and key
  *     filename
@@ -86,82 +88,113 @@ export async function renderImage(o) {
   ctx.font = `500 ${L ? 19 : 21}px ${BAR}`;
   ctx.fillStyle = C.muted; ctx.fillText(fit(ctx, o.subtitle || "", W - 2 * pad), pad, L ? 156 : 196);
 
-  // ---- the table ----
+  // ---- the tables ----
+  // One table fills the space. Two (o.tables) stack in portrait and sit side
+  // by side in landscape, each with its own small heading.
   const top = L ? 172 : 226, footH = L ? 64 : (o.note ? 96 : 70);
-  const maxC = MAXCOLS[format];
-  const cols = o.columns.slice(0, maxC);
-  const labelW = format === "portrait" ? 250 : 300;
   const tableW = W - 2 * pad;
-  const colW = Math.min(format === "portrait" ? 150 : 220, (tableW - labelW) / Math.max(1, cols.length));
-  const headH = L ? 42 : 46;
-  const avail = H - top - headH - footH;
-  const rowH = Math.max(28, Math.min(64, Math.floor(avail / Math.max(1, o.rows.length))));
-  const fits = Math.max(1, Math.floor(avail / rowH));
-  const rows = o.rows.slice(0, fits);
-  const cut = o.rows.length - rows.length;
-
-  ctx.font = `600 ${15}px ${MONO}`;
-  ctx.fillStyle = C.muted;
-  ctx.fillText((o.corner || "").toUpperCase(), pad + 10, top + 28);
-  cols.forEach((col, j) => {
-    const x = pad + labelW + j * colW;
-    ctx.fillStyle = C.ink; ctx.font = `700 ${16}px ${MONO}`;
-    ctx.fillText(fit(ctx, col.label, colW - 10), x + 8, top + 20);
-    if (col.sub) {
-      ctx.fillStyle = C.muted; ctx.font = `500 ${13}px ${MONO}`;
-      ctx.fillText(fit(ctx, col.sub, colW - 10), x + 8, top + 38);
-    }
-  });
-  ctx.fillStyle = C.border; ctx.fillRect(pad, top + headH - 2, tableW, 1);
-
+  const tables = o.tables || [{ corner: o.corner, columns: o.columns, rows: o.rows }];
   const crests = {};
-  await Promise.all([...new Set(rows.map(r => r.crest).filter(Boolean))]
+  await Promise.all([...new Set(tables.flatMap(t => t.rows.map(r => r.crest)).filter(Boolean))]
     .map(async s => { crests[s] = await loadImage(`/crests/${s}.png`); }));
 
-  const big = Math.min(26, Math.max(15, rowH * 0.42));
-  rows.forEach((r, i) => {
-    const y = top + headH + i * rowH;
-    if (i % 2) { ctx.fillStyle = "rgba(255,255,255,.025)"; ctx.fillRect(pad, y, tableW, rowH); }
-    let lx = pad + 10;
-    if (r.crest && crests[r.crest]) {
-      const cs = Math.min(30, rowH - 10);
-      ctx.drawImage(crests[r.crest], lx, y + (rowH - cs) / 2, cs, cs); lx += cs + 12;
+  const boxes = [];
+  const areaH = H - top - footH, gap = 26;
+  if (tables.length === 1) boxes.push([pad, top, tableW, areaH]);
+  else if (L) {
+    const w = (tableW - gap) / 2;
+    tables.forEach((t, i) => boxes.push([pad + i * (w + gap), top, w, areaH]));
+  } else {
+    // stacked: height shared in proportion to rows, so neither table is cramped
+    const n = tables.map(t => t.rows.length + 2), sum = n.reduce((x, y) => x + y, 0);
+    let y = top;
+    tables.forEach((t, i) => { const h = Math.floor((areaH - gap * (tables.length - 1)) * n[i] / sum);
+      boxes.push([pad, y, tableW, h]); y += h + gap; });
+  }
+
+  let cut = 0, colsCut = false;
+  tables.forEach((t, k) => {
+    const [X, Y0, TW, TH] = boxes[k];
+    let Y = Y0;
+    if (t.heading) {
+      ctx.font = `600 ${14}px ${MONO}`; ctx.fillStyle = C.accent;
+      ctx.fillText(t.heading.toUpperCase(), X, Y + 14); Y += 26;
     }
-    ctx.fillStyle = C.ink; ctx.font = `700 ${Math.min(24, big)}px ${BAR}`;
-    const ly = r.sub && rowH >= 44 ? y + rowH / 2 - 2 : y + rowH / 2 + big * 0.36;
-    ctx.fillText(fit(ctx, r.label, labelW - (lx - pad) - 8), lx, ly);
-    if (r.sub && rowH >= 44) {
-      ctx.fillStyle = C.muted; ctx.font = `500 ${14}px ${MONO}`;
-      ctx.fillText(fit(ctx, r.sub, labelW - (lx - pad) - 8), lx, ly + 19);
-    }
-    cols.forEach((_, j) => {
-      const cell = r.cells[j];
-      const x = pad + labelW + j * colW;
-      const cx = x + 3, cy = y + 3, cw = colW - 6, ch = rowH - 6;
-      if (!cell) return;
-      const b = Number.isInteger(cell.band) ? cell.band : null;
-      ctx.fillStyle = "rgba(255,255,255,.04)"; ctx.fillRect(cx, cy, cw, ch);
-      if (b !== null) {
-        const g = ctx.createLinearGradient(cx, 0, cx + cw, 0);
-        g.addColorStop(0, C.bp[b] + "33"); g.addColorStop(.72, C.bp[b] + "00");
-        ctx.fillStyle = g; ctx.fillRect(cx, cy, cw, ch);
-        ctx.fillStyle = C.bp[b]; ctx.fillRect(cx, cy, 4, ch);
-      }
-      // Tall rows put the opponent under the number; short ones put it beside it.
-      const two = cell.sub && ch >= 38;
-      ctx.fillStyle = cell.dim ? C.muted : b !== null ? C.bt[b] : C.ink;
-      ctx.font = `700 ${Math.min(22, big * .9)}px ${MONO}`;
-      const base = two ? cy + ch / 2 + 1 : cy + ch / 2 + Math.min(22, big * .9) * .36;
-      const t = fit(ctx, cell.text, cw - 14);
-      ctx.fillText(t, cx + 11, base);
-      if (two) {
+    const maxC = MAXCOLS[format];
+    const cols = t.columns.slice(0, maxC);
+    if (t.columns.length > cols.length) colsCut = true;
+    const labelW = t.labelW || (tables.length > 1 && L ? 210 : format === "portrait" ? 250 : 300);
+    // side-by-side tables share the width between few columns, so let them grow
+    const colW = Math.min(tables.length > 1 ? 260 : format === "portrait" ? 150 : 220, (TW - labelW) / Math.max(1, cols.length));
+    const headH = L ? 42 : 46;
+    const avail = TH - (Y - Y0) - headH;
+    // two tables keep one row height between them, so neither looks oversized
+    const rowH = Math.max(28, Math.min(tables.length > 1 ? 46 : 64, Math.floor(avail / Math.max(1, t.rows.length))));
+    const fits = Math.max(1, Math.floor(avail / rowH));
+    const rows = t.rows.slice(0, fits);
+    cut += t.rows.length - rows.length;
+
+    ctx.font = `600 ${15}px ${MONO}`;
+    ctx.fillStyle = C.muted;
+    ctx.fillText((t.corner || "").toUpperCase(), X + 10, Y + 28);
+    cols.forEach((col, j) => {
+      const x = X + labelW + j * colW;
+      if (col.colour) { ctx.fillStyle = col.colour; ctx.fillRect(x + 8, Y + 2, 22, 3); }
+      ctx.fillStyle = C.ink; ctx.font = `700 ${16}px ${MONO}`;
+      ctx.fillText(fit(ctx, col.label, colW - 10), x + 8, Y + 20);
+      if (col.sub) {
         ctx.fillStyle = C.muted; ctx.font = `500 ${13}px ${MONO}`;
-        ctx.fillText(fit(ctx, cell.sub, cw - 14), cx + 11, cy + ch / 2 + 17);
-      } else if (cell.sub) {
-        const tw = ctx.measureText(t + "  ").width;
-        ctx.fillStyle = C.muted; ctx.font = `500 ${13}px ${MONO}`;
-        if (cw - 14 - tw > 40) ctx.fillText(fit(ctx, cell.sub, cw - 14 - tw), cx + 11 + tw, base);
+        ctx.fillText(fit(ctx, col.sub, colW - 10), x + 8, Y + 38);
       }
+    });
+    ctx.fillStyle = C.border; ctx.fillRect(X, Y + headH - 2, TW, 1);
+
+    const big = Math.min(26, Math.max(15, rowH * 0.42));
+    rows.forEach((r, i) => {
+      const y = Y + headH + i * rowH;
+      if (i % 2) { ctx.fillStyle = "rgba(255,255,255,.025)"; ctx.fillRect(X, y, TW, rowH); }
+      let lx = X + 10;
+      if (r.crest && crests[r.crest]) {
+        const cs = Math.min(30, rowH - 10);
+        ctx.drawImage(crests[r.crest], lx, y + (rowH - cs) / 2, cs, cs); lx += cs + 12;
+      }
+      ctx.fillStyle = C.ink; ctx.font = `700 ${Math.min(24, big)}px ${BAR}`;
+      const ly = r.sub && rowH >= 44 ? y + rowH / 2 - 2 : y + rowH / 2 + big * 0.36;
+      ctx.fillText(fit(ctx, r.label, labelW - (lx - X) - 8), lx, ly);
+      if (r.sub && rowH >= 44) {
+        ctx.fillStyle = C.muted; ctx.font = `500 ${14}px ${MONO}`;
+        ctx.fillText(fit(ctx, r.sub, labelW - (lx - X) - 8), lx, ly + 19);
+      }
+      cols.forEach((_, j) => {
+        const cell = r.cells[j];
+        const x = X + labelW + j * colW;
+        const cx = x + 3, cy = y + 3, cw = colW - 6, ch = rowH - 6;
+        if (!cell) return;
+        const b = Number.isInteger(cell.band) ? cell.band : null;
+        ctx.fillStyle = "rgba(255,255,255,.04)"; ctx.fillRect(cx, cy, cw, ch);
+        if (b !== null) {
+          const g = ctx.createLinearGradient(cx, 0, cx + cw, 0);
+          g.addColorStop(0, C.bp[b] + "33"); g.addColorStop(.72, C.bp[b] + "00");
+          ctx.fillStyle = g; ctx.fillRect(cx, cy, cw, ch);
+          ctx.fillStyle = C.bp[b]; ctx.fillRect(cx, cy, 4, ch);
+        }
+        // Tall rows put the opponent under the number; short ones put it beside it.
+        // `best` is the green the site uses for the better figure.
+        const two = cell.sub && ch >= 38;
+        ctx.fillStyle = cell.dim ? C.muted : cell.best ? C.accent : b !== null ? C.bt[b] : C.ink;
+        ctx.font = `700 ${Math.min(22, big * .9)}px ${MONO}`;
+        const base = two ? cy + ch / 2 + 1 : cy + ch / 2 + Math.min(22, big * .9) * .36;
+        const tx = fit(ctx, cell.text, cw - 14);
+        ctx.fillText(tx, cx + 11, base);
+        if (two) {
+          ctx.fillStyle = C.muted; ctx.font = `500 ${13}px ${MONO}`;
+          ctx.fillText(fit(ctx, cell.sub, cw - 14), cx + 11, cy + ch / 2 + 17);
+        } else if (cell.sub) {
+          const tw = ctx.measureText(tx + "  ").width;
+          ctx.fillStyle = C.muted; ctx.font = `500 ${13}px ${MONO}`;
+          if (cw - 14 - tw > 40) ctx.fillText(fit(ctx, cell.sub, cw - 14 - tw), cx + 11 + tw, base);
+        }
+      });
     });
   });
 
@@ -171,7 +204,7 @@ export async function renderImage(o) {
   ctx.font = `500 ${15}px ${BAR}`; ctx.fillStyle = C.muted;
   let note = o.note || "";
   if (cut > 0) note = `${cut} more not shown. ` + note;
-  if (o.columns.length > cols.length) note = `First ${cols.length} of ${o.columns.length} columns. ` + note;
+  if (colsCut) note = `Some columns not shown. ` + note;
   if (note) ctx.fillText(fit(ctx, note, L ? tableW - 260 : tableW), pad, L ? H - 40 : fy + 34);
   ctx.font = `700 ${20}px ${BAR}`; ctx.fillStyle = C.accent;
   const site = "fantasydatabase.app";
