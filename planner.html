@@ -235,6 +235,10 @@
   .idhelp b,.idhelp code b{color:var(--ink)}
   .idhelp code{overflow-wrap:anywhere;font-family:"Roboto Mono",monospace;font-size:11.5px;background:var(--surface-2);padding:1px 4px;border-radius:4px}
   .wonly{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+  .pmax{display:flex;align-items:center;gap:8px;flex:1 1 150px;min-width:0;font-size:12.5px;color:var(--muted)}
+  .pmax input{flex:1 1 auto;min-width:60px;accent-color:var(--accent)}
+  .pmax output{font-family:"Roboto Mono",monospace;font-size:12px;color:var(--ink);min-width:48px;text-align:right}
+  .fxs .cell.off{opacity:.3}
   .selbar a.lnk{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;padding:7px 4px}
   .selbar a.lnk:hover{text-decoration:underline}
   /* the pitch holds its height while the data arrives, so nothing below it jumps */
@@ -516,6 +520,17 @@
           </select>
           <label class="wonly"><input type="checkbox" id="watchOnly"> Watchlist only</label>
         </div>
+        <div class="ctl">
+          <div class="seg sm" id="winSeg" role="group" aria-label="Projected points over how many gameweeks">
+            <button type="button" data-win="1">1 GW</button>
+            <button type="button" data-win="2">2 GW</button>
+            <button type="button" data-win="3" aria-pressed="true">3 GW</button>
+          </div>
+          <label class="pmax" for="maxPrice">Max
+            <input type="range" id="maxPrice" min="35" max="150" step="1" value="150">
+            <output id="maxPriceOut" for="maxPrice">Any</output>
+          </label>
+        </div>
         <div class="listhd" id="listHd"></div>
         <div class="list" id="list"></div>
       </div>
@@ -606,6 +621,8 @@ let TEAMS={}, FX=[], NEXT_GW=1, PLAYERS=[], M=null, BYID=new Map();
 let squad=[], xi=[], captain=null, vice=null, realBank=null;
 let pos=2;
 const horizon=3;         // fixtures and projected points: the next three gameweeks
+let win=horizon;         // the picker's xP window, 1 to 3 gameweeks (the GW buttons)
+let maxPrice=null;       // the picker's price cap in tenths of £1m; null is any price
 
 /* ---------------------------------------------------------------------------
  * Expected points come from players.json: "xp" is one number per gameweek in
@@ -678,7 +695,7 @@ function xpAt(id,gw){
 function xpWindow(p){
   const from=planMode()&&active ? active : NEXT_GW;
   let t=0;
-  for(const g of PLAN_GWS) if(g>=from && g<from+horizon) t+=xpAt(p.i,g)||0;
+  for(const g of PLAN_GWS) if(g>=from && g<from+win) t+=xpAt(p.i,g)||0;
   return t;
 }
 // Opponents in one gameweek, the FPL way: capitals at home, small letters away.
@@ -1123,14 +1140,17 @@ const flagHtml=f=>f?`<span class="flag ${f.lvl}" title="${esc(f.news)}">${f.txt}
  * club's fixture rating. A double shows both games;
  * a blank shows a grey dash, so three weeks are always three weeks.
  */
-function fxChips(p,from,light){
+// `upto`, if given, fades the weeks after the first `upto` -- the ones the
+// picker's xP window leaves out -- so the chips still show what comes next.
+function fxChips(p,from,light,upto){
   const side=FDR, out=[];
   for(let g=from; g<from+3 && g<=38; g++){
+    const off=upto && g>=from+upto ? " off" : "";
     const fx=M.fixtures(g,g)[p.t]||[];
-    if(!fx.length){ out.push(`<span class="cell mini blank" title="GW${g}: no game"><span class="o">–<small>GW${g}</small></span></span>`); continue; }
+    if(!fx.length){ out.push(`<span class="cell mini blank${off}" title="GW${g}: no game"><span class="o">–<small>GW${g}</small></span></span>`); continue; }
     for(const f of fx){
       const v=M.rate(side,p.t,f,"proj"), b=bandOf(side,v,"proj")??2, t=TEAMS[f.opp]||["?","?"];
-      out.push(`<span class="cell mini b${b}" `
+      out.push(`<span class="cell mini b${b}${off}" `
         + `title="GW${g}: ${esc(t[0])} (${f.home?"home":"away"})${M.priced(p.t,f)?" · bookmakers' odds":""}">`
         + `<span class="o">${esc(t[1].toUpperCase())}<small>${f.home?"H":"A"}</small></span></span>`);
     }
@@ -1514,8 +1534,10 @@ function renderList(){
   }else pm.hidden=true;
 
   const onlyWatch=$("#watchOnly").checked, WL=onlyWatch?watchlist():null;
+  syncPriceRange();
   let rows=PLAYERS.filter(p=>p.p===pos)
     .filter(p=>!WL || WL.has(p.i))
+    .filter(p=>maxPrice===null || p.c<=maxPrice)
     .filter(p=>!q || p.n.toLowerCase().includes(q) || (TEAMS[p.t]&&TEAMS[p.t][0].toLowerCase().includes(q)));
 
   const clubCount={};
@@ -1526,7 +1548,8 @@ function renderList(){
   rows.sort((a,b)=>key(a)-key(b)||b.c-a.c);
   rows=rows.slice(0,120);
 
-  const shown=hasXP()?Math.min(horizon,PLAN_GWS.filter(g=>g>=(plan_?active:NEXT_GW)).length):0;
+  $("#winSeg").hidden=!hasXP();
+  const shown=hasXP()?Math.min(win,PLAN_GWS.filter(g=>g>=(plan_?active:NEXT_GW)).length):0;
   const from_=plan_?active:NEXT_GW;
   $("#listHd").innerHTML=(hasXP()
       ? `<span class="cap">Projected points, GW${from_}${shown>1?"–"+(from_+shown-1):""}</span><span>£m</span><span>xP</span>`
@@ -1555,11 +1578,26 @@ function renderList(){
       ${crest(t[1],18)}
       <span class="nm">${esc(p.n)}${flagHtml(flagOf(p))}</span>
       <span class="tm">${t[1]}</span>
-      ${fxChips(p,fxFrom())}
+      ${fxChips(p,fxFrom(),false,hasXP()?win:0)}
       <span class="num">${(p.c/10).toFixed(1)}</span>
       <span class="num${hasXP()?" xp":""}">${hasXP()?f1(xw.get(p.i)):p.pts}</span>
     </div>`;}).join("")
-    : `<div class="empty">${onlyWatch&&!watchlist().size?"Your watchlist is empty. Add players to it from the Players page.":"No players match that search."}</div>`;
+    : `<div class="empty">${onlyWatch&&!watchlist().size?"Your watchlist is empty. Add players to it from the Players page."
+        : maxPrice!==null?`No ${POSNAME[pos]} at ${money(maxPrice)} or less matches that.`:"No players match that search."}</div>`;
+}
+
+// The price slider runs from the cheapest to the dearest player in the
+// position on show. All the way right is "Any", so a price rise never hides
+// anyone; a cap above the new position's dearest player goes back to Any.
+function syncPriceRange(){
+  const cs=PLAYERS.filter(p=>p.p===pos).map(p=>p.c);
+  if(!cs.length) return;
+  const lo=Math.min(...cs), hi=Math.max(...cs), el=$("#maxPrice");
+  if(maxPrice!==null && maxPrice>=hi) maxPrice=null;
+  if(maxPrice!==null && maxPrice<lo) maxPrice=lo;
+  el.min=lo; el.max=hi;
+  el.value = maxPrice===null ? hi : maxPrice;
+  $("#maxPriceOut").textContent = maxPrice===null ? "Any" : money(maxPrice);
 }
 
 /* -------------------------------- events -------------------------------- */
@@ -1677,6 +1715,14 @@ function stepFt(d){
 $("#ftDown").addEventListener("click",()=>stepFt(-1));
 $("#ftUp").addEventListener("click",()=>stepFt(1));
 ["#q","#sort","#watchOnly"].forEach(s=>$(s).addEventListener("input",renderList));
+$("#winSeg").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return;
+  win=+b.dataset.win;
+  [...$("#winSeg").children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  renderList();});
+$("#maxPrice").addEventListener("input",e=>{
+  const v=+e.target.value;
+  maxPrice = v>=+e.target.max ? null : v;
+  renderList();});
 // The list's rows are buttons to the keyboard as well as the mouse.
 $("#list").addEventListener("keydown",e=>{
   if(e.key!=="Enter" && e.key!==" ") return;
