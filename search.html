@@ -71,6 +71,7 @@ main{margin-top:18px}
 .ph .top{display:flex;align-items:center;gap:14px;min-width:0}
 .ph .top > div{min-width:0;flex:1}
 .ph img.shirt{flex:none;width:64px;height:auto;aspect-ratio:110/145;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+.ph img.shirt.face{aspect-ratio:110/140;object-fit:cover;object-position:top;border-radius:10px;background:var(--surface-3)}
 .heads.two .ph img.shirt{width:46px}
 .ph .nm{font-weight:800;font-size:clamp(22px,3.4vw,30px);line-height:1.05;letter-spacing:-.02em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -90,9 +91,9 @@ main{margin-top:18px}
 /* stat tiles */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
 .tile{background:var(--surface-2);border-radius:9px;padding:10px 12px;min-width:0}
-.tile .k{font-family:"Roboto Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tile .k{font-family:"Roboto Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .tile .v{font-family:"Roboto Mono",monospace;font-weight:600;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--accent)}
-.tile .s{font-size:11.5px;color:var(--muted)}
+.tile .s{font-size:11.5px;color:var(--ink)}
 
 /* comparison stat table */
 table.cmp,table.hist{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -331,6 +332,13 @@ const oppChips = list => list.map(f => `<span class="opp b${f[5]??2}" title="${e
 const xpBand = v => { if(v==null) return null; const r = Math.round(v*10)/10; return r<2?0 : r<3?1 : r<4?2 : r<5.5?3 : 4; };
 const shirtImg = p => { const c = D.teams[p.t]?.code; return c==null ? "" :
   `<img class="shirt" src="${SHIRTS}shirt_${c}${p.p===1?"_1":""}-110.png" srcset="${SHIRTS}shirt_${c}${p.p===1?"_1":""}-220.png 2x" alt="" onerror="this.remove()">`; };
+// His headshot from the Premier League's image server (pc in players.json); the shirt if the photo fails.
+const PHOTO = (code, size) => `https://resources.premierleague.com/premierleague25/photos/players/${size}/${code}.png`;
+const faceImg = p => { const c = D.teams[p.t]?.code;
+  if(p.pc==null) return shirtImg(p);
+  const shirt = c==null ? "" : `${SHIRTS}shirt_${c}${p.p===1?"_1":""}-110.png`;
+  return `<img class="shirt face" src="${PHOTO(+p.pc,"110x140")}" alt="" referrerpolicy="no-referrer" data-shirt="${shirt}"`
+    + ` onerror="if(this.dataset.shirt){this.className='shirt';this.src=this.dataset.shirt;this.dataset.shirt=''}else this.remove()">`; };
 // yellows against the count that brings his next ban (yc / yth in players.json)
 const yelText = p => p.sus ? "Suspended" : p.yth ? `${p.yc}/${p.yth}` : null;
 const yel = p => { const t = yelText(p); return t==null ? "" : `<span${p.sus||p.ytb===1?' style="color:var(--warn)"':""}>Yellows <b>${t}</b></span>`; };
@@ -378,7 +386,7 @@ function setSearchMode(){
 function head(p, k, slot){
   const news = p.st!=="a" ? (p.news || "Flagged by FPL.") : "";
   return `<div class="ph" style="--k:${k}">${slot?'<span class="sw"></span>':""}
-    <div class="top">${shirtImg(p)}<div><div class="nm">${esc(p.n)}</div><div class="fn">${esc(T[p.t].n)}</div></div></div>
+    <div class="top">${faceImg(p)}<div><div class="nm">${esc(p.n)}</div><div class="fn">${esc(T[p.t].n)}</div></div></div>
     <div class="meta"><span>${POS[p.p]}</span><span>£<b>${(p.c/10).toFixed(1)}</b>m</span><span><b>${p.own}</b>% owned</span>${yel(p)}</div>
     ${news?`<div class="news">${esc(news)}</div>`:""}
     ${slot?`<div class="acts"><button class="btn sm" type="button" data-act="${slot==="a"?"chgA":"chgB"}">Change</button>${slot==="b"?'<button class="btn sm" type="button" data-act="rmB">Remove</button>':""}</div>`:""}
