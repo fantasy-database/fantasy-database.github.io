@@ -569,7 +569,7 @@
 import { DEFAULT_RULES, sellPrice, validateSquad, validateXI, chipAvailable,
          simulate, ftFromHistory, chipsFromHistory, purchasePrices, priceInWeek } from "./planner.js?v=20261130";
 import { fromData, marketByTeamId, goodClamped, bandOf } from "./model.js?v=20261130";
-import { crest, esc, getJSON, stamp, failHtml, watchlist } from "./site.js?v=20261129b";
+import { crest, esc, getJSON, stamp, failHtml, watchlist, segSwap } from "./site.js?v=20261206";
 import { exportButtons, MAXCOLS } from "./export.js?v=20261130";
 const POSNAME={1:"GK",2:"DEF",3:"MID",4:"FWD"};
 // Home kits, drawn rather than downloaded: body colour, trim colour, and which
@@ -1607,7 +1607,7 @@ function setPosSeg(){
   [...$("#posSeg").children].forEach(x=>x.setAttribute("aria-pressed",+x.dataset.pos===pos?"true":"false"));
 }
 $("#posSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
-  pos=+b.dataset.pos; setPosSeg(); renderList();});
+  segSwap(e.currentTarget,()=>{pos=+b.dataset.pos; setPosSeg(); renderList();});});
 $("#list").addEventListener("click",e=>{
   const row=e.target.closest(".p"); if(!row) return;
   const p=byId(+row.dataset.id); if(!p) return;
@@ -1718,9 +1718,9 @@ $("#ftDown").addEventListener("click",()=>stepFt(-1));
 $("#ftUp").addEventListener("click",()=>stepFt(1));
 ["#q","#sort","#watchOnly"].forEach(s=>$(s).addEventListener("input",renderList));
 $("#winSeg").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return;
-  win=+b.dataset.win;
+  segSwap(e.currentTarget,()=>{win=+b.dataset.win;
   [...$("#winSeg").children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-  renderList();});
+  renderList();});});
 $("#maxPrice").addEventListener("input",e=>{
   const v=+e.target.value;
   maxPrice = v>=+e.target.max ? null : v;

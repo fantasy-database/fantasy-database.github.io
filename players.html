@@ -335,7 +335,7 @@
 </div>
 
 <script type="module" id="app">
-import { crest, headshot, esc, getJSON, stamp, failHtml, watchlist, toggleWatch, shareLink } from "./site.js?v=20261129b";
+import { crest, headshot, esc, getJSON, stamp, failHtml, watchlist, toggleWatch, shareLink, segSwap } from "./site.js?v=20261206";
 import { exportButtons } from "./export.js?v=20261130";
 
 // One table, every stat a column. `pos` is the positions FPL actually scores
@@ -631,14 +631,14 @@ $("#thead").addEventListener("click",e=>{const b=e.target.closest("button.sort")
   render();
   const again=$(`#thead button[data-col="${c.id}"]`); if(again) again.focus();});
 $("#posSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  POS=+b.dataset.pos; SHOWALL=false; paintSegs(); keepSort(); render();});
+  segSwap(e.currentTarget,()=>{POS=+b.dataset.pos; SHOWALL=false; paintSegs(); keepSort(); render();});});
 $("#viewSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.view===VIEW)return;
-  VIEW=b.dataset.view; SORT={...DEFAULT_SORT[VIEW]}; SHOWALL=false;
-  paintSegs(); syncFloor(); render();});
+  segSwap(e.currentTarget,()=>{VIEW=b.dataset.view; SORT={...DEFAULT_SORT[VIEW]}; SHOWALL=false;
+  paintSegs(); syncFloor(); render();});});
 $("#scaleSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  SCALE=b.dataset.scale; paintSegs(); keepSort(); syncFloor(); render();});
+  segSwap(e.currentTarget,()=>{SCALE=b.dataset.scale; paintSegs(); keepSort(); syncFloor(); render();});});
 $("#xnSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  XN=+b.dataset.xn; buildXpCols(); paintSegs(); keepSort(); render();});
+  segSwap(e.currentTarget,()=>{XN=+b.dataset.xn; buildXpCols(); paintSegs(); keepSort(); render();});});
 ["#q","#minc","#maxc","#minm","#avail","#watchOnly"].forEach(s=>$(s).addEventListener("input",()=>{SHOWALL=false;render();}));
 // The button goes once everyone is drawn, so focus moves to the first new row.
 $("#showAll").addEventListener("click",()=>{SHOWALL=true;render();

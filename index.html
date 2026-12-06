@@ -366,7 +366,7 @@ import { fromData, marketByTeamId, rotate,
          formatVal } from "./model.js?v=20261130";
 import { ribbon } from "./ribbon.js?v=20261129";
 import { crest, esc, getJSON, stamp, failHtml, dayMonth, ageHours,
-         rememberWindow, recallWindow, shareLink } from "./site.js?v=20261129b";
+         rememberWindow, recallWindow, shareLink, segSwap } from "./site.js?v=20261206";
 import { exportButtons, MAXCOLS } from "./export.js?v=20261130";
 
 // Always expected returns: the opponent-only index was removed on 26 Sep 2026
@@ -813,11 +813,11 @@ function setWin(from,to){
   if(from>to) [from,to]=[to,from];
   WIN.from=from; WIN.to=to;
 }
-$("#sideSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  SIDE=b.dataset.side;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render();});
-$("#sortSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  SORT=b.dataset.sort;
-  [...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render();});
+$("#sideSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const seg=e.currentTarget;
+  segSwap(seg,()=>{SIDE=b.dataset.side;[...seg.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render();});});
+$("#sortSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const seg=e.currentTarget;
+  segSwap(seg,()=>{SORT=b.dataset.sort;
+  [...seg.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render();});});
 
 function applyData(d){
   D=d; buildModel();

@@ -332,12 +332,11 @@ h2.kick{font-family:"Roboto Mono",ui-monospace,monospace;font-size:10px;font-wei
   box-shadow .18s ease,filter .18s ease,transform .12s var(--ease-out)}
 .btn:active:not(:disabled),.chip:active,.nav a:active,.seg button:active:not(:disabled){transform:scale(.96)}
 
-/* page to page: the masthead holds still, the menu's highlight glides to the
-   new page, and the page below fades in with a slight rise */
+/* page to page: the masthead holds still (the menu's highlight fades across
+   with it, no slide) and the page below fades in with a slight rise */
 /* the opt-in, @view-transition, sits inline in each page's head: from this file it
    could arrive after the first paint, and the animation was then skipped */
 .mast{view-transition-name:mast}
-.nav a[aria-current]{view-transition-name:navpill}
 ::view-transition-group(*){animation-duration:.28s;animation-timing-function:var(--ease-out)}
 ::view-transition-old(root){animation:.16s ease both vt-out}
 ::view-transition-new(root){animation:.24s ease both vt-in}
