@@ -30,6 +30,16 @@ export const headshot = (p, short, size, big) => p.pc == null ? crest(short, siz
   + `<img src="${PHOTO(+p.pc, big ? "110x140" : "40x40")}" alt="" loading="lazy" decoding="async"`
   + ` referrerpolicy="no-referrer" onerror="this.remove()"></span>`;
 
+/** Run a DOM update as a View Transition (a quick cross-fade) where the browser
+    has them and the visitor has not asked for less motion; otherwise just run it. */
+let arriving = null;   // the page-to-page transition, while it plays: starting another would cut it short
+addEventListener("pagereveal", e => { if (e.viewTransition) { arriving = e.viewTransition; e.viewTransition.finished.finally(() => { arriving = null; }); } });
+export const smooth = fn => {
+  if (!document.startViewTransition || arriving || performance.now() < 600
+      || matchMedia("(prefers-reduced-motion: reduce)").matches) return fn();
+  document.startViewTransition(fn);
+};
+
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 /** "29 Nov" from an ISO date or timestamp, without a time-zone shift for plain dates. */
 export const dayMonth = iso => {
