@@ -255,7 +255,7 @@ const POS = {1:"GK",2:"DEF",3:"MID",4:"FWD"};
 // Defensive contributions needed in one match for FPL's 2 DefCon points (as in points.py).
 const DEFCON = {2:10, 3:12, 4:12};
 // Which season stats suit which position. FPL does not split full-backs from centre-backs.
-const SHOW = p => ({att: p.p>=3, dc: p.p===2||p.p===3, cs: p.p<=2, sv: p.p===1});
+const SHOW = p => ({att: p.p>=2, dc: p.p===2||p.p===3, cs: p.p<=2, sv: p.p===1});
 const KA = "#00FF87", KB = "#04F5FF";
 const ALIAS = {"Spurs":"Tottenham Hotspur","Nott'm Forest":"Nottingham","Man City":"Manchester City","Man Utd":"Manchester United","Wolves":"Wolverhampton"};
 const fold = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ø/g,"o").replace(/ß/g,"ss")
@@ -409,7 +409,8 @@ function tiles(p){
     return `<div class="tiles">
       ${tl("Minutes",t.min, t.app+" apps · rates use these")}
       ${tl("Points /90",r(t.pts))}
-      ${w.att?tl("Goals /90",r(t.g))+tl("xG /90",r(t.xg))+tl("Assists /90",r(t.a))+tl("xA /90",r(t.xa))+tl("xGI /90",r(t.xgi)):""}
+      ${w.att?tl("Goals /90",r(t.g))+tl("Assists /90",r(t.a))
+        +tl("xG /90",r(t.xg))+tl("xA /90",r(t.xa))+tl("xGI /90",r(t.xgi)):""}
       ${w.dc?tl("DefCon /90",r(t.dc)):""}
       ${w.sv?tl("Saves /90",r(t.sv)):""}
       ${w.cs?tl("Clean sheets /90",r(t.cs)):""}
@@ -419,7 +420,8 @@ function tiles(p){
   return `<div class="tiles">
     ${tl("Points",t.pts, t.app?f1(t.pts/t.app)+" per app":"")}
     ${tl("Minutes",t.min, t.app+" apps")}
-    ${w.att?tl("Goals",t.g)+tl("xG",f2(t.xg))+tl("Assists",t.a)+tl("xA",f2(t.xa))+tl("xGI",f2(t.xgi)):""}
+    ${w.att?tl("Goals",t.g)+tl("Assists",t.a)
+      +tl("xG",f2(t.xg))+tl("xA",f2(t.xa))+tl("xGI",f2(t.xgi)):""}
     ${w.dc?tl("DefCon",t.dc,dcSub):""}
     ${w.sv?tl("Saves",t.sv):""}
     ${w.cs?tl("Clean sheets",t.cs):""}
@@ -523,8 +525,8 @@ function cmpTable(a,b){
       <th style="--k:${KA}"><span class="dot"></span>${esc(a.n)}</th><th style="--k:${KB}"><span class="dot"></span>${esc(b.n)}</th></tr></thead><tbody>
     ${row("Minutes", ta.min, tb.min)}
     ${row("Points", ta.pts, tb.pts, String, true, true)}
-    ${any("att")?row("Goals", ta.g, tb.g, String, true, true)+row("xG", ta.xg, tb.xg, f2, true, true)
-      +row("Assists", ta.a, tb.a, String, true, true)+row("xA", ta.xa, tb.xa, f2, true, true)
+    ${any("att")?row("Goals", ta.g, tb.g, String, true, true)+row("Assists", ta.a, tb.a, String, true, true)
+      +row("xG", ta.xg, tb.xg, f2, true, true)+row("xA", ta.xa, tb.xa, f2, true, true)
       +row("xGI", ta.xgi, tb.xgi, f2, true, true):""}
     ${any("dc")?row("DefCon", ta.dc, tb.dc, String, true, true):""}
     ${any("sv")?row("Saves", ta.sv, tb.sv, String, true, true):""}
