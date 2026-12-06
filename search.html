@@ -252,6 +252,10 @@ const PROXY = "https://frosty-firefly-d059.5dfzghyj4n.workers.dev/?url=";
 const API = "https://fantasy.premierleague.com/api/";
 const SHIRTS = "https://fantasy.premierleague.com/dist/img/shirts/standard/";
 const POS = {1:"GK",2:"DEF",3:"MID",4:"FWD"};
+// Defensive contributions needed in one match for FPL's 2 DefCon points (as in points.py).
+const DEFCON = {2:10, 3:12, 4:12};
+// Which season stats suit which position. FPL does not split full-backs from centre-backs.
+const SHOW = p => ({att: p.p>=3, dc: p.p===2||p.p===3, cs: p.p<=2, sv: p.p===1});
 const KA = "#00FF87", KB = "#04F5FF";
 const ALIAS = {"Spurs":"Tottenham Hotspur","Nott'm Forest":"Nottingham","Man City":"Manchester City","Man Utd":"Manchester United","Wolves":"Wolverhampton"};
 const fold = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ø/g,"o").replace(/ß/g,"ss")
@@ -297,11 +301,14 @@ async function loadHist(p){
         const ts = x.was_home ? x.team_h_score : x.team_a_score, os = x.was_home ? x.team_a_score : x.team_h_score;
         // Unknown status: a scored game this round may still be going, so it is never shown as final.
         const s = st ? (st[x.fixture] ?? (ts==null ? 0 : 2)) : (ts==null ? 0 : x.round===CUR ? 1 : 2);
-        const row = by.get(x.round) || [x.round, [], 0,0,0,0,0,0,0,0];
+        const row = by.get(x.round) || [x.round, [], 0,0,0,0,0,0,0,0,0,0,0];
         row[1].push([x.opponent_team, x.was_home?1:0, ts, os, s, bandFor(x.round, x.opponent_team, x.was_home)]);
         row[2]+=x.minutes; row[3]+=x.goals_scored; row[4]+=x.assists;
         row[5]+=parseFloat(x.expected_goals)||0; row[6]+=parseFloat(x.expected_assists)||0;
         row[7]+=x.bonus; row[8]+=x.total_points; row[9]+=x.clean_sheets;
+        // DefCon is a threshold per match, so a double gameweek is counted fixture by fixture.
+        const dc = x.defensive_contribution||0, thr = DEFCON[p.p];
+        row[10]+=dc; row[11]+=x.saves||0; if(thr && dc>=thr) row[12]++;
         by.set(x.round, row);
       }
       // 0 = his club played but he has no FPL record for it (not in the game yet); null = no fixture.
@@ -317,10 +324,11 @@ const histOf = p => { const h = HIST.get(p.i); return h && !(h instanceof Promis
 
 /* -------------------------------- helpers -------------------------------- */
 function totals(p){
-  const h = histOf(p), t = {pts:0,min:0,g:0,a:0,xg:0,xa:0,cs:0,app:0,bonus:0};
+  const h = histOf(p), t = {pts:0,min:0,g:0,a:0,xg:0,xa:0,cs:0,app:0,bonus:0,dc:0,sv:0,dch:0};
   if(h && h.rows) for(const r of h.rows){ if(!r[1]) continue;
-    t.min+=r[2]; t.g+=r[3]; t.a+=r[4]; t.xg+=r[5]; t.xa+=r[6]; t.bonus+=r[7]; t.pts+=r[8]; t.cs+=r[9]; if(r[2]>0) t.app++; }
-  t.xg=Math.round(t.xg*100)/100; t.xa=Math.round(t.xa*100)/100;
+    t.min+=r[2]; t.g+=r[3]; t.a+=r[4]; t.xg+=r[5]; t.xa+=r[6]; t.bonus+=r[7]; t.pts+=r[8]; t.cs+=r[9];
+    t.dc+=r[10]||0; t.sv+=r[11]||0; t.dch+=r[12]||0; if(r[2]>0) t.app++; }
+  t.xg=Math.round(t.xg*100)/100; t.xa=Math.round(t.xa*100)/100; t.xgi=Math.round((t.xg+t.xa)*100)/100;
   t.xp5 = nextList(p).reduce((s,x)=>s+(x[2]||0),0);
   return t;
 }
@@ -393,25 +401,28 @@ function head(p, k, slot){
   </div>`;
 }
 function tiles(p){
-  const t = totals(p), cs = p.p<=2;
+  const t = totals(p), w = SHOW(p);
   const tl = (k,v,s="") => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:""}</div>`;
+  const dcSub = `${t.dch} ${t.dch===1?"game":"games"} at ${DEFCON[p.p]}+`;
   if(per90){
     const r = v => { const x = p90(v, t.min); return x==null ? "–" : f2(x); };
     return `<div class="tiles">
       ${tl("Minutes",t.min, t.app+" apps · rates use these")}
       ${tl("Points /90",r(t.pts))}
-      ${tl("Goals /90",r(t.g))}${tl("xG /90",r(t.xg))}
-      ${tl("Assists /90",r(t.a))}${tl("xA /90",r(t.xa))}
-      ${cs?tl("Clean sheets /90",r(t.cs)):""}
+      ${w.att?tl("Goals /90",r(t.g))+tl("xG /90",r(t.xg))+tl("Assists /90",r(t.a))+tl("xA /90",r(t.xa))+tl("xGI /90",r(t.xgi)):""}
+      ${w.dc?tl("DefCon /90",r(t.dc)):""}
+      ${w.sv?tl("Saves /90",r(t.sv)):""}
+      ${w.cs?tl("Clean sheets /90",r(t.cs)):""}
       ${tl("Bonus /90",r(t.bonus))}
     </div>${t.min>0 && t.min<270?`<p class="lowmin">Only ${t.min} minutes played, so these rates can swing a lot.</p>`:""}`;
   }
   return `<div class="tiles">
     ${tl("Points",t.pts, t.app?f1(t.pts/t.app)+" per app":"")}
     ${tl("Minutes",t.min, t.app+" apps")}
-    ${tl("Goals",t.g)}${tl("xG",f2(t.xg))}
-    ${tl("Assists",t.a)}${tl("xA",f2(t.xa))}
-    ${cs?tl("Clean sheets",t.cs):""}
+    ${w.att?tl("Goals",t.g)+tl("xG",f2(t.xg))+tl("Assists",t.a)+tl("xA",f2(t.xa))+tl("xGI",f2(t.xgi)):""}
+    ${w.dc?tl("DefCon",t.dc,dcSub):""}
+    ${w.sv?tl("Saves",t.sv):""}
+    ${w.cs?tl("Clean sheets",t.cs):""}
     ${tl("Bonus",t.bonus)}
   </div>`;
 }
@@ -502,7 +513,7 @@ function histTwo(a,b){
     <tr><th class="l">GW</th><th class="l sep">Opp</th><th>Min</th><th>Pts</th><th class="l sep">Opp</th><th>Min</th><th>Pts</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function cmpTable(a,b){
-  const ta = totals(a), tb = totals(b), cs = a.p<=2 || b.p<=2;
+  const ta = totals(a), tb = totals(b), sa = SHOW(a), sb = SHOW(b), any = k => sa[k] || sb[k];
   const row = (lab, va, vb, fmt=String, better=true, rate=false) => {
     if(rate && per90){ va = p90(va, ta.min); vb = p90(vb, tb.min); fmt = v => v==null ? "–" : f2(v); lab += " /90";
       va = va==null?null:Math.round(va*100)/100; vb = vb==null?null:Math.round(vb*100)/100; }
@@ -512,11 +523,12 @@ function cmpTable(a,b){
       <th style="--k:${KA}"><span class="dot"></span>${esc(a.n)}</th><th style="--k:${KB}"><span class="dot"></span>${esc(b.n)}</th></tr></thead><tbody>
     ${row("Minutes", ta.min, tb.min)}
     ${row("Points", ta.pts, tb.pts, String, true, true)}
-    ${row("Goals", ta.g, tb.g, String, true, true)}
-    ${row("xG", ta.xg, tb.xg, f2, true, true)}
-    ${row("Assists", ta.a, tb.a, String, true, true)}
-    ${row("xA", ta.xa, tb.xa, f2, true, true)}
-    ${cs?row("Clean sheets", ta.cs, tb.cs, String, true, true):""}
+    ${any("att")?row("Goals", ta.g, tb.g, String, true, true)+row("xG", ta.xg, tb.xg, f2, true, true)
+      +row("Assists", ta.a, tb.a, String, true, true)+row("xA", ta.xa, tb.xa, f2, true, true)
+      +row("xGI", ta.xgi, tb.xgi, f2, true, true):""}
+    ${any("dc")?row("DefCon", ta.dc, tb.dc, String, true, true):""}
+    ${any("sv")?row("Saves", ta.sv, tb.sv, String, true, true):""}
+    ${any("cs")?row("Clean sheets", ta.cs, tb.cs, String, true, true):""}
     ${row("Bonus", ta.bonus, tb.bonus, String, true, true)}
     ${row(`xP next 5 (GW${XG[0]}–${XG[XG.length-1]})`, Math.round(ta.xp5*10)/10, Math.round(tb.xp5*10)/10, f1)}
     ${row("Price", a.c/10, b.c/10, v=>"£"+v.toFixed(1)+"m", false)}
