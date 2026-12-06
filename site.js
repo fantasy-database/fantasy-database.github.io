@@ -30,6 +30,29 @@ export const headshot = (p, short, size, big) => p.pc == null ? crest(short, siz
   + `<img src="${PHOTO(+p.pc, big ? "110x140" : "40x40")}" alt="" loading="lazy" decoding="async"`
   + ` referrerpolicy="no-referrer" onerror="this.remove()"></span>`;
 
+/** Run a DOM update as a View Transition (a quick cross-fade) where the browser
+    has them and the visitor has not asked for less motion; otherwise just run it. */
+let arriving = null;   // the page-to-page transition, while it plays: starting another would cut it short
+addEventListener("pagereveal", e => { if (e.viewTransition) { arriving = e.viewTransition; e.viewTransition.finished.finally(() => { arriving = null; }); } });
+const canAnimate = () => !!document.startViewTransition && !arriving && performance.now() >= 600
+  && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+// A transition cut short by a newer one rejects `ready`; that is expected, not an error.
+const run = fn => { const vt = document.startViewTransition(fn); vt.ready.catch(() => {}); return vt; };
+export const smooth = fn => { if (!canAnimate()) return fn(); run(fn); };
+
+/** A pill control (.seg) changing option: the white pill slides to the new
+    button and the view it controls cross-fades. `fn` makes the change.
+    The pill is named only for the length of the transition, so several
+    controls on one page never share a name. */
+export const segSwap = (seg, fn) => {
+  if (!canAnimate()) return fn();
+  const pill = () => seg.querySelector('[aria-pressed="true"]');
+  const tag = b => { if (b) b.style.viewTransitionName = "segpill"; };
+  const untag = b => { if (b) b.style.viewTransitionName = ""; };
+  const from = pill(); tag(from);
+  run(() => { untag(from); fn(); tag(pill()); }).finished.then(() => untag(pill()), () => untag(pill()));
+};
+
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 /** "29 Nov" from an ISO date or timestamp, without a time-zone shift for plain dates. */
 export const dayMonth = iso => {

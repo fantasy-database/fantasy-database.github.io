@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- page-to-page animation: inline so it is in force before the first paint (see ui.css, Motion) -->
+<style>@view-transition{navigation:auto;types:page}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231E0021'/><g fill='%2300FF87'><rect x='10' y='42' width='8' height='12' rx='2'/><rect x='22' y='34' width='8' height='20' rx='2'/><rect x='34' y='26' width='8' height='28' rx='2'/><rect x='46' y='16' width='8' height='38' rx='2'/></g></svg>">
@@ -35,7 +37,7 @@
 <link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/ui.css?v=20261129">
+<link rel="stylesheet" href="/ui.css?v=20261206">
 <style>
   .doc{display:grid;grid-template-columns:200px minmax(0,72ch);gap:32px;margin-top:24px;align-items:start}
   .doc > *{min-width:0}
@@ -281,7 +283,7 @@
 </div>
 
 <script type="module">
-import { getJSON, stamp, dayMonth } from "./site.js?v=20261129b";
+import { getJSON, stamp, dayMonth } from "./site.js?v=20261206";
 // The constants above are read from the live files, so this page cannot fall
 // behind the model it describes. The values in the HTML are only the fallback.
 Promise.all([getJSON("data.json"), getJSON("market.json",{optional:true})]).then(([d,m])=>{

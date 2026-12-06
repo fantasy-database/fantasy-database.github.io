@@ -320,3 +320,32 @@ h2.kick{font-family:"Roboto Mono",ui-monospace,monospace;font-size:10px;font-wei
 .crest{display:inline-grid;place-items:center;flex:none;width:var(--cs,20px);height:var(--cs,20px)}
 .crest img{display:block;width:100%;height:100%;object-fit:contain}
 .crest:empty::before{content:"";width:3px;height:75%;border-radius:2px;background:var(--c,#888)}
+
+/* ---------------------------------------------------------------------------
+ * Motion. Short and quiet: buttons give a little under the finger, colours
+ * ease rather than snap, and moving between pages (or swapping a view in
+ * place) cross-fades with View Transitions where the browser has them.
+ * Browsers without them simply change at once, as before.
+ * ------------------------------------------------------------------------- */
+:root{--ease-out:cubic-bezier(.2,.8,.2,1)}
+.btn,.chip,.nav a,.seg button{transition:background .18s ease,color .18s ease,border-color .18s ease,
+  box-shadow .18s ease,filter .18s ease,transform .12s var(--ease-out)}
+.btn:active:not(:disabled),.chip:active,.nav a:active,.seg button:active:not(:disabled){transform:scale(.96)}
+
+/* page to page: the masthead holds still (the menu's highlight fades across
+   with it, no slide) and the page below fades in with a slight rise */
+/* the opt-in, @view-transition, sits inline in each page's head: from this file it
+   could arrive after the first paint, and the animation was then skipped */
+.mast{view-transition-name:mast}
+::view-transition-group(*){animation-duration:.28s;animation-timing-function:var(--ease-out)}
+::view-transition-old(root){animation:.16s ease both vt-out}
+::view-transition-new(root){animation:.24s ease both vt-in}
+html:active-view-transition-type(page)::view-transition-new(root){animation:.3s var(--ease-out) both vt-rise}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+@keyframes vt-rise{from{opacity:0;transform:translateY(8px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .btn,.chip,.nav a,.seg button{transition:none}
+  .btn:active,.chip:active,.nav a:active,.seg button:active{transform:none}
+}
