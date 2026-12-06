@@ -3,7 +3,7 @@
  *
  * Until 21 September 2026 this was a parity test: it lifted the maths out of
  * index.html, ran it, and compared it with model.js. index.html no longer has
- * its own copy — it imports this module, as planner.html and compare.html do —
+ * its own copy — it imports this module, as planner.html and search.html do —
  * so there is nothing left to compare against inside the page.
  *
  * What replaces it is model.fixture.json: every value the inline code produced
@@ -438,7 +438,7 @@ test("the live data.json is never behind its own calendar", () => {
 // The whole point of the migration. If a copy of the maths reappears in a page,
 // the two can drift and nothing else here would notice.
 console.log("\nOne copy of the maths, not three");
-for (const page of ["index.html", "planner.html", "compare.html"]) {
+for (const page of ["index.html", "planner.html", "search.html"]) {
   test(`${page} imports model.js rather than repeating it`, () => {
     const html = read(page);
     assert.match(html, /import\s*\{[^}]*\}\s*from\s*"\.\/model\.js(\?v=\d{8})?"/,
@@ -474,7 +474,7 @@ test("a team with two games in a priced week is left to the model", () => {
 // (26 Sep: the Fixtures key over the Attack table). Every page asks for the
 // model by one version string; bump it in all of them whenever model.js changes.
 test("every page asks for the same version of model.js", () => {
-  const vs = ["index.html", "planner.html", "compare.html"].map(p =>
+  const vs = ["index.html", "planner.html", "search.html"].map(p =>
     (read(p).match(/from\s*"\.\/model\.js\?v=(\d{8})"/) || [])[1]);
   assert.ok(vs.every(Boolean), "a page imports model.js with no version: " + vs);
   assert.equal(new Set(vs).size, 1, "pages disagree about the model version: " + vs);

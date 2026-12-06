@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231E0021'/><g fill='%2300FF87'><rect x='10' y='42' width='8' height='12' rx='2'/><rect x='22' y='34' width='8' height='20' rx='2'/><rect x='34' y='26' width='8' height='28' rx='2'/><rect x='46' y='16' width='8' height='38' rx='2'/></g></svg>">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1E0021">
+<title>FPL Player Search &amp; Stats – Fantasy DataBase</title>
+<meta name="description" content="Search any FPL player: points game by game, goals, assists, xG and xA, per-90 rates, expected points for the next five gameweeks, and a side-by-side comparison with any other player.">
+<link rel="canonical" href="https://fantasydatabase.app/search">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fantasy DataBase">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="FPL Player Search &amp; Stats – Fantasy DataBase">
+<meta property="og:description" content="Search any FPL player: points game by game, goals, assists, xG and xA, per-90 rates, expected points for the next five gameweeks, and a side-by-side comparison with any other player.">
+<meta property="og:url" content="https://fantasydatabase.app/search">
+<meta property="og:image" content="https://fantasydatabase.app/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fantasy DataBase — FPL fixture ticker, player database and squad planner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FDBApp">
+<meta name="twitter:title" content="FPL Player Search &amp; Stats – Fantasy DataBase">
+<meta name="twitter:description" content="Search any FPL player: points game by game, goals, assists, xG and xA, per-90 rates, expected points for the next five gameweeks, and a side-by-side comparison with any other player.">
+<meta name="apple-mobile-web-app-title" content="Fantasy DB">
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/ui.css?v=20261129">
+<style>
+/* ---------------- Search page ---------------- */
+main{margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.card + .card{margin-top:14px}
+
+/* search box */
+.sbox{position:relative}
+.sfield{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--border-strong);
+  border-radius:10px;padding:0 12px}
+.sfield:focus-within{border-color:var(--accent)}
+.sfield svg{flex:none;color:var(--muted)}
+.sfield input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:none;border:0;outline:0;padding:13px 0}
+.sfield input::placeholder{color:var(--muted)}
+.sfield .clr{font:inherit;font-size:12px;color:var(--muted);background:none;border:0;cursor:pointer;padding:6px}
+.slabel{display:block;margin:0 0 8px}
+.res{list-style:none;margin:6px 0 0;padding:4px;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:10px;
+  position:absolute;left:0;right:0;top:100%;z-index:20;max-height:360px;overflow:auto;box-shadow:var(--shadow)}
+.res li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;cursor:pointer;min-width:0}
+.res li[aria-selected="true"],.res li:hover{background:var(--surface-3)}
+.res .rn{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.res .rm{margin-left:auto;display:flex;gap:10px;flex:none;font-family:"Roboto Mono",monospace;font-size:11.5px;color:var(--muted)}
+.res .rm b{color:var(--ink);font-weight:600}
+.res .none{cursor:default;color:var(--muted)}
+.pos{display:inline-block;font-family:"Roboto Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.06em;
+  padding:2px 6px;border-radius:4px;background:var(--surface-3);color:var(--muted);flex:none}
+.pop{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.pop .lab{font-family:"Roboto Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.chip{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);
+  border-radius:99px;padding:5px 12px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+
+/* player header */
+.heads{display:grid;grid-template-columns:1fr;gap:10px}
+.heads.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ph{position:relative;background:var(--surface-2);border-radius:10px;padding:14px 14px 12px;min-width:0}
+.ph .sw{position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 3px 3px 0;background:var(--k)}
+.ph .top{display:flex;align-items:center;gap:14px;min-width:0}
+.ph .top > div{min-width:0;flex:1}
+.ph img.shirt{flex:none;width:64px;height:auto;aspect-ratio:110/145;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+.heads.two .ph img.shirt{width:46px}
+.ph .nm{font-weight:800;font-size:clamp(22px,3.4vw,30px);line-height:1.05;letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .fn{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--muted)}
+.ph .meta b{color:var(--ink);font-family:"Roboto Mono",monospace;font-weight:600}
+.ph .news{margin-top:6px;font-size:12.5px;color:var(--warn)}
+.ph .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.cmpbtn{margin-top:12px;width:100%;justify-content:center;font-size:15px;padding:12px 16px;border-radius:9px}
+.heads.two .ph .nm{font-size:clamp(18px,3vw,26px)}
+
+/* section headings */
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.sh h2{margin:0;font-size:17px;font-weight:800}
+.sh .note{font-size:12px;color:var(--muted)}
+
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.tile{background:var(--surface-2);border-radius:9px;padding:10px 12px;min-width:0}
+.tile .k{font-family:"Roboto Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font-family:"Roboto Mono",monospace;font-weight:600;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--accent)}
+.tile .s{font-size:11.5px;color:var(--muted)}
+
+/* comparison stat table */
+table.cmp,table.hist{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.cmp th,table.cmp td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:right}
+table.cmp th:first-child,table.cmp td:first-child{text-align:left}
+table.cmp thead th{font-family:"Roboto Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--muted);
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0}
+table.cmp thead th .dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--k);margin-right:5px;vertical-align:0}
+table.cmp td{font-family:"Roboto Mono",monospace;font-size:14px}
+table.cmp td:first-child{font-family:Barlow,Arial,sans-serif;font-size:14px;color:var(--muted)}
+table.cmp td.win{color:var(--accent);font-weight:600}
+table.cmp td.win::after{content:" ▲";font-size:9px;vertical-align:1px}
+table.cmp col.c1{width:34%}
+.lowmin{margin:10px 0 0;font-size:12.5px;color:var(--warn)}
+
+/* next five */
+.nx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.nx .g{position:relative;overflow:hidden;border-radius:8px;padding:8px 6px 8px 9px;text-align:center;min-width:0;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--bp,transparent) 20%,transparent),transparent 80%),var(--surface-2)}
+.nx .g::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bp,transparent)}
+.nx .g .xv{color:var(--bt,var(--ink))}
+.xkey{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-family:"Roboto Mono",monospace;font-size:10.5px;color:var(--muted)}
+.xkey span{display:inline-flex;align-items:center;gap:5px}
+.xkey i{width:10px;height:10px;border-radius:2px;background:var(--bp)}
+.nx .gw{font-family:"Roboto Mono",monospace;font-size:10px;color:var(--muted);letter-spacing:.08em}
+.nx .op{font-family:"Roboto Mono",monospace;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx .op small{font-size:9.5px;color:var(--muted)}
+.nx .xv{font-family:"Roboto Mono",monospace;font-size:20px;font-weight:600;line-height:1.25}
+.nxtot{margin-top:8px;font-size:13px;color:var(--muted)}
+.nxtot b{color:var(--ink);font-family:"Roboto Mono",monospace}
+
+/* chart */
+.chart svg{display:block;width:100%;height:auto}
+.chart .ax{font-family:"Roboto Mono",monospace;font-size:11px;fill:var(--muted)}
+.chart .vl{font-family:"Roboto Mono",monospace;font-size:11px;font-weight:600;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend i.dnp{background:none;border:1px dashed var(--muted)}
+
+/* opponent chip coloured by the site's fixture rating (same five bands as the ticker) */
+.opp{display:inline-flex;align-items:baseline;gap:4px;padding:3px 7px 3px 8px;border-radius:4px;position:relative;overflow:hidden;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--bp) 22%,transparent),transparent 85%),var(--cellbg);
+  font-family:"Roboto Mono",monospace;font-size:12px;font-weight:700;color:var(--bt);white-space:nowrap}
+.opp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--bp)}
+.opp small{font-size:9.5px;font-weight:600;color:var(--muted)}
+.opp + .opp{margin-left:4px}
+tr.dnp .opp{opacity:.6}
+/* points in the two-player table: each in its own colour, the week's winner filled */
+.pp{display:inline-block;min-width:30px;text-align:center;padding:2px 7px;border-radius:5px;font-weight:700;
+  color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent)}
+.pp.top{background:var(--k);color:var(--accent-ink)}
+.pp.off{color:var(--muted);background:none;font-weight:600}
+/* history table */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.hist th,table.hist td{padding:8px 7px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+table.hist th{font-family:"Roboto Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+table.hist td{font-family:"Roboto Mono",monospace;font-size:13px}
+table.hist .l{text-align:left}
+table.hist td.pts{font-weight:700;font-size:14px}
+table.hist tr.dnp td{color:var(--muted)}
+table.hist .res-w{color:var(--good)} table.hist .res-l{color:#FF6B8B} table.hist .res-d{color:var(--muted)}
+table.hist .tag{font-size:10px;color:var(--warn);margin-left:4px}
+table.hist th.grp{text-align:center;border-bottom:2px solid var(--k)}
+table.hist td.sep,table.hist th.sep{border-left:1px solid var(--border-strong)}
+
+@media (max-width:700px){
+  main{margin:14px 12px 0}
+  .card{padding:13px;border-radius:10px}
+  .heads.two .ph{padding:11px 10px 10px}
+  .heads.two .ph .meta{font-size:12px;gap:2px 10px}
+  .nx{gap:4px} .nx .xv{font-size:17px}
+  table.cmp th,table.cmp td{padding:8px 4px}
+  table.cmp td{font-size:13px}
+  .res .rm .own{display:none}
+  .heads.two .ph .top{flex-direction:column;align-items:flex-start;gap:6px}
+  .heads.two .ph img.shirt{width:38px}
+}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!-- GoatCounter: cookieless visit counting. -->
+<script data-goatcounter="https://fantasydatabase.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <span class="eyebrow" id="stamp">Loading…</span>
+      <a class="brand" href="/" aria-label="Fantasy DataBase — home">
+        <svg class="mark" viewBox="0 0 68 54" fill="none" aria-hidden="true" focusable="false">
+          <rect x="8" y="3" width="52" height="35" rx="4.5" stroke="#00FF87" stroke-width="4.5"/>
+          <g fill="#00FF87">
+            <rect x="17" y="26" width="5.5" height="7" rx="1.2"/>
+            <rect x="25.5" y="22" width="5.5" height="11" rx="1.2"/>
+            <rect x="34" y="17.5" width="5.5" height="15.5" rx="1.2"/>
+            <rect x="42.5" y="12" width="5.5" height="21" rx="1.2"/>
+          </g>
+          <path d="M8 42h52l4 4.5H4L8 42Z" fill="#00FF87"/>
+          <path d="M3 47.5h62a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 47.5Z" fill="#00FF87"/>
+          <path d="M28 43.5h12l-1.5 1.8h-9L28 43.5Z" fill="#1E0021"/>
+        </svg>
+        <span class="word"><em>Fantasy</em> DataBase</span>
+      </a>
+      <h1 class="sect">Search FPL players</h1>
+      <div class="socials">
+        <span class="lab">Follow</span>
+        <a class="tt" href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on TikTok (@fantasydbapp)" title="TikTok · @fantasydbapp"><img src="/social/tiktok.png" alt="" width="28" height="28"></a>
+        <a class="x" href="https://x.com/FDBApp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on X (@FDBApp)" title="X · @FDBApp"><img src="/social/x.png" alt="" width="28" height="28"></a>
+        <a class="yt" href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener" aria-label="Fantasy DataBase on YouTube (@FDBApp)" title="YouTube · @FDBApp"><img src="/social/youtube.png" alt="" width="40" height="28"></a>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Fixtures</a>
+      <a href="/players">Players</a>
+      <a href="/search" aria-current="page">Search</a>
+      <a href="/planner">Planner</a>
+      <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support</a>
+    </nav>
+  </header>
+  <p class="stalebar" id="stale" hidden></p>
+  <main id="main">
+    <section class="card" id="searchCard">
+      <label class="slabel" for="q"><h2 class="kick" id="qlab">Find a player</h2></label>
+      <div class="sbox">
+        <div class="sfield">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search by name or team"
+            role="combobox" aria-expanded="false" aria-controls="res" aria-autocomplete="list" disabled>
+          <button class="clr" id="cancelCmp" type="button" hidden>Cancel</button>
+        </div>
+        <ul class="res" id="res" role="listbox" hidden></ul>
+      </div>
+      <div class="pop" id="pop"><span class="skel" style="--h:30px;width:60%"></span></div>
+    </section>
+
+    <div id="view"></div>
+  </main>
+</div>
+
+<script type="module" id="app">
+import { fromData, marketByTeamId, bandOf } from "./model.js?v=20261130";
+import { esc, getJSON, stamp, failHtml } from "./site.js?v=20261129b";
+
+/*
+ * Search: one player's season game by game, and any second player beside him.
+ *
+ * Totals, per-90 rates, the chart and the history table all come from the
+ * player's own FPL history (element-summary, read through the worker), so the
+ * tiles always add up to the table under them. Expected points come from
+ * players.json, opponents' difficulty from model.js — the same fixture rating
+ * the planner's tiles use, from the side the player was actually on.
+ */
+const $ = s => document.querySelector(s);
+const PROXY = "https://frosty-firefly-d059.5dfzghyj4n.workers.dev/?url=";
+const API = "https://fantasy.premierleague.com/api/";
+const SHIRTS = "https://fantasy.premierleague.com/dist/img/shirts/standard/";
+const POS = {1:"GK",2:"DEF",3:"MID",4:"FWD"};
+const KA = "#00FF87", KB = "#04F5FF";
+const ALIAS = {"Spurs":"Tottenham Hotspur","Nott'm Forest":"Nottingham","Man City":"Manchester City","Man Utd":"Manchester United","Wolves":"Wolverhampton"};
+const fold = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ø/g,"o").replace(/ß/g,"ss")
+  .replace(/ı/g,"i").replace(/đ/g,"d").replace(/ł/g,"l").replace(/æ/g,"ae").replace(/œ/g,"oe");
+const f1 = v => (Math.round(v*10)/10).toFixed(1), f2 = v => v.toFixed(2);
+
+let D, P, M, T = {}, BYID, CUR, GWS = [], XG = [], LIVE = null;
+const HIST = new Map();          // FPL id -> {rows} | {fail:true} | Promise
+let A = null, B = null, mode = "a", keepB = null, per90 = false, sel = -1, hits = [];
+
+/* ---------------------------- history from FPL ---------------------------- */
+// The current round's fixtures, once, so a game in progress can be told from a finished one.
+async function liveRound(){
+  if(LIVE) return LIVE;
+  LIVE = (async () => {
+    try{ const r = await fetch(PROXY+encodeURIComponent(`${API}fixtures/?event=${CUR}`)); if(!r.ok) throw new Error(r.status);
+      const fx = await r.json(); return Object.fromEntries(fx.map(f=>[f.id, f.finished||f.finished_provisional ? 2 : f.started ? 1 : 0])); }
+    catch(e){ LIVE = null; return null; }   // status unknown: asked again on the next load
+  })();
+  return LIVE;
+}
+// The fixture rating band (0 hardest … 4 easiest) for the side he was on.
+function bandFor(gw, opp, home){
+  const fx = D.fixtures.find(f => f[0]===gw && (home ? f[2]===opp : f[1]===opp));
+  if(!fx) return 2;
+  const mine = home ? fx[1] : fx[2];
+  const fo = (M.fixtures(gw,gw)[mine]||[]).find(f => +f.opp===opp && !!f.home===home);
+  if(!fo) return 2;
+  return bandOf("fix", M.rate("fix", String(mine), fo, "proj"), "proj") ?? 2;
+}
+function clubPlays(t, gw){ return D.fixtures.some(f => f[0]===gw && (f[1]===t || f[2]===t)); }
+
+async function loadHist(p){
+  if(HIST.has(p.i)) return HIST.get(p.i);
+  const job = (async () => {
+    try{
+      const [r, st] = await Promise.all([fetch(PROXY+encodeURIComponent(`${API}element-summary/${p.i}/`)), liveRound()]);
+      if(!r.ok) throw new Error(r.status);
+      const h = (await r.json()).history || [];
+      const by = new Map();
+      for(const x of h){
+        if(x.round > CUR) continue;
+        const ts = x.was_home ? x.team_h_score : x.team_a_score, os = x.was_home ? x.team_a_score : x.team_h_score;
+        // Unknown status: a scored game this round may still be going, so it is never shown as final.
+        const s = st ? (st[x.fixture] ?? (ts==null ? 0 : 2)) : (ts==null ? 0 : x.round===CUR ? 1 : 2);
+        const row = by.get(x.round) || [x.round, [], 0,0,0,0,0,0,0,0];
+        row[1].push([x.opponent_team, x.was_home?1:0, ts, os, s, bandFor(x.round, x.opponent_team, x.was_home)]);
+        row[2]+=x.minutes; row[3]+=x.goals_scored; row[4]+=x.assists;
+        row[5]+=parseFloat(x.expected_goals)||0; row[6]+=parseFloat(x.expected_assists)||0;
+        row[7]+=x.bonus; row[8]+=x.total_points; row[9]+=x.clean_sheets;
+        by.set(x.round, row);
+      }
+      // 0 = his club played but he has no FPL record for it (not in the game yet); null = no fixture.
+      const rows = GWS.map(g => by.get(g) || [g, clubPlays(p.t, g) ? 0 : null]);
+      for(const r of rows) if(r[1]){ r[5]=Math.round(r[5]*100)/100; r[6]=Math.round(r[6]*100)/100; }
+      return {rows};
+    }catch(e){ return {fail:true}; }
+  })();
+  HIST.set(p.i, job);
+  const res = await job; HIST.set(p.i, res); return res;
+}
+const histOf = p => { const h = HIST.get(p.i); return h && !(h instanceof Promise) ? h : null; };
+
+/* -------------------------------- helpers -------------------------------- */
+function totals(p){
+  const h = histOf(p), t = {pts:0,min:0,g:0,a:0,xg:0,xa:0,cs:0,app:0,bonus:0};
+  if(h && h.rows) for(const r of h.rows){ if(!r[1]) continue;
+    t.min+=r[2]; t.g+=r[3]; t.a+=r[4]; t.xg+=r[5]; t.xa+=r[6]; t.bonus+=r[7]; t.pts+=r[8]; t.cs+=r[9]; if(r[2]>0) t.app++; }
+  t.xg=Math.round(t.xg*100)/100; t.xa=Math.round(t.xa*100)/100;
+  t.xp5 = nextList(p).reduce((s,x)=>s+(x[2]||0),0);
+  return t;
+}
+function nextList(p){
+  return XG.map((g,i) => [g, (M.fixtures(g,g)[p.t]||[]).map(f=>[+f.opp, f.home?1:0]), p.xp ? p.xp[XG.indexOf(g)] ?? null : null]);
+}
+const fxLabel = list => list.length ? list.map(([o,h]) => `${T[o].s} (${h?"H":"A"})`).join(" + ") : "Blank";
+const oppChips = list => list.map(f => `<span class="opp b${f[5]??2}" title="${esc(T[f[0]].n)} ${f[1]?"at home":"away"}">${T[f[0]].s}<small>${f[1]?"H":"A"}</small></span>`).join("");
+const xpBand = v => { if(v==null) return null; const r = Math.round(v*10)/10; return r<2?0 : r<3?1 : r<4?2 : r<5.5?3 : 4; };
+const shirtImg = p => { const c = D.teams[p.t]?.code; return c==null ? "" :
+  `<img class="shirt" src="${SHIRTS}shirt_${c}${p.p===1?"_1":""}-110.png" srcset="${SHIRTS}shirt_${c}${p.p===1?"_1":""}-220.png 2x" alt="" onerror="this.remove()">`; };
+// yellows against the count that brings his next ban (yc / yth in players.json)
+const yelText = p => p.sus ? "Suspended" : p.yth ? `${p.yc}/${p.yth}` : null;
+const yel = p => { const t = yelText(p); return t==null ? "" : `<span${p.sus||p.ytb===1?' style="color:var(--warn)"':""}>Yellows <b>${t}</b></span>`; };
+const p90 = (v, min) => min>0 ? v/min*90 : null;
+const segBtn = () => `<div class="seg sm" role="group" aria-label="Show"><button type="button" data-act="tot" aria-pressed="${!per90}">Total</button><button type="button" data-act="p90" aria-pressed="${per90}">Per 90</button></div>`;
+const skel = h => `<span class="skel" style="--h:${h}px"></span>`;
+
+/* --------------------------------- search -------------------------------- */
+let INDEX = [];
+function search(q){
+  q = fold(q.trim()); if(!q) return [];
+  const words = q.split(/\s+/);
+  return INDEX.filter(x => words.every(w => x.k.includes(w)))
+    .map(x => { const n = fold(x.p.n); return {p:x.p, s:(n.startsWith(q)?0:n.includes(q)?1:2)}; })
+    .sort((a,b) => a.s-b.s || b.p.own-a.p.own).slice(0,8).map(x=>x.p);
+}
+function showResults(){
+  const q = $("#q").value; hits = search(q).filter(p => mode==="a" || p !== A);
+  const ul = $("#res");
+  if(!q.trim()){ ul.hidden = true; $("#q").setAttribute("aria-expanded","false"); $("#q").removeAttribute("aria-activedescendant"); return; }
+  ul.innerHTML = hits.length ? hits.map((p,i)=>`<li role="option" id="o${i}" data-i="${p.i}" aria-selected="${i===sel}">
+      <span class="pos">${POS[p.p]}</span><span class="rn">${esc(p.n)}</span>
+      <span class="rm"><span>${T[p.t].s}</span><span>£<b>${(p.c/10).toFixed(1)}</b>m</span><span class="own">${p.own}%</span></span></li>`).join("")
+    : '<li class="none">No player matches that.</li>';
+  ul.hidden = false; $("#q").setAttribute("aria-expanded","true");
+  if(sel>=0 && hits.length) $("#q").setAttribute("aria-activedescendant","o"+sel); else $("#q").removeAttribute("aria-activedescendant");
+}
+function pick(p){
+  if(mode==="a"){ A = p; B = keepB && keepB!==p ? keepB : (keepB ? null : B); keepB = null; if(B===p) B=null; } else { B = p; }
+  mode = "a"; $("#q").value = ""; sel = -1; showResults(); setSearchMode();
+  show(); $("#view").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function setSearchMode(){
+  const cmp = mode==="b";
+  $("#qlab").textContent = cmp ? `Compare ${A.n} with…` : (A ? "Search another player" : "Find a player");
+  $("#q").placeholder = cmp ? "Search the player to compare with" : "Search by name or team";
+  $("#cancelCmp").hidden = !cmp;
+  $("#searchCard").style.boxShadow = cmp ? "inset 0 0 0 2px "+KB : "";
+  const pool = P.players.filter(p => p!==A && p!==B && (mode==="a" || !A || p.p===A.p)).sort((a,b)=>b.own-a.own).slice(0,6);
+  $("#pop").innerHTML = `<span class="lab">${mode==="b" ? "Most owned "+POS[A.p]+"s" : "Most owned"}</span>` +
+    pool.map(p=>`<button class="chip" type="button" data-i="${p.i}">${esc(p.n)}</button>`).join("");
+}
+
+/* ---------------------------------- view --------------------------------- */
+function head(p, k, slot){
+  const news = p.st!=="a" ? (p.news || "Flagged by FPL.") : "";
+  return `<div class="ph" style="--k:${k}">${slot?'<span class="sw"></span>':""}
+    <div class="top">${shirtImg(p)}<div><div class="nm">${esc(p.n)}</div><div class="fn">${esc(T[p.t].n)}</div></div></div>
+    <div class="meta"><span>${POS[p.p]}</span><span>£<b>${(p.c/10).toFixed(1)}</b>m</span><span><b>${p.own}</b>% owned</span>${yel(p)}</div>
+    ${news?`<div class="news">${esc(news)}</div>`:""}
+    ${slot?`<div class="acts"><button class="btn sm" type="button" data-act="${slot==="a"?"chgA":"chgB"}">Change</button>${slot==="b"?'<button class="btn sm" type="button" data-act="rmB">Remove</button>':""}</div>`:""}
+  </div>`;
+}
+function tiles(p){
+  const t = totals(p), cs = p.p<=2;
+  const tl = (k,v,s="") => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:""}</div>`;
+  if(per90){
+    const r = v => { const x = p90(v, t.min); return x==null ? "–" : f2(x); };
+    return `<div class="tiles">
+      ${tl("Minutes",t.min, t.app+" apps · rates use these")}
+      ${tl("Points /90",r(t.pts))}
+      ${tl("Goals /90",r(t.g))}${tl("xG /90",r(t.xg))}
+      ${tl("Assists /90",r(t.a))}${tl("xA /90",r(t.xa))}
+      ${cs?tl("Clean sheets /90",r(t.cs)):""}
+      ${tl("Bonus /90",r(t.bonus))}
+    </div>${t.min>0 && t.min<270?`<p class="lowmin">Only ${t.min} minutes played, so these rates can swing a lot.</p>`:""}`;
+  }
+  return `<div class="tiles">
+    ${tl("Points",t.pts, t.app?f1(t.pts/t.app)+" per app":"")}
+    ${tl("Minutes",t.min, t.app+" apps")}
+    ${tl("Goals",t.g)}${tl("xG",f2(t.xg))}
+    ${tl("Assists",t.a)}${tl("xA",f2(t.xa))}
+    ${cs?tl("Clean sheets",t.cs):""}
+    ${tl("Bonus",t.bonus)}
+  </div>`;
+}
+function nextFive(p){
+  return `<div class="nx">${nextList(p).map(([g,fl,xp])=>{ const b = xpBand(xp);
+    return `<div class="g${b==null?"":" b"+b}"><div class="gw">GW${g}</div>
+      <div class="op">${fl.length?fl.map(([o,h])=>`${T[o].s}<small> ${h?"H":"A"}</small>`).join(" + "):"Blank"}</div><div class="xv">${xp==null?"–":f1(xp)}</div></div>`; }).join("")}</div>`;
+}
+const xKey = `<div class="xkey"><span><i class="b0"></i>under 2</span><span><i class="b1"></i>2–2.9</span><span><i class="b2"></i>3–3.9</span><span><i class="b3"></i>4–5.4</span><span><i class="b4"></i>5.5+</span></div>`;
+
+// Points by gameweek. Bars start at zero; a game with 0 minutes is a dashed stub,
+// a game still being played is hatched, one not started is "–". One scale for both.
+function chartW(){ const v = $("#main"); return Math.round(Math.max(300, Math.min(1200, (v?v.clientWidth:760) - (innerWidth<=700?28:34)))); }
+let lastW = 0;
+addEventListener("resize", ()=>{ clearTimeout(window.__rz); window.__rz = setTimeout(()=>{ if(Math.abs(chartW()-lastW)>20 && A) show(); }, 150); });
+function chart(players){
+  const two = players.length===2, W = chartW(), H = W<500?200:240, L = 30, R = 8, Tp = 18, Bt = 26;
+  const rowsOf = p => histOf(p).rows;
+  const vals = players.flatMap(p=>rowsOf(p).filter(r=>r[1]).map(r=>r[8]));
+  let max = Math.max(4, ...vals); const lo = Math.min(0, ...vals);
+  const step = max>12?4:2; max = Math.ceil(max/step)*step;
+  let min = Math.floor(lo/step)*step; if(lo<0 && lo-min < step/2) min -= step;
+  const y = v => Tp + (max - v) / (max - min) * (H - Tp - Bt);
+  const n = GWS.length, slot = (W - L - R) / n, bw = two ? Math.min(16, slot*0.36) : Math.min(28, slot*0.6);
+  lastW = W;
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Points by gameweek${two?" for "+players.map(p=>esc(p.n)).join(" and "):""}">
+    <defs>${[KA,KB].map((c,j)=>`<pattern id="hatch${j}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="${c}" fill-opacity=".18"/><line x1="0" y1="0" x2="0" y2="5" stroke="${c}" stroke-width="2"/></pattern>`).join("")}</defs>`;
+  for(let v=min; v<=max; v+=step){ s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?"#B9A3BE":"#4B1A52"}" stroke-width="${v===0?1.2:1}"/>
+    <text class="ax" x="${L-6}" y="${y(v)+3.5}" text-anchor="end">${v}</text>`; }
+  const tick = n > 20 && W < 500;    // a phone late in the season: label every other week
+  GWS.forEach((g,i)=>{
+    const cx = L + slot*i + slot/2;
+    if(!tick || i%2===0 || i===n-1) s += `<text class="ax" x="${cx}" y="${H-8}" text-anchor="middle">${g}</text>`;
+    players.forEach((p,j)=>{
+      const r = rowsOf(p).find(r=>r[0]===g), k = j ? KB : KA;
+      const x = two ? cx + (j ? 1 : -1 - bw) : cx - bw/2;
+      if(!r || !r[1]) return;
+      if(r[1].every(f=>f[4]===0) || (r[2]===0 && r[1].some(f=>f[4]===1))){ s += `<text class="ax" x="${x+bw/2}" y="${y(0)-4}" text-anchor="middle">–</text>`; return; }
+      if(r[2]===0){ s += `<rect x="${x+.5}" y="${y(0)-6}" width="${bw-1}" height="6" fill="none" stroke="#B9A3BE" stroke-dasharray="2 2"><title>GW${g}: did not play</title></rect>`; return; }
+      const v = r[8], h = Math.max(2.5, Math.abs(y(v)-y(0))), top = v<0 ? y(0) : y(0)-h;
+      const live = r[1].some(f=>f[4]===1);
+      s += live ? `<rect x="${x+.75}" y="${top+.75}" width="${bw-1.5}" height="${Math.max(1,h-1.5)}" rx="2" fill="url(#hatch${j})" stroke="${k}" stroke-width="1.5"><title>GW${g} ${esc(p.n)}: ${v} pts so far, ${r[2]} min (live)</title></rect>`
+                : `<rect x="${x}" y="${top}" width="${bw}" height="${h}" rx="2" fill="${k}"><title>GW${g} ${esc(p.n)}: ${v} pts, ${r[2]} min</title></rect>`;
+      if(!two && !tick) s += `<text class="vl" x="${x+bw/2}" y="${v<0? y(v)+11 : y(v)-4}" text-anchor="middle">${v}</text>`;
+    });
+  });
+  s += `<text class="ax" x="${L}" y="10">pts</text></svg>`;
+  const last = p => rowsOf(p)[rowsOf(p).length-1] || [0,null];
+  const pend = players.some(p=>last(p)[1] && last(p)[1].some(f=>f[4]===0));
+  const live = players.some(p=>last(p)[1] && last(p)[1].some(f=>f[4]===1) && last(p)[2]>0);
+  const nig = players.some(p=>rowsOf(p).some(r=>r[1]===0));
+  return `<div class="chart">${s}</div><div class="legend">
+    ${two ? players.map((p,j)=>`<span><i style="background:${j?KB:KA}"></i>${esc(p.n)}</span>`).join("") : ""}
+    <span><i class="dnp"></i>Didn’t play (0 min)</span>
+    ${live?`<span><i style="background:repeating-linear-gradient(45deg,#B9A3BE 0 2px,transparent 2px 4px);outline:1px solid #B9A3BE"></i>Live: points so far</span>`:""}
+    ${pend?`<span>“–” not played yet</span>`:""}
+    ${nig?`<span>Gap = not in FPL yet</span>`:""}
+  </div>`;
+}
+
+function resCell(fl){
+  return fl.map(([o,h,ts,os,st])=>{
+    if(st===0 || ts==null) return '<span class="res-d">Not played yet</span>';
+    const c = ts>os?"w":ts<os?"l":"d";
+    return `<span class="res-${c}">${"WLD"["wld".indexOf(c)]} ${ts}–${os}</span>${st===1?'<span class="tag">LIVE</span>':""}`;
+  }).join("<br>");
+}
+function histOne(p){
+  const rows = [...histOf(p).rows].reverse().map(r=>{
+    if(!r[1]) return `<tr class="dnp"><td class="l">${r[0]}</td><td class="l" colspan="9">${r[1]===0?"Not in FPL yet":"No fixture"}</td></tr>`;
+    if(r[1].every(f=>f[4]===0)) return `<tr class="dnp"><td class="l">${r[0]}</td><td class="l">${oppChips(r[1])}</td><td class="l" colspan="8">Not played yet</td></tr>`;
+    return `<tr class="${r[2]===0?"dnp":""}"><td class="l">${r[0]}</td><td class="l">${oppChips(r[1])}</td><td class="l">${resCell(r[1])}</td>
+      <td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${f2(r[5])}</td><td>${f2(r[6])}</td><td>${r[7]}</td><td class="pts">${r[8]}</td></tr>`;
+  }).join("");
+  return `<div class="tw"><table class="hist"><thead><tr><th class="l">GW</th><th class="l">Opp</th><th class="l">Result</th>
+    <th>Min</th><th>G</th><th>A</th><th>xG</th><th>xA</th><th>Bonus</th><th>Pts</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function histTwo(a,b){
+  const ptsOf = (p,g) => { const r = histOf(p).rows.find(r=>r[0]===g); return r && r[1] && !r[1].every(f=>f[4]===0) ? r[8] : null; };
+  const cell = (p,g,k,other) => { const r = histOf(p).rows.find(r=>r[0]===g);
+    if(!r || !r[1]) return `<td class="l sep" colspan="3" style="color:var(--muted)">${r&&r[1]===0?"Not in FPL yet":"No fixture"}</td>`;
+    if(r[1].every(f=>f[4]===0)) return `<td class="l sep">${oppChips(r[1])}</td><td colspan="2" style="color:var(--muted)">Not played</td>`;
+    const o = ptsOf(other,g), cls = r[2]===0 ? "off" : (o!=null && r[8]>o ? "top" : "");
+    return `<td class="l sep">${oppChips(r[1])}${r[1].some(f=>f[4]===1)?'<span class="tag">LIVE</span>':""}</td><td ${r[2]===0?'style="color:var(--muted)"':""}>${r[2]}</td><td class="pts"><span class="pp ${cls}" style="--k:${k}">${r[8]}</span></td>`; };
+  const rows = [...GWS].reverse().map(g=>`<tr><td class="l">${g}</td>${cell(a,g,KA,b)}${cell(b,g,KB,a)}</tr>`).join("");
+  return `<div class="tw"><table class="hist"><thead>
+    <tr><th></th><th colspan="3" class="grp sep" style="--k:${KA}">${esc(a.n)}</th><th colspan="3" class="grp sep" style="--k:${KB}">${esc(b.n)}</th></tr>
+    <tr><th class="l">GW</th><th class="l sep">Opp</th><th>Min</th><th>Pts</th><th class="l sep">Opp</th><th>Min</th><th>Pts</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function cmpTable(a,b){
+  const ta = totals(a), tb = totals(b), cs = a.p<=2 || b.p<=2;
+  const row = (lab, va, vb, fmt=String, better=true, rate=false) => {
+    if(rate && per90){ va = p90(va, ta.min); vb = p90(vb, tb.min); fmt = v => v==null ? "–" : f2(v); lab += " /90";
+      va = va==null?null:Math.round(va*100)/100; vb = vb==null?null:Math.round(vb*100)/100; }
+    const wa = better && va!=null && (vb==null || va>vb), wb = better && vb!=null && (va==null || vb>va);
+    return `<tr><td>${lab}</td><td class="${wa?"win":""}">${fmt(va)}</td><td class="${wb?"win":""}">${fmt(vb)}</td></tr>`; };
+  return `<table class="cmp"><colgroup><col class="c1"><col><col></colgroup><thead><tr><th>Season</th>
+      <th style="--k:${KA}"><span class="dot"></span>${esc(a.n)}</th><th style="--k:${KB}"><span class="dot"></span>${esc(b.n)}</th></tr></thead><tbody>
+    ${row("Minutes", ta.min, tb.min)}
+    ${row("Points", ta.pts, tb.pts, String, true, true)}
+    ${row("Goals", ta.g, tb.g, String, true, true)}
+    ${row("xG", ta.xg, tb.xg, f2, true, true)}
+    ${row("Assists", ta.a, tb.a, String, true, true)}
+    ${row("xA", ta.xa, tb.xa, f2, true, true)}
+    ${cs?row("Clean sheets", ta.cs, tb.cs, String, true, true):""}
+    ${row("Bonus", ta.bonus, tb.bonus, String, true, true)}
+    ${row(`xP next 5 (GW${XG[0]}–${XG[XG.length-1]})`, Math.round(ta.xp5*10)/10, Math.round(tb.xp5*10)/10, f1)}
+    ${row("Price", a.c/10, b.c/10, v=>"£"+v.toFixed(1)+"m", false)}
+    ${row("Owned", a.own, b.own, v=>v+"%", false)}
+    ${yelText(a)!=null||yelText(b)!=null ? row("Yellow cards", a, b, p=>yelText(p)??"–", false) : ""}
+  </tbody></table>${lowMin(a,b,ta,tb)}`;
+}
+// a rate is not a ranking: say so when one player's per-90 rests on far fewer minutes
+function lowMin(a,b,ta,tb){
+  if(!per90) return "";
+  const [lo,hi,tl,th] = ta.min<=tb.min ? [a,b,ta,tb] : [b,a,tb,ta];
+  if(th.min===0 || tl.min >= 0.75*th.min) return "";
+  if(tl.min===0) return `<p class="lowmin">${esc(lo.n)} hasn't played a minute yet, so he has no per-90 figures.</p>`;
+  return `<p class="lowmin">${esc(lo.n)} has played ${tl.min} minutes to ${esc(hi.n)}'s ${th.min}, so his per-90 figures rest on less time.</p>`;
+}
+
+const histFail = `<div class="failbox"><b>His game-by-game record could not be loaded.</b>This is usually a brief network problem. Try again in a minute.<br><button type="button" class="btn" data-act="retry">Try again</button></div>`;
+function show(){
+  render(); sync();
+  for(const p of [A,B]) if(p && !HIST.has(p.i)) loadHist(p).then(render);
+}
+function render(){
+  const v = $("#view");
+  if(!A){ v.innerHTML = ""; return; }
+  const ready = [A,B].filter(Boolean).every(p => histOf(p)?.rows);
+  const failed = [A,B].filter(Boolean).some(p => histOf(p)?.fail);
+  const wait = failed ? histFail : skel(120);
+  if(!B){
+    const t = totals(A);
+    v.innerHTML = `
+    <section class="card">${head(A, KA)}
+      <button class="btn pri cmpbtn" type="button" data-act="cmp">⇄ Compare with another player</button></section>
+    <section class="card"><div class="sh"><h2>Season so far</h2>${segBtn()}</div>${ready?tiles(A):wait}</section>
+    <section class="card"><div class="sh"><h2>Expected points, next 5</h2><span class="note">Total <b class="mono">${f1(t.xp5)}</b></span></div>${nextFive(A)}${xKey}</section>
+    <section class="card"><div class="sh"><h2>Points by gameweek</h2></div>${ready?chart([A]):failed?"":skel(200)}</section>
+    <section class="card"><div class="sh"><h2>Gameweek history</h2><span class="note">Latest first · opponent coloured by fixture difficulty</span></div>${ready?histOne(A):failed?"":skel(300)}</section>`;
+  } else {
+    const ta = totals(A), tb = totals(B);
+    v.innerHTML = `
+    <section class="card"><div class="heads two">${head(A, KA, "a")}${head(B, KB, "b")}</div>
+      ${A.p!==B.p?`<p class="lowmin">Different positions (${POS[A.p]} v ${POS[B.p]}): points are scored differently.</p>`:""}</section>
+    <section class="card"><div class="sh"><h2>Season so far</h2>${segBtn()}</div>${ready?cmpTable(A,B)+'<p class="note" style="margin:8px 0 0;font-size:12px;color:var(--muted)">▲ = higher</p>':wait}</section>
+    <section class="card"><div class="sh"><h2>Expected points, next 5</h2></div>
+      <div class="sh" style="margin-bottom:6px"><span class="note" style="color:${KA}">${esc(A.n)} · total <b class="mono">${f1(ta.xp5)}</b></span></div>${nextFive(A)}
+      <div class="sh" style="margin:12px 0 6px"><span class="note" style="color:${KB}">${esc(B.n)} · total <b class="mono">${f1(tb.xp5)}</b></span></div>${nextFive(B)}${xKey}</section>
+    <section class="card"><div class="sh"><h2>Points by gameweek</h2></div>${ready?chart([A,B]):failed?"":skel(200)}</section>
+    <section class="card"><div class="sh"><h2>Gameweek history</h2><span class="note">Latest first · filled = more points that week</span></div>${ready?histTwo(A,B):failed?"":skel(300)}</section>`;
+  }
+}
+
+/* --------------------------------- events -------------------------------- */
+$("#q").addEventListener("input", ()=>{ sel=-1; showResults(); });
+$("#q").addEventListener("keydown", e=>{
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); if(!hits.length) return;
+    sel = (sel + (e.key==="ArrowDown"?1:-1) + hits.length) % hits.length; showResults(); $("#o"+sel)?.scrollIntoView({block:"nearest"}); }
+  else if(e.key==="Enter"){ const p = hits[sel<0?0:sel]; if(p) pick(p); }
+  else if(e.key==="Escape"){ $("#q").value=""; showResults(); }
+});
+$("#res").addEventListener("mousedown", e=>{ const li=e.target.closest("li[data-i]"); if(li){ e.preventDefault(); pick(BYID.get(+li.dataset.i)); }});
+$("#pop").addEventListener("click", e=>{ const b=e.target.closest("[data-i]"); if(b) pick(BYID.get(+b.dataset.i)); });
+$("#q").addEventListener("blur", ()=>setTimeout(()=>{ $("#res").hidden=true; },120));
+$("#q").addEventListener("focus", showResults);
+$("#cancelCmp").addEventListener("click", ()=>{ mode="a"; keepB=null; setSearchMode(); });
+$("#view").addEventListener("click", e=>{
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const a = b.dataset.act;
+  if(a==="tot" || a==="p90"){ per90 = a==="p90"; render(); return; }
+  if(a==="retry"){ LIVE = null; for(const p of [A,B]) if(p && histOf(p)?.fail) HIST.delete(p.i); show(); return; }
+  if(a==="rmB"){ B=null; mode="a"; keepB=null; show(); setSearchMode(); return; }
+  if(a==="cmp" || a==="chgB"){ mode="b"; keepB=null; }
+  if(a==="chgA"){ mode="a"; keepB=B; }
+  setSearchMode(); $("#searchCard").scrollIntoView({behavior:"smooth",block:"start"}); $("#q").focus({preventScroll:true});
+});
+function sync(){ try{ const u = new URL(location.href); u.search=""; if(A) u.searchParams.set("p",A.i); if(B) u.searchParams.set("vs",B.i); history.replaceState(null,"",u); }catch(e){} }
+
+/* ---------------------------------- boot --------------------------------- */
+Promise.all([getJSON("data.json"), getJSON("players.json"), getJSON("market.json",{optional:true})])
+.then(([d,pl,mk])=>{
+  D=d; P=pl; BYID=new Map(pl.players.map(p=>[p.i,p]));
+  M=fromData(d,{market:marketByTeamId(mk&&mk.gw, d.teams)});
+  CUR = Math.max(1, M.nextGw-1);
+  GWS = Array.from({length:CUR},(_,i)=>i+1);
+  XG = (pl.minutes?.gws || []).slice(0,5);
+  for(const [id,t] of Object.entries(d.teams)) T[id] = {n:t.name, s:t.short.toUpperCase()};
+  INDEX = pl.players.filter(p=>T[p.t]).map(p => ({p, k: fold(p.n+" "+T[p.t].n+" "+T[p.t].s+" "+(ALIAS[T[p.t].n]||""))}));
+  stamp([d.season, `next GW${M.nextGw}`], pl.generated||d.generated);
+  let q; try{ q = new URLSearchParams(location.search); }catch(e){ q = new URLSearchParams(); }
+  A = BYID.get(+q.get("p")) || null;
+  B = A && BYID.get(+q.get("vs")) || null; if(B===A) B=null;
+  $("#q").disabled = false;
+  setSearchMode(); show();
+  if(!A) $("#q").focus({preventScroll:true});
+}).catch(err=>{
+  $("#pop").innerHTML = "";
+  $("#view").innerHTML = `<section class="card">${failHtml("The player data could not be loaded.")}</section>`;
+  $("#stamp").textContent = "Could not load the data";
+  console.error(err);
+});
+</script>
+<script>
+/* If the module fails to arrive (a cached page from before a deploy, say) the
+   page would sit on placeholders for ever. This catches exactly that. */
+addEventListener("error",function(e){
+  if(!e.target||e.target.id!=="app") return;
+  var s=document.querySelector("#stamp"); if(s) s.textContent="Could not load";
+  var box=document.querySelector("#view"); if(!box) return;
+  box.innerHTML='<section class="card"><div class="failbox"><b>The page could not finish loading.</b> Refresh it; if this keeps happening, the site is probably part-way through an update.</div></section>';
+},true);
+</script>
+
+<footer class="site-legal">
+  <nav class="fl" aria-label="More">
+    <a href="/methodology">Methodology</a>
+    <a href="/privacy">Privacy</a>
+    <a href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support the site</a>
+    <a href="https://www.tiktok.com/@fantasydbapp" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://x.com/FDBApp" target="_blank" rel="noopener">X</a>
+    <a href="https://www.youtube.com/@FDBApp" target="_blank" rel="noopener">YouTube</a>
+  </nav>
+  <p>Fantasy DataBase is an independent fan site, not affiliated with or endorsed by the Premier League or
+    Fantasy Premier League. Projections are estimates, not advice. Data from the Fantasy Premier League API,
+    <a href="https://understat.com/" rel="noopener">Understat</a>, <a href="https://elevenify.com/" rel="noopener">Elevenify</a>
+    (with thanks) and bookmakers&rsquo; odds.</p>
+</footer>
+</body>
+</html>

@@ -229,7 +229,7 @@
     <nav class="nav" aria-label="Main">
       <a href="/">Fixtures</a>
       <a href="/players" aria-current="page">Players</a>
-      <a href="/compare">Compare</a>
+      <a href="/search">Search</a>
       <a href="/planner">Planner</a>
       <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support</a>
     </nav>
@@ -290,7 +290,7 @@
     <span>FPL&rsquo;s chance he plays the next match.</span>
     <span class="flag out" aria-hidden="true">OUT</span>
     <span>Injured, suspended or unavailable.</span>
-    <span class="hint">Select a player&rsquo;s name for the news, and to compare him, plan with him or watch him.</span>
+    <span class="hint">Select a player&rsquo;s name for the news, and to view his stats, plan with him or watch him.</span>
   </p>
 
   <p class="note" id="note">&nbsp;</p>
@@ -584,7 +584,7 @@ function render(){
     const star = WATCH.has(p.i) ? `<span class="star" role="img" title="On your watchlist" aria-label="On your watchlist">&#9733;</span>` : "";
     return `<tr>
       <td class="lft"><span class="who"><span class="rk">${i+1}</span>${headshot(p,t.short,26)}`
-      + `<span class="wt"><button type="button" class="wn" data-pl="${p.i}" title="${esc(p.n)} · ${esc(t.name)}: compare, plan or watch">${esc(p.n)}</button>`
+      + `<span class="wt"><button type="button" class="wn" data-pl="${p.i}" title="${esc(p.n)} · ${esc(t.name)}: view, plan or watch">${esc(p.n)}</button>`
       + `<span class="wc">${esc(t.short)} · ${SHORTPOS[p.p]}${star}${flag}</span></span></span></td>
       ${cols.map(c=>`<td class="${[c.cls||"", c.id===SORT.id?"lead":""].join(" ").trim()}">${cell(p,c)}</td>`).join("")}
     </tr>`;}).join("");
@@ -692,7 +692,7 @@ function openPop(btn,id){
     : p.st==="a" ? "" : "Injured, suspended or otherwise out. He scores nothing until this clears.";
   $("#popWhy").hidden = p.st==="a";
   const on=WATCH.has(p.i);
-  $("#popAct").innerHTML=`<a class="btn sm pri" href="/compare?p=${p.i}">Compare</a>`
+  $("#popAct").innerHTML=`<a class="btn sm pri" href="/search?p=${p.i}">View player</a>`
     + `<a class="btn sm" href="/planner?find=${p.i}">Open in Planner</a>`
     + `<button type="button" class="btn sm" data-watch="${p.i}" aria-pressed="${on}">${on?"Remove from watchlist":"Add to watchlist"}</button>`;
   pop.hidden=false; popFrom=btn;

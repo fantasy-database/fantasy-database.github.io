@@ -403,7 +403,7 @@
     <nav class="nav" aria-label="Main">
       <a href="/">Fixtures</a>
       <a href="/players">Players</a>
-      <a href="/compare">Compare</a>
+      <a href="/search">Search</a>
       <a href="/planner" aria-current="page">Planner</a>
       <a class="coffee" href="https://buymeacoffee.com/fpldatabase" target="_blank" rel="noopener">Support</a>
     </nav>
@@ -1508,7 +1508,7 @@ function renderSelbar(){
     + `<button type="button" data-act="cap"${isCap?" disabled":""}>${isCap?"Captain":"Make captain"}</button>`
     + `<button type="button" data-act="vice"${isVice?" disabled":""}>${isVice?"Vice-captain":"Make vice"}</button>`
     + `<button type="button" data-act="sub">Substitute</button>`
-    + `<a class="lnk" href="/compare?p=${p.i}">Compare</a>`
+    + `<a class="lnk" href="/search?p=${p.i}">View player</a>`
     + `<button type="button" class="x" data-act="cancel" aria-label="Close">&times;</button>`;
 }
 
