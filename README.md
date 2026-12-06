@@ -14,7 +14,7 @@ An expected-goals fixture ticker and player database for Fantasy Premier League.
   floor so short cameos cannot fake a good rate.
 - **Yellow card counter** — each player's yellows against the count that brings his
   next ban (5 before his club's 19th league game, 10 before its 32nd, 15 at any
-  point), on the player database and the compare page.
+  point), on the player database and the search page.
 
 ## How it stays current
 
@@ -37,7 +37,8 @@ without odds.
 | --- | --- |
 | `index.html` | Fixture ticker |
 | `players.html` | Player database |
-| `compare.html` | Player comparison |
+| `search.html` | Player search: game-by-game history, per-90, next-5 xP, compare two players |
+| `compare.html` | Redirect: old /compare links go to /search |
 | `planner.html` / `planner.js` | Squad and transfer planner / its rules engine |
 | `methodology.html` | How the model works (linked from every page's footer) |
 | `privacy.html` | Privacy notice (linked from every page's footer) |
