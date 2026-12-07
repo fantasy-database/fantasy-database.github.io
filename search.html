@@ -309,14 +309,14 @@ async function loadHist(p){
         const ts = x.was_home ? x.team_h_score : x.team_a_score, os = x.was_home ? x.team_a_score : x.team_h_score;
         // Unknown status: a scored game this round may still be going, so it is never shown as final.
         const s = st ? (st[x.fixture] ?? (ts==null ? 0 : 2)) : (ts==null ? 0 : x.round===CUR ? 1 : 2);
-        const row = by.get(x.round) || [x.round, [], 0,0,0,0,0,0,0,0,0,0,0];
+        const row = by.get(x.round) || [x.round, [], 0,0,0,0,0,0,0,0,0,0,0,0];
         row[1].push([x.opponent_team, x.was_home?1:0, ts, os, s, bandFor(x.round, x.opponent_team, x.was_home)]);
         row[2]+=x.minutes; row[3]+=x.goals_scored; row[4]+=x.assists;
         row[5]+=parseFloat(x.expected_goals)||0; row[6]+=parseFloat(x.expected_assists)||0;
         row[7]+=x.bonus; row[8]+=x.total_points; row[9]+=x.clean_sheets;
         // DefCon is a threshold per match, so a double gameweek is counted fixture by fixture.
         const dc = x.defensive_contribution||0, thr = DEFCON[p.p];
-        row[10]+=dc; row[11]+=x.saves||0; if(thr && dc>=thr) row[12]++;
+        row[10]+=dc; row[11]+=x.saves||0; if(thr && dc>=thr) row[12]++; if(x.minutes>0) row[13]++;
         by.set(x.round, row);
       }
       // 0 = his club played but he has no FPL record for it (not in the game yet); null = no fixture.
@@ -332,10 +332,10 @@ const histOf = p => { const h = HIST.get(p.i); return h && !(h instanceof Promis
 
 /* -------------------------------- helpers -------------------------------- */
 function totals(p){
-  const h = histOf(p), t = {pts:0,min:0,g:0,a:0,xg:0,xa:0,cs:0,app:0,bonus:0,dc:0,sv:0,dch:0};
+  const h = histOf(p), t = {pts:0,min:0,g:0,a:0,xg:0,xa:0,cs:0,app:0,bonus:0,dc:0,sv:0,dch:0,dcg:0};
   if(h && h.rows) for(const r of h.rows){ if(!r[1]) continue;
     t.min+=r[2]; t.g+=r[3]; t.a+=r[4]; t.xg+=r[5]; t.xa+=r[6]; t.bonus+=r[7]; t.pts+=r[8]; t.cs+=r[9];
-    t.dc+=r[10]||0; t.sv+=r[11]||0; t.dch+=r[12]||0; if(r[2]>0) t.app++; }
+    t.dc+=r[10]||0; t.sv+=r[11]||0; t.dch+=r[12]||0; t.dcg+=r[13]||0; if(r[2]>0) t.app++; }
   t.xg=Math.round(t.xg*100)/100; t.xa=Math.round(t.xa*100)/100; t.xgi=Math.round((t.xg+t.xa)*100)/100;
   t.xp5 = nextList(p).reduce((s,x)=>s+(x[2]||0),0);
   return t;
@@ -411,7 +411,8 @@ function head(p, k, slot){
 function tiles(p){
   const t = totals(p), w = SHOW(p);
   const tl = (k,v,s="") => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:""}</div>`;
-  const dcSub = `${t.dch} ${t.dch===1?"game":"games"} at ${DEFCON[p.p]}+`;
+  // hit rate: matches he reached the DefCon threshold out of matches he played, as on the Players page
+  const dcSub = t.dcg ? `Hit rate ${t.dch}/${t.dcg} (${Math.round(t.dch/t.dcg*100)}%) at ${DEFCON[p.p]}+` : "";
   if(per90){
     const r = v => { const x = p90(v, t.min); return x==null ? "–" : f2(x); };
     return `<div class="tiles">
@@ -419,7 +420,7 @@ function tiles(p){
       ${tl("Points /90",r(t.pts))}
       ${w.att?tl("Goals /90",r(t.g))+tl("Assists /90",r(t.a))
         +tl("xG /90",r(t.xg))+tl("xA /90",r(t.xa))+tl("xGI /90",r(t.xgi)):""}
-      ${w.dc?tl("DefCon /90",r(t.dc)):""}
+      ${w.dc?tl("DefCon /90",r(t.dc),dcSub):""}
       ${w.sv?tl("Saves /90",r(t.sv)):""}
       ${w.cs?tl("Clean sheets /90",r(t.cs)):""}
       ${tl("Bonus /90",r(t.bonus))}
