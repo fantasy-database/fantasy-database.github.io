@@ -258,8 +258,12 @@ const SHIRTS = "https://fantasy.premierleague.com/dist/img/shirts/standard/";
 const POS = {1:"GK",2:"DEF",3:"MID",4:"FWD"};
 // Defensive contributions needed in one match for FPL's 2 DefCon points (as in points.py).
 const DEFCON = {2:10, 3:12, 4:12};
-// Which season stats suit which position. FPL does not split full-backs from centre-backs.
-const SHOW = p => ({att: p.p>=2, dc: p.p===2||p.p===3, cs: p.p<=2, sv: p.p===1});
+// FPL lists every defender as DEF; defroles.json says which are centre-backs (keyed by pc).
+// A defender it does not list counts as a full-back, so he keeps the attacking stats.
+let ROLE = new Map();
+const defRole = p => p.p!==2 ? null : ROLE.get(+p.pc) || "FB";
+// Which season stats suit which position: centre-backs get no attacking ones.
+const SHOW = p => ({att: p.p>=3 || defRole(p)==="FB", dc: p.p===2||p.p===3, cs: p.p<=2, sv: p.p===1});
 const KA = "#00FF87", KB = "#04F5FF";
 const ALIAS = {"Spurs":"Tottenham Hotspur","Nott'm Forest":"Nottingham","Man City":"Manchester City","Man Utd":"Manchester United","Wolves":"Wolverhampton"};
 const fold = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ø/g,"o").replace(/ß/g,"ss")
@@ -399,7 +403,7 @@ function head(p, k, slot){
   const news = p.st!=="a" ? (p.news || "Flagged by FPL.") : "";
   return `<div class="ph" style="--k:${k}">${slot?'<span class="sw"></span>':""}
     <div class="top">${faceImg(p)}<div><div class="nm">${esc(p.n)}</div><div class="fn">${esc(T[p.t].n)}</div></div></div>
-    <div class="meta"><span>${POS[p.p]}</span><span>£<b>${(p.c/10).toFixed(1)}</b>m</span><span><b>${p.own}</b>% owned</span>${yel(p)}</div>
+    <div class="meta"><span>${POS[p.p]}${p.p===2?" · "+defRole(p):""}</span><span>£<b>${(p.c/10).toFixed(1)}</b>m</span><span><b>${p.own}</b>% owned</span>${yel(p)}</div>
     ${news?`<div class="news">${esc(news)}</div>`:""}
     ${slot?`<div class="acts"><button class="btn sm" type="button" data-act="${slot==="a"?"chgA":"chgB"}">Change</button>${slot==="b"?'<button class="btn sm" type="button" data-act="rmB">Remove</button>':""}</div>`:""}
   </div>`;
@@ -611,8 +615,9 @@ $("#view").addEventListener("click", e=>{
 function sync(){ try{ const u = new URL(location.href); u.search=""; if(A) u.searchParams.set("p",A.i); if(B) u.searchParams.set("vs",B.i); history.replaceState(null,"",u); }catch(e){} }
 
 /* ---------------------------------- boot --------------------------------- */
-Promise.all([getJSON("data.json"), getJSON("players.json"), getJSON("market.json",{optional:true})])
-.then(([d,pl,mk])=>{
+Promise.all([getJSON("data.json"), getJSON("players.json"), getJSON("market.json",{optional:true}), getJSON("defroles.json",{optional:true})])
+.then(([d,pl,mk,dr])=>{
+  if(dr && dr.players) ROLE = new Map(dr.players.map(r=>[r[0], r[1]]));
   D=d; P=pl; BYID=new Map(pl.players.map(p=>[p.i,p]));
   M=fromData(d,{market:marketByTeamId(mk&&mk.gw, d.teams)});
   CUR = Math.max(1, M.nextGw-1);
