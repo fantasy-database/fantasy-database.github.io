@@ -304,8 +304,8 @@
       <div class="seg sm" id="presets" role="group" aria-label="Quick windows">
         <button data-next="1">Next GW</button>
         <button data-next="3">Next 3</button>
-        <button data-next="6">Next 6</button>
-        <button data-next="9">Next 9</button>
+        <button data-next="5">Next 5</button>
+        <button data-next="7">Next 7</button>
       </div>
     </div>
     <div class="ribwrap">
@@ -585,7 +585,7 @@ function syncUrl(){
   for(const k of ["kAtk","kDef","kp","home","kMarket","kEleven"]) if(Q.has(k)) q.set(k,Q.get(k));
   if(SIDE!=="atk") q.set("view",SIDE);
   if(SORT!=="best") q.set("sort",SORT);
-  if(WIN.from!==NEXT_GW || WIN.to!==Math.min(38,NEXT_GW+5)){ q.set("from",WIN.from); q.set("to",WIN.to); }
+  if(WIN.from!==NEXT_GW || WIN.to!==Math.min(38,NEXT_GW+4)){ q.set("from",WIN.from); q.set("to",WIN.to); }
   const s=q.toString();
   history.replaceState(null,"",location.pathname+(s?"?"+s:""));
   rememberWindow(WIN.from,WIN.to);
@@ -829,11 +829,11 @@ function applyData(d){
   // whichever is further ahead, the file or the deadline calendar.
   NEXT_GW=M.nextGw;
   // The window: from the address if it names one, else the one set on this
-  // visit (on either Fixtures or Compare), else the next six.
+  // visit (on either Fixtures or Compare), else the next five.
   const qf=parseInt(Q.get("from"),10), qt=parseInt(Q.get("to"),10), mem=recallWindow(NEXT_GW);
-  if(Number.isInteger(qf)) setWin(qf, Number.isInteger(qt) ? qt : qf+5);
+  if(Number.isInteger(qf)) setWin(qf, Number.isInteger(qt) ? qt : qf+4);
   else if(mem) setWin(mem.from,mem.to);
-  else setWin(NEXT_GW, NEXT_GW+5);
+  else setWin(NEXT_GW, NEXT_GW+4);
   RIB=ribbon({pick:$("#gwPick"), prev:$("#gwPrev"), next:$("#gwNext"), hint:$("#gwHint"),
     presets:[...document.querySelectorAll("#presets button")], deadlines:DEADLINES, first:NEXT_GW,
     change:(a,b)=>{ WIN.from=a; WIN.to=b; render(); }});
