@@ -63,7 +63,10 @@
   .kbsrc .dot{display:inline-block;width:5px;height:5px;border-radius:50%;
     background:var(--bar);vertical-align:middle;margin:0 1px 2px}
   .tscroll{overflow-x:auto}
-  table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px}
+  /* Size the ticker to the selected weeks so a short run never stretches the tiles. */
+  .tablecard{width:fit-content;min-width:600px;max-width:100%;margin-left:auto;margin-right:auto}
+  .tablecard .keybar{width:0;min-width:100%}
+  table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
   thead th{font-family:"Roboto Mono",ui-monospace,monospace;font-size:9.5px;font-weight:600;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 4px 8px 6px;
     border-bottom:1px solid var(--border);white-space:nowrap;background:var(--surface)}
@@ -181,7 +184,7 @@
     .views{gap:8px 14px}
   
     .tablecard{border-radius:10px}
-    table{min-width:0}
+    .tablecard{min-width:min(420px,calc(100% - 24px));max-width:calc(100% - 24px);margin-left:auto;margin-right:auto}
     thead th:first-child{display:none}
     tbody td.rank{display:none}
     thead th.rgt{display:none}
@@ -257,14 +260,29 @@
   .tscroll th:not(.lft):not(.rgt){text-align:center;padding-left:3px;padding-right:3px}
   .tscroll thead th b{font-size:12px}
   .tscroll td.pad:not(.score){width:205px}
+  /* Keep extra space in the team column when only a few weeks are selected. */
+  .tscroll.short th:not(.lft):not(.rgt){width:106px}
   .team em{font-size:13px}
   #rows td:not(.pad):not(.rank){padding:3px}
-  #rows .cell{padding:6px 6px 9px;align-items:center;border-radius:6px;min-height:48px}
+  #rows .cell{width:100px;min-width:0;margin:0 auto;padding:4px 5px 8px;align-items:center;border-radius:4px;min-height:44px}
+  #rows .cell + .cell{margin-top:3px}
+  #rows .cell.plain{min-height:36px}
+  #rows .cell .o small::before{content:"("}
+  #rows .cell .o small::after{content:")"}
+  #rows .cell.blank .o small::before,#rows .cell.blank .o small::after{content:none}
   #rows .cell .o{font:700 13px/1.1 Barlow,Arial,sans-serif}
   #rows .cell .o small{font:500 11px Barlow,Arial,sans-serif}
   #rows .cell .v{font-size:15px}
   #rows .cell.plain .o{font-size:15px}
   #rows .priced::after{width:5px;height:5px;top:5px;right:5px}
+  @media(min-width:701px) and (max-width:960px){
+    #rows .cell{width:clamp(64px,calc(20vw - 83px),100px)}
+    .tscroll td.pad:not(.score){width:182px;padding-left:6px;padding-right:6px}
+    .tscroll .score{width:104px}
+    .tscroll .team em{font-size:12px}
+    .tscroll th.rgt{letter-spacing:0;font-size:10px}
+    .tscroll thead th .nxt{display:none}
+  }
   @media(max-width:700px){
     .views{display:grid;grid-template-columns:1fr auto;gap:7px 8px;margin-top:12px}
     .views .ctl:first-child{margin-right:0}
@@ -305,7 +323,16 @@
     .tscroll .prov{margin-left:2px}
     .tscroll thead th .nxt{display:none}
     .tscroll thead th b{font-size:10px}
-    #rows .cell{min-width:50px;padding-left:3px;padding-right:3px}
+    #rows .cell{width:clamp(45px,calc(20vw - 29px),65px);padding:4px 2px 7px 4px;min-height:41px;gap:1px}
+    #rows .cell .o small::before,#rows .cell .o small::after{content:none}
+    #rows .cell .mb{left:6px;right:4px}
+    #rows .cell.blank .o small{display:block}
+    .tscroll th:not(.lft):not(.rgt){padding-left:1px;padding-right:1px}
+    .tscroll.short th:not(.lft):not(.rgt){width:clamp(55px,20vw,76px)}
+    .tscroll.short td.pad:not(.score),.tscroll.short th.lft:nth-child(2){width:auto;max-width:none}
+    .tscroll.single .team em{display:inline;margin-left:7px}
+    .tscroll.single .team b{display:none}
+    .tscroll.short #rows .cell{width:clamp(51px,calc(20vw - 4px),72px)}
     #rows .cell .o small{font-size:10px;margin-left:2px}
     #rows .cell.plain .o{font-size:13px}
     #rows .cell .v{font-size:14px}
@@ -548,6 +575,8 @@ function render(){
   if(grid.dataset.view!==view){
     grid.scrollTop=0; grid.scrollLeft=0;
     grid.dataset.view=view;
+    grid.classList.toggle("short",span<=3);
+    grid.classList.toggle("single",span===1);
   }
 
   // "GW3 – GW3, 1 gameweek" reads like a mistake; a single week says itself.
