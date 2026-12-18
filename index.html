@@ -221,6 +221,7 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
   /* Ticker layout */
+  main .seg button[aria-pressed="true"]{background:var(--ink)}
   .views{gap:10px 0;margin-top:16px}
   .views .ctl{gap:0}
   .views .seglabel{font-weight:600;margin-right:9px}
@@ -239,9 +240,6 @@
   .keybar .legend,.keybar .lg{gap:0}
   .keybar .lg i{margin-right:5px}
   .keybar .lg{margin-left:6px;margin-right:6px}
-  .lg.b0{color:#ff96ac}
-  #rows .b0{--bt:#ffb1c1}
-  #rows .b4{--bt:#78ffbd}
   .gwwin{padding:14px 18px 10px}
   .winhead{align-items:center}
   .readout{margin:0;gap:5px 14px}
@@ -254,29 +252,19 @@
   .legend .lg i{width:9px;height:9px}
   .tscroll{max-height:80vh;scroll-padding-top:56px}
   .tscroll:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-  .tscroll thead th{position:sticky;top:0;z-index:3;background:var(--surface-2);padding-top:8px;padding-bottom:8px;font-size:10.5px}
+  .tscroll thead th{position:sticky;top:0;z-index:3;padding-top:8px;padding-bottom:8px;font-size:10.5px}
   .tscroll thead th.lft{z-index:4}
   .tscroll th:not(.lft):not(.rgt){text-align:center;padding-left:3px;padding-right:3px}
-  .tscroll thead th.nx{color:var(--accent)}
   .tscroll thead th b{font-size:12px}
   .tscroll td.pad:not(.score){width:205px}
   .team em{font-size:13px}
   #rows td:not(.pad):not(.rank){padding:3px}
-  #rows .cell{padding:7px 6px;align-items:center;border-radius:6px;
-    min-height:48px;background:var(--fill,var(--cellbg))}
-  #rows .b0{--fill:#671738}
-  #rows .b1{--fill:#572b3d}
-  #rows .b2{--fill:#46354e}
-  #rows .b3{--fill:#234846}
-  #rows .b4{--fill:#075440}
-  #rows .cell::before{width:3px}
-  #rows .cell .mb{display:none}
+  #rows .cell{padding:6px 6px 9px;align-items:center;border-radius:6px;min-height:48px}
   #rows .cell .o{font:700 13px/1.1 Barlow,Arial,sans-serif}
-  #rows .cell .o small{font:500 11px Barlow,Arial,sans-serif;color:inherit;opacity:.86}
+  #rows .cell .o small{font:500 11px Barlow,Arial,sans-serif}
   #rows .cell .v{font-size:15px}
   #rows .cell.plain .o{font-size:15px}
   #rows .priced::after{width:5px;height:5px;top:5px;right:5px}
-  #rows tr:hover .cell{filter:brightness(1.16)}
   @media(max-width:700px){
     .views{display:grid;grid-template-columns:1fr auto;gap:7px 8px;margin-top:12px}
     .views .ctl:first-child{margin-right:0}
