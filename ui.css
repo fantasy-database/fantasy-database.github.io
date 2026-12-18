@@ -46,29 +46,40 @@ a.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--accent
   font-weight:700;padding:8px 12px;border-radius:7px;text-decoration:none}
 a.skip:focus{top:10px}
 
-.mast{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 26px;
-  padding-bottom:14px;border-bottom:3px solid var(--accent)}
-.brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit;width:max-content}
-.brand .mark{flex:none;height:clamp(34px,5.4vw,50px);width:auto;display:block}
-/* the wordmark: the site's name, styled as it always was; each page's own
-   heading (h1.sect) names the tool */
-.brand .word{font-weight:800;font-size:clamp(26px,4.4vw,40px);line-height:.98;letter-spacing:-.03em;margin:0}
+/* A common navigation row, followed by the title and data timestamp. */
+.mast{display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+  grid-template-areas:"brand nav social" "rule rule rule" "title stamp stamp";
+  gap:16px 24px}
+.mast > div{display:contents}
+.mast::after{content:"";grid-area:rule;height:1px;background:var(--border)}
+.brand{grid-area:brand;display:flex;align-items:center;text-decoration:none;color:inherit}
+.brand .mark{height:34px;width:auto;margin-right:9px}
+.brand .word{font-weight:800;font-size:28px;letter-spacing:-.035em;line-height:1;white-space:nowrap}
 .brand .word em{font-style:normal;color:var(--accent)}
-.brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
-.mast .sect{margin:6px 0 0;font-family:"Roboto Mono",ui-monospace,monospace;font-size:11px;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.5}
-.eyebrow{font-family:"Roboto Mono",ui-monospace,monospace;font-weight:600;font-size:10.5px;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;min-height:1.5em}
+.mast .sect{grid-area:title;margin:0;font:800 29px/1.15 Barlow,Arial,sans-serif;letter-spacing:-.025em}
+.eyebrow{grid-area:stamp;text-align:right;color:var(--muted);font-size:13px;font-weight:500;
+  font-variant-numeric:tabular-nums;line-height:1.4}
 .eyebrow .old{color:var(--warn)}
-.nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.nav a{font-weight:600;font-size:13px;text-decoration:none;color:var(--muted);
-  padding:7px 14px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border)}
-.nav a:hover{color:var(--ink)}
-.nav a[aria-current]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.nav a[aria-current]:hover{color:var(--accent-ink)}
-.nav a.coffee{color:var(--accent);border-color:var(--accent)}
-.nav a.coffee:hover{background:var(--accent);color:var(--accent-ink)}
-.nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mast .socials{grid-area:social;margin:0;gap:0}
+.mast .socials a+a{margin-left:10px}
+.mast .socials .lab{display:none}
+.mast .socials img{height:22px}
+.nav{grid-area:nav;display:flex;justify-content:center;align-items:center}
+.nav a{font-weight:600;font-size:15px;text-decoration:none;color:#d7c4db;
+  padding:9px clamp(9px,1.3vw,19px);border-radius:7px;position:relative}
+.nav a:hover{color:var(--ink);background:var(--surface)}
+.nav a[aria-current]{color:var(--accent)}
+.nav a[aria-current]::after{content:"";position:absolute;height:3px;bottom:-17px;
+  left:10%;right:10%;border-radius:2px;background:var(--accent)}
+.nav a.coffee{border:1px solid var(--border-strong);padding:6px 14px;margin-left:14px;font-size:13px}
+.brand:focus-visible,.nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:960px){
+  .mast{column-gap:10px}
+  .mast .socials{display:none}
+  .nav{grid-column:2/-1;justify-content:flex-end}
+  .nav a{padding-left:10px;padding-right:10px}
+  .nav a.coffee{margin-left:4px}
+}
 
 /* a refresh that is overdue: said once, under the masthead, in amber */
 .stalebar{margin:10px 2px 0;font-size:12.5px;color:var(--warn)}
@@ -114,8 +125,8 @@ details.defs a{color:var(--accent)}
 
 /* ---- the footer: same on every page ---- */
 .site-legal{max-width:1220px;margin:0 auto;padding:0 18px 36px;font-size:12px;line-height:1.6;color:var(--muted)}
-.site-legal .fl{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding-top:14px;border-top:1px solid var(--border)}
-.site-legal .fl a{color:var(--ink);text-decoration:none;font-weight:600}
+.site-legal .fl{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;padding-top:14px;border-top:1px solid var(--border)}
+.site-legal .fl a{margin-right:16px;color:var(--ink);text-decoration:none;font-weight:600}
 .site-legal .fl a:hover{color:var(--accent)}
 .site-legal p{margin:8px 0 0}
 .site-legal a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
@@ -123,20 +134,20 @@ details.defs a{color:var(--accent)}
 .site-legal a:focus-visible,.site-legal .fl a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 
 @media (max-width:700px){
-  /* A phone shows the tool, not the masthead: the logo shrinks, the socials
-     move to the footer, and the four pages sit on one row of equal tabs. */
   .wrap{padding:12px 0 44px}
-  .mast{margin-left:12px;margin-right:12px;gap:10px;padding-bottom:10px;border-bottom-width:2px}
-  .mast > div{width:100%}
-  .brand{gap:9px}
-  .brand .mark{height:28px}
-  .brand .word{font-size:24px}
-  .eyebrow{font-size:9.5px;letter-spacing:.1em;margin-bottom:5px}
-  .mast .sect{margin-top:4px;font-size:10.5px}
-  .mast .socials{display:none}
-  .nav{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-  .nav a{text-align:center;padding:9px 2px;font-size:13px}
+  .mast{margin:0 12px;grid-template-columns:1fr auto;gap:0;
+    grid-template-areas:"brand social" "nav nav" "rule rule" "title title" "stamp stamp"}
+  .mast .socials{display:flex}
+  .mast .socials a+a{margin-left:8px}
+  .mast .socials img{height:20px}
+  .brand .mark{height:26px;margin-right:6px}
+  .brand .word{font-size:clamp(19px,5.8vw,24px)}
+  .nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+  .nav a{text-align:center;padding:10px 0;font-size:14px}
+  .nav a[aria-current]::after{bottom:-1px}
   .nav a.coffee{display:none}
+  .mast .sect{margin-top:13px;font-size:23px}
+  .eyebrow{text-align:left;font-size:12px;margin-top:3px}
   .stalebar{margin:8px 12px 0}
   .site-legal{padding:0 12px 30px}
 }
@@ -349,3 +360,48 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:.3s 
   .btn,.chip,.nav a,.seg button{transition:none}
   .btn:active,.chip:active,.nav a:active,.seg button:active{transform:none}
 }
+
+/* Tool surfaces and controls */
+main .seg{border-radius:9px}
+main .seg button{border-radius:6px;min-height:32px}
+main .seg button[aria-pressed="true"]{background:var(--accent);color:var(--ground);font-weight:700}
+main .card,main .panel,main .filters,main .tablecard,main .rot,main .gwv{
+  box-shadow:0 0 0 1px var(--border)}
+main .btn.sm{min-height:32px;font-size:12px}
+main .scroll,main .tscroll{scrollbar-color:var(--border-strong) var(--surface);scrollbar-width:thin}
+main .scroll{max-height:78vh;scroll-padding-top:54px}
+main .scroll thead th{position:sticky;top:0;z-index:4;background:var(--surface-2);font-size:10.5px}
+main .scroll thead th.lft{z-index:5}
+main .filters input[type=search]{min-height:36px}
+@media(max-width:700px){
+  main input[type=search],main .filters input[type=search],main input[type=text]{font-size:16px;min-width:0;max-width:100%}
+  main .filters label{max-width:100%}
+}
+
+/* Share menu on the two rankings pages */
+  .share{position:relative;margin-left:auto}
+  .share summary{list-style:none;min-height:38px;font-size:14px;background:transparent}
+  .share summary::-webkit-details-marker{display:none}
+  .share .tools{position:absolute;right:0;top:100%;margin-top:5px;z-index:9;
+    width:172px;padding:8px;border:1px solid var(--border-strong);
+    background:var(--surface);border-radius:10px;box-shadow:var(--shadow)}
+  .share .btn.sm,.share #exportBtns{width:100%}
+  .share .btn.sm{min-height:38px;font-size:14px}
+
+.share summary svg{margin-right:4px}
+main .scroll .who{gap:0}
+main .scroll .who .hs{margin:0 7px}
+.sfield svg{margin-right:6px}
+#searchCard .pop{gap:0}
+#searchCard .pop>*{margin:3px}
+main .scroll:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.share summary{gap:0}
+.share .tools,.share #exportBtns{display:grid;gap:5px}
+@media(max-width:700px){
+  main .import .hd{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .import .hd h2,.import .hd .idhelp{grid-column:1/-1}
+  .import .hd #teamId{width:100%;min-height:40px;font-size:16px}
+  .import .hd #loadTeam{min-height:40px}
+  main .status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){.share summary svg{display:none}}

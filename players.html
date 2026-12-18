@@ -32,7 +32,7 @@
 <link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/ui.css?v=20261206">
+<link rel="stylesheet" href="/ui.css?v=20261218">
 <style>
   .bar{display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center;margin-top:18px}
   .seglabel{font-family:"Roboto Mono",monospace;font-size:10px;letter-spacing:.14em;
@@ -155,7 +155,7 @@
   td.lft button.wn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
   .star{color:var(--accent);margin-left:5px;font-size:10px}
   .wcount{font-family:"Roboto Mono",monospace;font-size:11px}
-  .bar .tools{margin-left:auto}
+
   .filters select{font:inherit;font-size:12.5px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink);
     border-radius:7px;padding:5px 6px}
   .filters select:focus-visible,.filters input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -176,11 +176,34 @@
     .wrap{padding:16px 0 44px}
     .mast,.bar,.filters,.card,.note,.key{margin-left:12px;margin-right:12px}
     .seg .lng{display:none} .seg .sht{display:inline}
-    .bar .tools{margin-left:0}
+
     /* on a phone the column list opens in the filter panel, full width */
     .colpick[open]{flex-basis:100%}
     .colbox{position:static;width:auto;max-height:none;margin-top:6px;box-shadow:0 0 0 1px var(--border)}
-    .bar{gap:8px 12px}
+    .bar{display:grid;grid-template-columns:1fr auto;gap:7px}
+    .bar .share{grid-column:2;grid-row:1}
+    .bar .ctl{grid-column:1/-1;justify-content:space-between}
+    .bar .ctl:first-child{grid-column:1}
+    .bar .ctl .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;flex:1}
+    .bar .ctl button{padding:5px 2px}
+    .bar .ctl .seglabel{width:55px;letter-spacing:.03em}
+    .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;padding:12px}
+    .filters>label:first-child,.filters>label:nth-child(2){display:grid;grid-template-columns:50px minmax(0,1fr)}
+    .filters>label:nth-child(2){grid-template-columns:50px 1fr auto 1fr}
+    .filters>label:first-child,.filters>label:nth-child(2),.filters .colpick[open]{grid-column:1/-1}
+    .filters input[type=search],.filters select{flex:1}
+    .filters input[type=range]{min-width:0;flex:1}
+    .filters label{gap:4px;font-size:12px}
+    .filters>label:nth-child(3){grid-column:1/-1;padding-right:55px;grid-row:3}
+    .filters .reset{grid-column:2;grid-row:3;justify-self:end}
+    .filters input[type=checkbox]{margin:0 4px 0 0}
+    .filters .tpick{display:grid;grid-template-columns:50px auto;gap:4px;justify-content:start}
+    .filters .colpick:not([open]){justify-self:end}
+    main details.player-guide{margin-left:12px;margin-right:12px}
+    main .player-guide #fitKey{margin:6px 0}
+    .filters .tpop{width:100%}
+    .filters .tpop .rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .filters .tpop .rtb{padding-inline:2px}
     thead th.lft, tbody td.lft{width:164px;min-width:164px;max-width:164px}
     td.lft .wn{font-size:12.5px}
   }
@@ -265,8 +288,8 @@
         <button type="button" data-xn="5" aria-pressed="true">5</button>
         <button type="button" data-xn="8" aria-pressed="false">8</button>
       </span></span>
-    <span class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this exact view">Copy link</button>
-      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></span>
+    <details class="share"><summary class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 13v8h16v-8"/></svg>Share</summary><div class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this exact view">Copy link</button>
+      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></div></details>
   </div>
 
   <div class="filters" role="search">
@@ -287,6 +310,7 @@
     </details>
   </div>
 
+  <details class="defs player-guide"><summary>Availability and player details</summary>
   <p class="key" id="fitKey">
     <span class="flag doubt" aria-hidden="true">75%</span>
     <span>FPL&rsquo;s chance he plays the next match.</span>
@@ -295,6 +319,7 @@
     <span class="hint">Select a player&rsquo;s name for the news, and to view his stats, plan with him or watch him.</span>
   </p>
 
+  </details>
   <p class="note" id="note">&nbsp;</p>
   <p class="note" id="xgNote" hidden></p>
 
@@ -308,7 +333,7 @@
   </div>
 
   <div class="card">
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" aria-label="Player rankings">
       <table>
         <caption class="vh" id="tcap">FPL players</caption>
         <thead><tr id="thead"><th class="lft" scope="col">Player</th></tr></thead>
@@ -561,12 +586,16 @@ function render(){
   const hidden = pool.length - rows.length;
   let cut = "";
   if(minm>0){
-    cut = ` Only players with <b>${minm}+ minutes</b>`
+    cut = ` <b>${minm}+ minutes</b>`
         + (hidden ? ` (${hidden} ${hidden===1?"player":"players"} filtered out)` : "")
-        + `. Set the minutes to 0 to see everyone.`;
+        + `.`;
   } else if(VIEW==="xp"){
     cut = ` No minutes filter: expected points already allow for how likely he is to play.`;
   }
+  const grid=$(".scroll"), filter=[VIEW,POS,SCALE,XN,SORT.id,SORT.desc,$("#team").value,$("#q").value,minm,
+    $("#minc").value,$("#maxc").value,$("#avail").checked,$("#watchOnly").checked];
+  const key=JSON.stringify(filter);
+  if(grid.dataset.filter!==key){ grid.scrollTop=0; grid.dataset.filter=key; }
   $("#note").innerHTML = `Showing <b>${rows.length}</b> ${POSNAME[POS]}. ${dir}${cut}`;
 
   closePop();
@@ -718,6 +747,7 @@ $("#popAct").addEventListener("click",e=>{
   if(cellWc){ const s=cellWc.querySelector(".star"); if(on&&!s) cellWc.insertAdjacentHTML("beforeend",'<span class="star" role="img" title="On your watchlist" aria-label="On your watchlist">&#9733;</span>'); if(!on&&s) s.remove(); }
   $("#wcount").textContent = WATCH.size ? `(${WATCH.size})` : "";
 });
+$(".scroll").addEventListener("scroll",()=>{ if(!pop.hidden) closePop(); });
 $("#popx").addEventListener("click",()=>closePop(true));
 document.addEventListener("click",e=>{
   if(!pop.hidden && !e.target.closest(".pop") && !e.target.closest("[data-fit],[data-pl]")) closePop();});
@@ -745,6 +775,13 @@ function fplFallback(d){
 }
 
 $("#resetm").addEventListener("click",()=>{minmTouched=false;syncFloor();render();});
+const shareMenu=$(".share");
+document.addEventListener("click", e=>{
+  if(!shareMenu.contains(e.target)) shareMenu.open=false;
+});
+shareMenu.addEventListener("keydown", e=>{
+  if(e.key==="Escape"){ shareMenu.open=false; shareMenu.querySelector("summary").focus(); }
+});
 $("#copyLink").addEventListener("click",e=>shareLink(location.href,e.currentTarget));
 exportButtons($("#exportBtns"),fmt=>{
   if(!DATA||!SHOWN.length) return null;

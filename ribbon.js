@@ -54,12 +54,14 @@ export function ribbon({ pick, prev, next, presets = [], hint, deadlines, first,
       el.setAttribute("aria-pressed", inR ? "true" : "false");
     }
     if (hint) hint.textContent = anchor !== null
-      ? `GW${anchor} picked — click a later gameweek to take the window up to it.`
-      : "Click a gameweek, or drag across the ribbon to pick a run. The arrows slide the window a week at a time.";
+      ? `GW${anchor} selected. Pick a later week to extend.`
+      : "Pick a week, then another to select a range.";
     if (prev) prev.disabled = from <= first;
     if (next) next.disabled = to >= 38;
     for (const b of presets) {
-      const on = from === first && to === Math.min(38, first + (+b.dataset.next) - 1);
+      const length = +b.dataset.next;
+      b.disabled = first + length - 1 > 38;
+      const on = from === first && to - from + 1 === length;
       b.setAttribute("aria-pressed", on ? "true" : "false");
     }
   }

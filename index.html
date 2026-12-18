@@ -43,7 +43,7 @@
 <link rel="preload" href="/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/roboto-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/ui.css?v=20261206">
+<link rel="stylesheet" href="/ui.css?v=20261218">
 <style>
   .views{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:20px}
   .ctl{display:flex;align-items:center;gap:9px}
@@ -111,7 +111,7 @@
   .rotwhen strong{color:var(--ink);font-weight:600}
 
   /* sharing tools sit at the end of the controls row */
-  .views .tools{margin-left:auto}
+
   /* the next deadline's column, marked once in its header */
   thead th.nx{color:var(--ink)}
   thead th .nxt{display:inline-block;margin-left:5px;padding:0 4px;border-radius:3px;background:var(--accent);color:var(--accent-ink);
@@ -205,7 +205,7 @@
     .gwv{padding:14px 13px 13px}
     .mlist{grid-template-columns:1fr}
     .mtop{grid-template-columns:1fr}
-    .views .tools{margin-left:0}
+
     .mcard{gap:6px;padding:11px 12px}
     .mside{gap:7px}
     .mside .crest{--cs:26px !important}
@@ -219,6 +219,116 @@
     .mside small{display:none}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+  /* Ticker layout */
+  .views{gap:10px 0;margin-top:16px}
+  .views .ctl{gap:0}
+  .views .seglabel{font-weight:600;margin-right:9px}
+  .views .ctl:first-child{margin-right:24px}
+  .views .seg button{min-width:70px}
+  .views .seglabel,.views .seg button{white-space:nowrap}
+  .team{gap:0}
+  .tscroll .team .crest{align-self:center}
+  .team b{margin:0 8px}
+  .tscroll .score{width:126px}
+  .guides summary::before{margin-right:4px}
+  .gwwin .ribwrap{gap:0}
+  .gwwin .ribbon{margin-left:6px;margin-right:6px}
+  .gwwin .readout{column-gap:0}
+  .readout small{margin-left:14px}
+  .keybar .legend,.keybar .lg{gap:0}
+  .keybar .lg i{margin-right:5px}
+  .keybar .lg{margin-left:6px;margin-right:6px}
+  .lg.b0{color:#ff96ac}
+  #rows .b0{--bt:#ffb1c1}
+  #rows .b4{--bt:#78ffbd}
+  .gwwin{padding:14px 18px 10px}
+  .winhead{align-items:center}
+  .readout{margin:0;gap:5px 14px}
+  .guides{display:grid;grid-template-columns:1fr auto;align-items:baseline;margin-top:7px;gap:4px}
+  .guides .gwhint,.guides .defs{margin:0;font-size:12px}
+  .guides .defs[open]{grid-column:1/-1;max-width:80ch}
+  .guides .defs[open] p,.guides .defs[open] dl{font-size:14px;margin:8px 0}
+  .tablecard .keybar{justify-content:space-between;padding:10px 16px}
+  .legend .lg{font-size:11px}
+  .legend .lg i{width:9px;height:9px}
+  .tscroll{max-height:80vh;scroll-padding-top:56px}
+  .tscroll:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .tscroll thead th{position:sticky;top:0;z-index:3;background:var(--surface-2);padding-top:8px;padding-bottom:8px;font-size:10.5px}
+  .tscroll thead th.lft{z-index:4}
+  .tscroll th:not(.lft):not(.rgt){text-align:center;padding-left:3px;padding-right:3px}
+  .tscroll thead th.nx{color:var(--accent)}
+  .tscroll thead th b{font-size:12px}
+  .tscroll td.pad:not(.score){width:205px}
+  .team em{font-size:13px}
+  #rows td:not(.pad):not(.rank){padding:3px}
+  #rows .cell{padding:7px 6px;align-items:center;border-radius:6px;
+    min-height:48px;background:var(--fill,var(--cellbg))}
+  #rows .b0{--fill:#671738}
+  #rows .b1{--fill:#572b3d}
+  #rows .b2{--fill:#46354e}
+  #rows .b3{--fill:#234846}
+  #rows .b4{--fill:#075440}
+  #rows .cell::before{width:3px}
+  #rows .cell .mb{display:none}
+  #rows .cell .o{font:700 13px/1.1 Barlow,Arial,sans-serif}
+  #rows .cell .o small{font:500 11px Barlow,Arial,sans-serif;color:inherit;opacity:.86}
+  #rows .cell .v{font-size:15px}
+  #rows .cell.plain .o{font-size:15px}
+  #rows .priced::after{width:5px;height:5px;top:5px;right:5px}
+  #rows tr:hover .cell{filter:brightness(1.16)}
+  @media(max-width:700px){
+    .views{display:grid;grid-template-columns:1fr auto;gap:7px 8px;margin-top:12px}
+    .views .ctl:first-child{margin-right:0}
+    .views .seg button{min-width:0}
+    .views .ctl:first-child .seglabel{position:absolute;clip-path:inset(50%)}
+    .views .ctl:nth-child(2){grid-column:1/-1}
+    .views .seg{display:grid;grid-template-columns:repeat(3,1fr);flex:1}
+    .views .seg button{padding:6px 4px;font-size:13px}
+    .share{grid-column:2;grid-row:1}
+    .share summary{padding:7px 10px}
+    .gwwin{margin-top:10px;padding:12px}
+    .readout{gap:4px 10px}
+    .readout .dl{flex-basis:100%;margin:4px 0 0}
+    .winhead{display:grid;grid-template-columns:minmax(0,1fr)}
+    .winhead>div{min-width:0}
+    .winhead{gap:9px;margin-bottom:6px}
+    #presets{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+    #presets button{padding:4px}
+    .guides{grid-template-columns:1fr}
+    .guides .gwhint{font-size:11.5px}
+    .tablecard{margin-top:10px}
+    .tablecard .keybar{padding:8px 10px;gap:4px}
+    .keybar .legend{width:100%;justify-content:space-between;gap:4px}
+    .legend .lg{font-size:clamp(9px,2.6vw,11px);gap:0}
+    .keybar .lg{margin:0}
+    .keybar .legend .lg i{margin-right:2px;width:5px;height:9px}
+    .keybar .end{display:none}
+    .keybar .kbsrc{font-size:11px}
+    .tscroll td.pad:not(.score),.tscroll th.lft:nth-child(2){width:90px;min-width:90px;max-width:90px;padding:5px 4px}
+    .team b{margin:0 0 0 4px}
+    .mscore{font-size:10.5px;letter-spacing:-.05em}
+    .team .crest{vertical-align:middle}
+    .team{vertical-align:middle}
+    .mrank{vertical-align:middle}
+    .tscroll .score{width:auto}
+    .tscroll .mscore{font-size:11px;letter-spacing:0;margin-top:2px;padding-left:15px}
+    .team b{font-size:14px}
+    .tscroll .prov{margin-left:2px}
+    .tscroll thead th .nxt{display:none}
+    .tscroll thead th b{font-size:10px}
+    #rows .cell{min-width:50px;padding-left:3px;padding-right:3px}
+    #rows .cell .o small{font-size:10px;margin-left:2px}
+    #rows .cell.plain .o{font-size:13px}
+    #rows .cell .v{font-size:14px}
+    #rows .cell .o{font-size:12px}
+    #rows .priced::after{width:4px;height:4px;right:2px;top:2px}
+    #rows td:not(.pad):not(.rank){padding:2px}
+  }
+  @media(max-width:360px){
+    .share summary{padding:6px 8px}
+    .views .seg button{font-size:12px}
+  }
 </style>
 
 <!-- GoatCounter: cookieless visit counting. Dashboard at
@@ -279,28 +389,13 @@
         <button data-sort="worst" aria-pressed="false">Hardest</button>
         <button data-sort="az" aria-pressed="false">A&ndash;Z</button>
       </div></div>
-    <div class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this exact view">Copy link</button>
-      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></div>
+    <details class="share"><summary class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 13v8h16v-8"/></svg>Share</summary><div class="toolrow tools"><button type="button" class="btn sm" id="copyLink" title="Copy a link to this exact view">Copy link</button>
+      <span class="toolrow" id="exportBtns"><button type="button" class="btn sm" disabled>Image · landscape</button><button type="button" class="btn sm" disabled>Image · portrait</button></span></div></details>
   </div>
-
-  <p class="viewnote" id="viewNote"><b>How many goals should they score?</b> Their own attack, against those defences. Every number is <b>xG</b> &mdash; expected goals for that fixture.</p>
-  <details class="defs">
-    <summary>What the numbers and colours mean</summary>
-    <dl>
-      <dt>xG</dt><dd>Expected goals: how many the side should score in that fixture. Our model, or the bookmakers&rsquo; odds where a dot shows.</dd>
-      <dt>CS</dt><dd>Clean-sheet chance: how likely the side is to concede nothing, worked out from the opponent&rsquo;s expected goals.</dd>
-      <dt>Fixtures</dt><dd>Expected goal difference (goals for minus goals against). Green: they should outscore the opponent. Red: they should be outscored.</dd>
-      <dt>H / A</dt><dd>Home or away. Home advantage is built into every number.</dd>
-      <dt>Colours</dt><dd>Five fixed bands, shown in the key above the table. Green is always good for the side in that row, in every view, so a dark-red Defence cell means a low clean-sheet chance.</dd>
-      <dt>&mdash;</dt><dd>A blank gameweek: no fixture that week. A double gameweek stacks two fixtures in one cell.</dd>
-      <dt>Total / avg</dt><dd>Attack adds up the xG across the window, so a double gameweek counts twice. Defence averages the clean-sheet chance per game.</dd>
-    </dl>
-    <p>How the ratings are built is on the <a href="/methodology">methodology page</a>.</p>
-  </details>
 
   <section class="panel gwwin" aria-label="Gameweek window">
     <div class="winhead">
-      <div><h2 class="kick">Gameweek window</h2><div class="readout" id="gwReadout">&nbsp;</div></div>
+      <div><h2 class="vh">Gameweek window</h2><div class="readout" id="gwReadout">&nbsp;</div></div>
       <div class="seg sm" id="presets" role="group" aria-label="Quick windows">
         <button data-next="1">Next GW</button>
         <button data-next="3">Next 3</button>
@@ -313,12 +408,29 @@
       <div class="ribbon" id="gwPick" role="group" aria-label="Gameweeks"></div>
       <button type="button" class="nudge" id="gwNext" aria-label="Move the window one gameweek later">&rsaquo;</button>
     </div>
-    <p class="gwhint" id="gwHint"></p>
+    <div class="guides"><p class="gwhint" id="gwHint"></p>
+  <details class="defs">
+    <summary>How to read the table</summary>
+  <p class="viewnote" id="viewNote"><b>How many goals should they score?</b> Their own attack, against those defences. Every number is <b>xG</b> &mdash; expected goals for that fixture.</p>
+    <p>A blue dot marks a fixture priced using bookmakers’ odds. Other fixtures use our model.</p>
+    <dl>
+      <dt>xG</dt><dd>Expected goals: how many the side should score in that fixture. Our model, or the bookmakers&rsquo; odds where a dot shows.</dd>
+      <dt>CS</dt><dd>Clean-sheet chance: how likely the side is to concede nothing, worked out from the opponent&rsquo;s expected goals.</dd>
+      <dt>Fixtures</dt><dd>Expected goal difference (goals for minus goals against). Green: they should outscore the opponent. Red: they should be outscored.</dd>
+      <dt>H / A</dt><dd>Home or away. Home advantage is built into every number.</dd>
+      <dt>Colours</dt><dd>Five fixed bands, shown in the key above the table. Green is always good for the side in that row, in every view, so a dark-red Defence cell means a low clean-sheet chance.</dd>
+      <dt>&mdash;</dt><dd>A blank gameweek: no fixture that week. A double gameweek stacks two fixtures in one cell.</dd>
+      <dt>Total / avg</dt><dd>Attack adds up the xG across the window, so a double gameweek counts twice. Defence averages the clean-sheet chance per game.</dd>
+    </dl>
+    <p>How the ratings are built is on the <a href="/methodology">methodology page</a>.</p>
+  </details>
+
+    </div>
   </section>
 
   <div class="tablecard">
     <div class="keybar" id="keybar"><div class="legend" id="legend"></div><p class="kbsrc" id="kbsrc"></p></div>
-    <div class="tscroll"><table>
+    <div class="tscroll" tabindex="0" role="region" aria-label="Fixture ratings by gameweek"><table>
       <caption class="vh" id="tcap">Fixture ratings for each team</caption>
       <thead><tr id="thead"><th class="lft" scope="col">#</th><th class="lft" scope="col">Team</th></tr></thead>
       <tbody id="rows"><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr><tr class="skelrow"><td colspan="12"><span class="skel" style="--h:40px"></span></td></tr></tbody>
@@ -364,7 +476,7 @@
 import { fromData, marketByTeamId, rotate,
          good as goodness, goodClamped, bandOf, bandLabels,
          formatVal } from "./model.js?v=20261130";
-import { ribbon } from "./ribbon.js?v=20261129";
+import { ribbon } from "./ribbon.js?v=20261218";
 import { crest, esc, getJSON, stamp, failHtml, dayMonth, ageHours,
          rememberWindow, recallWindow, shareLink, segSwap } from "./site.js?v=20261206";
 import { exportButtons, MAXCOLS } from "./export.js?v=20261130";
@@ -413,7 +525,7 @@ const rate=(side,t,f)=>M.rate(side,+t,f,MODE);
 /* Whether the number this cell shows came from the bookmakers rather than the
    model. Only the expected-returns view uses the odds at all, which is why the
    mode is part of the question. */
-const SRC_LINE=`<span class="dot"></span> Fixtures with a dot use bookmakers' odds, which pick up team news and injuries. The rest come from our xG model.`;
+const SRC_LINE=`<span class="dot"></span> Bookmakers’ odds`;
 const priced=(side,t,f)=>MODE==="proj"&&M.priced(+t,f,side);
 
 /* The fitted constants are not a user setting: update.py measures them from last
@@ -444,6 +556,11 @@ function nextDeadline(){
 }
 function render(){
   const from=WIN.from, to=WIN.to, span=to-from+1;
+  const grid=$(".tscroll"), view=[SIDE,SORT,from,to].join("/");
+  if(grid.dataset.view!==view){
+    grid.scrollTop=0; grid.scrollLeft=0;
+    grid.dataset.view=view;
+  }
 
   // "GW3 – GW3, 1 gameweek" reads like a mistake; a single week says itself.
   // Only the round that has not started yet is "next"; any other single week
@@ -547,7 +664,7 @@ function render(){
     const shown = fmt(SIDE,r.shownVal);
     return `<tr class="${(SORT!=="az"&&rank<=6)?"top6":""}">
       <td class="rank">${rank}</td>
-      <td class="pad"><span class="mrank">${rank}</span><a class="team" href="/players?team=${r.id}" title="${esc(r.name)}: see the squad's players">${crest(TEAMS[r.id][1],22)}<b>${r.code}</b><em>${esc(r.name)}</em></a>${r.promoted?'<span class="prov" title="Promoted — started from the relegated-three average"></span>':""}${SIDE==="fix" ? "" : `<span class="mscore">${shown}${SIDE==="atk"?` <em>· avg ${per.toFixed(2)}</em>`:" <em>avg</em>"}</span>`}</td>
+      <td class="pad"><span class="mrank">${rank}</span><a class="team" href="/players?team=${r.id}" title="${esc(r.name)}: see the squad's players">${crest(TEAMS[r.id][1],22)}<b>${r.code}</b><em>${esc(r.name)}</em></a>${r.promoted?'<span class="prov" title="Promoted — started from the relegated-three average"></span>':""}${SIDE==="fix" ? "" : `<span class="mscore">${shown}${SIDE==="atk"?` <em>xG</em>`:" <em>CS</em>"}</span>`}</td>
       ${tds}
       ${SIDE==="fix" ? "" : `<td class="pad score">${shown} ${sub}</td>`}</tr>`;
   }).join("");
@@ -689,7 +806,7 @@ const ROT={a:"", b:"", active:"a"};
 
 function buildPairPicker(){
   try{ ROT.a=localStorage.getItem("fdb-rot-a")||""; ROT.b=localStorage.getItem("fdb-rot-b")||""; }catch(e){}
-  if(!Object.hasOwn(TEAMS,ROT.a)) ROT.a=""; if(!Object.hasOwn(TEAMS,ROT.b) || ROT.b===ROT.a) ROT.b="";
+  if(!Object.prototype.hasOwnProperty.call(TEAMS,ROT.a)) ROT.a=""; if(!Object.prototype.hasOwnProperty.call(TEAMS,ROT.b) || ROT.b===ROT.a) ROT.b="";
   ROT.active = !ROT.a ? "a" : !ROT.b ? "b" : "b";
   const ids=Object.keys(TEAMS).sort((x,y)=>code(x).localeCompare(code(y)));
   $("#tgrid").innerHTML=ids.map(id=>`<button type="button" class="rtb" data-id="${id}" title="${TEAMS[id][0]}"`
@@ -813,9 +930,9 @@ function setWin(from,to){
   if(from>to) [from,to]=[to,from];
   WIN.from=from; WIN.to=to;
 }
-$("#sideSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const seg=e.currentTarget;
+$("#sideSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b || !M)return;const seg=e.currentTarget;
   segSwap(seg,()=>{SIDE=b.dataset.side;[...seg.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render();});});
-$("#sortSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const seg=e.currentTarget;
+$("#sortSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b || !M)return;const seg=e.currentTarget;
   segSwap(seg,()=>{SORT=b.dataset.sort;
   [...seg.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render();});});
 
@@ -849,6 +966,7 @@ function applyData(d){
     ? ` Understat has been unavailable since <b>${dayMonth(d.ratingsAsOf)}</b>; until it returns, the odds and Elevenify keep the ratings current.`
     : "";
   render();
+  RIB.reveal();
 }
 
 // Bookmakers' expected goals, by gameweek. Absent, stale or unreachable simply
@@ -870,6 +988,13 @@ getJSON("data.json")
 
 /* Sharing: the link to this exact view, and the table as an image. The image
    is built from the same rows and numbers the table shows. */
+const shareMenu=$(".share");
+document.addEventListener("click", e=>{
+  if(!shareMenu.contains(e.target)) shareMenu.open=false;
+});
+shareMenu.addEventListener("keydown", e=>{
+  if(e.key==="Escape"){ shareMenu.open=false; shareMenu.querySelector("summary").focus(); }
+});
 $("#copyLink").addEventListener("click",e=>{
   const u=new URL(location.href); u.searchParams.set("from",WIN.from); u.searchParams.set("to",WIN.to);
   shareLink(u.href,e.currentTarget);});
