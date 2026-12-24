@@ -777,7 +777,7 @@ function loadPlan(){
     if(d.forGw===NEXT_GW && !d.stale){
       plan.ft = typeof d.ft==="number" ? d.ft : null;
       plan.ftSource = d.ftSource||"default";
-    }else if(squad.length && (d.stale || d.forGw<NEXT_GW)){
+    }else if((squad.length||TEAM) && (d.stale || d.forGw<NEXT_GW)){
       // Remembered until the team is loaded again, not just until the next edit.
       plan.stale=true;
       if(d.forGw===NEXT_GW && d.ftSource==="user"){ plan.ft=d.ft; plan.ftSource="user"; }
@@ -1194,7 +1194,7 @@ function slot(p,role,wk,pos){
   }
   const badge = captain===p.i ? `<span class="cap">C</span>`
               : vice===p.i    ? `<span class="cap v">V</span>` : "";
-  return `<div class="slot${f?" f"+f.lvl:""}" data-id="${p.i}" title="${esc(p.n)} — ${t[0]} · £${(p.c/10).toFixed(1)}m${f?" — "+esc(f.news):""} — click to remove, shift-click to captain">
+  return `<div class="slot${f?" f"+f.lvl:""}" data-id="${p.i}" title="${esc(p.n)} — ${t[0]} · ${money(cost(p))}${f?" — "+esc(f.news):""} — click to remove, shift-click to captain">
     ${badge}${warnHtml(f)}${shirt(t[1],p.p===1)}<div class="nm">${esc(p.n)}</div>${fxChips(p,NEXT_GW,true)}</div>`;
 }
 
@@ -1552,14 +1552,14 @@ function renderList(){
   syncPriceRange();
   let rows=PLAYERS.filter(p=>p.p===pos)
     .filter(p=>!WL || WL.has(p.i))
-    .filter(p=>maxPrice===null || p.c<=maxPrice)
+    .filter(p=>maxPrice===null || (planMode()?p.c:cost(p))<=maxPrice)
     .filter(p=>!q || p.n.toLowerCase().includes(q) || (TEAMS[p.t]&&TEAMS[p.t][0].toLowerCase().includes(q)));
 
   const clubCount={};
   if(plan_){ if(r) Object.assign(clubCount,r.clubs); else wk.state.squad.forEach(p=>clubCount[p.team]=(clubCount[p.team]||0)+1); }
   else squad.forEach(p=>clubCount[p.t]=(clubCount[p.t]||0)+1);
   const xw=new Map(rows.map(p=>[p.i,xpWindow(p)]));
-  const key={xp:p=>-xw.get(p.i), fx:p=>-runScore(p), pts:p=>-p.pts, c:p=>-p.c, cheap:p=>p.c, own:p=>-p.own}[sort];
+  const key={xp:p=>-xw.get(p.i), fx:p=>-runScore(p), pts:p=>-p.pts, c:p=>-(plan_?p.c:cost(p)), cheap:p=>plan_?p.c:cost(p), own:p=>-p.own}[sort];
   rows.sort((a,b)=>key(a)-key(b)||b.c-a.c);
   rows=rows.slice(0,120);
 
@@ -1798,7 +1798,16 @@ function clearSquad(){
   msg(`Squad cleared. You have ${money(bank())} to spend${TEAM?": your bank plus what your players sell for":""}.`,"ok");
 }
 $("#clear").addEventListener("click",clearSquad);
-$("#clearTop").addEventListener("click",clearSquad);
+// Saved drafts go with the squad and cannot be brought back, so ask first.
+$("#clearTop").addEventListener("click",e=>{
+  const b=e.currentTarget, reset=()=>{ b.textContent="Clear squad"; delete b.dataset.sure; };
+  if(drafts.length && !b.dataset.sure){
+    b.dataset.sure="1";
+    b.textContent=`Delete ${drafts.length} draft${drafts.length===1?"":"s"} too?`;
+    setTimeout(reset,5000); return;
+  }
+  reset(); clearSquad();
+});
 
 /* ------------------------------ importing -------------------------------
  * The FPL API sends no CORS header, so this page cannot fetch a squad itself —
