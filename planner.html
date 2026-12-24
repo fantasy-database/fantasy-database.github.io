@@ -454,7 +454,8 @@
             <span class="src" id="ftSrc"></span></span>
           <label>Chip <select id="chip"></select></label>
           <div class="act"><button type="button" id="undo" disabled title="Undo the last change to the plan (Ctrl+Z)">Undo</button>
-            <button type="button" id="resetWeek">Clear this week</button></div>
+            <button type="button" id="resetWeek">Clear this week</button>
+            <button type="button" id="clearTop" title="Take out all 15 players and get your whole budget back">Clear squad</button></div>
         </div>
         <ul class="tlist" id="tlist"></ul>
         <ul class="problems" id="problems"><li>Click an empty shirt to pick a player for that spot, or load your FPL team above. Captain and vice are picked for you once all 15 are in.</li></ul>
@@ -620,7 +621,11 @@ const $=s=>document.querySelector(s);
 // M is the shared model, built from data.json. The ticker builds the same
 // object from the same file, so a fixture reads identically on both pages.
 let TEAMS={}, FX=[], NEXT_GW=1, PLAYERS=[], M=null, BYID=new Map();
-let squad=[], xi=[], captain=null, vice=null, realBank=null;
+let squad=[], xi=[], captain=null, vice=null;
+// The team as FPL has it: the players loaded and the money in the bank. It
+// outlives "Clear squad", because it is what the budget is worked out from.
+let TEAM=null;           // {ids, bank} once a team is loaded, else null
+let teamSeq=0;           // the import that loaded it
 let pos=2;
 const horizon=3;         // fixtures and projected points: the next three gameweeks
 let win=horizon;         // the picker's xP window, 1 to 3 gameweeks (the GW buttons)
@@ -709,7 +714,7 @@ function oppText(teamId,gw){
 
 /* --------------------------------- saving -------------------------------- */
 function save(){
-  try{ localStorage.setItem(SAVE_KEY,JSON.stringify({squad:squad.map(p=>p.i),xi,captain,vice,realBank,buy:BUY})); }
+  try{ localStorage.setItem(SAVE_KEY,JSON.stringify({squad:squad.map(p=>p.i),xi,captain,vice,team:TEAM,buy:BUY})); }
   catch(e){ /* private window, or storage full — the page still works, it just forgets */ }
 }
 function load(){
@@ -719,8 +724,13 @@ function load(){
     squad=(d.squad||[]).map(byId).filter(Boolean);
     xi=(d.xi||[]).filter(id=>squad.some(p=>p.i===id));
     captain=d.captain??null; vice=d.vice??null;
-    realBank = typeof d.realBank==="number" ? d.realBank : null;
     BUY = d.buy && typeof d.buy==="object" ? d.buy : {};
+    if(d.team && Array.isArray(d.team.ids) && typeof d.team.bank==="number") TEAM=d.team;
+    // Saved before the team was kept on its own: the prices paid name all 15.
+    else if(typeof d.realBank==="number"){
+      const paid=Object.keys(BUY).map(Number);
+      TEAM={ids:paid.length===15?paid:squad.map(p=>p.i), bank:d.realBank};
+    }
   }catch(e){ squad=[]; xi=[]; }
 }
 function savePlan(){
@@ -807,7 +817,7 @@ const draftById=id=>drafts.find(d=>d.id===id)||null;
 const curWeeks=()=>{ const d=cur!==null?draftById(cur):null; return d ? d.weeks : plan.weeks; };
 // What a draft is built on: the squad you start from and its bank. If either
 // changes, the drafts no longer describe a team you have.
-const squadSig=()=>squad.map(p=>p.i).sort((a,b)=>a-b).join(",")+"|"+(realBank??"");
+const squadSig=()=>squad.map(p=>p.i).sort((a,b)=>a-b).join(",")+"|"+(TEAM?TEAM.bank:"");
 const hasChanges=ws=>Object.values(ws).some(w=>w.transfers.length||w.chip);
 
 function saveDrafts(){
@@ -911,8 +921,16 @@ function remove(id){
   shapeXI(); captain=null; vice=null;
   save(); render();
 }
+// What a player takes out of the budget. One you already own costs what he
+// would sell for, so taking him out and putting him back changes nothing.
+const cost=p=>typeof BUY[p.i]==="number" ? sellPrice(BUY[p.i],p.c) : p.c;
+// All the money there is: with a team loaded, its bank plus what its players
+// sell for; otherwise the £100.0m everyone starts with.
+function budget(){
+  return TEAM ? TEAM.bank + TEAM.ids.map(byId).filter(Boolean).reduce((t,p)=>t+cost(p),0) : DEFAULT_RULES.budget;
+}
 function bank(){
-  return DEFAULT_RULES.budget - squad.reduce((t,p)=>t+p.c,0);
+  return budget() - squad.reduce((t,p)=>t+cost(p),0);
 }
 // How good a player looks this week: expected points when there are any, else fixture run.
 const pickVal=p=>hasXP() ? (xpAt(p.i,PLAN_GWS[0])||0) : runScore(p);
@@ -959,10 +977,9 @@ function autoXI(){
 function baseSquad(){
   return [...squad].sort((a,b)=>a.p-b.p||b.c-a.c||a.i-b.i).map(owned);
 }
-function baseBank(){ return realBank!==null ? realBank : bank(); }
 function baseFt(){ return plan.ft ?? DEFAULT_RULES.baseFreeTransfers; }
 function runPlan(weeks){
-  return simulate({squad:baseSquad(), bank:baseBank(), ft:baseFt()}, weeks, PLAN_GWS, {
+  return simulate({squad:baseSquad(), bank:bank(), ft:baseFt()}, weeks, PLAN_GWS, {
     xp:xpAt,
     player:id=>{const p=byId(id); return p?toRules(p):null;},
     usedChips:plan.used, teamName, prices:PRICES
@@ -1230,6 +1247,7 @@ function renderBuilder(){
   $("#pitchHint").hidden=true;
   $("#tlist").innerHTML="";
   $("#autoXI").hidden=false;
+  $("#clear").hidden=false;
   $("#toPlan").hidden=!(hasXP() && squad.length===15);
   $("#squadTitle").textContent="Your squad";
   $("#pickTitle").textContent="Add players";
@@ -1256,24 +1274,18 @@ function renderBuilder(){
 
   const b=bank();
   stat("#sPicked",`${squad.length}/15`,"Picked");
-  stat("#sValue",money(squad.reduce((t,p)=>t+p.c,0)),"Squad value");
-  // After an import we know the real bank from FPL. Otherwise it is £100.0m
-  // minus what this squad costs today, which is a different (and usually
-  // wrong) number for a team that has been running all season.
-  const shownBank = realBank!==null ? realBank : b;
-  stat("#sBank",money(shownBank),realBank!==null?"Bank · from FPL":"In the bank",shownBank<0?"bad":"",
-    realBank!==null ? "Your actual bank, from FPL."
-      : "£100.0m minus what this squad costs at today's prices — not your real bank unless you built this squad today.");
+  stat("#sValue",money(squad.reduce((t,p)=>t+cost(p),0)),"Squad value",
+    "", TEAM?"Players you already own count at what they sell for.":"");
+  stat("#sBank",money(b),"In the bank",b<0?"bad":"",
+    TEAM ? `Your FPL budget of ${money(budget())} (bank plus what your players sell for), less this squad.`
+      : "£100.0m minus what this squad costs at today's prices. Load your team for your real budget.");
   const run = starters.length ? starters.reduce((t,p)=>t+runScore(p),0)/starters.length : null;
   stat("#sRun",run===null?"–":Math.round(run*100)+"%","Fixture run",run!==null&&run>=.5?"ok":"",
     "Average fixture rating across your starting eleven over the next "+horizon+" gameweeks, the same rating as the fixture colours. Higher is easier — 50% is an even game.");
 
   const rulesSquad=squad.map(toRules);
   let problems = squad.length
-    // Budget is checked against the real bank once we have one. A team that has
-    // been running all season is worth more than £100m, so measuring an imported
-    // squad against today's prices calls every legal team "over budget".
-    ? validateSquad(rulesSquad,{bank:shownBank,teamName}).concat(xi.length?validateXI(xi,rulesSquad):[])
+    ? validateSquad(rulesSquad,{bank:b,teamName}).concat(xi.length?validateXI(xi,rulesSquad):[])
     : ["Click an empty shirt to pick a player for that spot, or load your FPL team above. Captain and vice are picked for you once all 15 are in."];
   if(squad.length===15 && !hasXP())
     problems=problems.concat(["Expected points are not available at the moment, so the planner is off. The squad still works."]);
@@ -1421,6 +1433,7 @@ function renderWeek(w){
   $("#pitchHint").hidden=false;
   $("#autoXI").hidden=true;
   $("#toPlan").hidden=true;
+  $("#clear").hidden=true;          // it is up with the plan's own buttons
   $("#squadTitle").textContent=`Gameweek ${w.gw}`;
   $("#pickTitle").textContent= selling ? "Bring in" : "Transfer targets";
   const players=ids=>ids.map(byId).filter(Boolean);
@@ -1434,7 +1447,7 @@ function renderWeek(w){
     free ? `${CHIPNAME[w.chip]}: every transfer this week is free, and your ${w.ft} banked free transfer${w.ft===1?"":"s"} carr${w.ft===1?"ies":"y"} over.`
          : `${w.ft} free transfer${w.ft===1?"":"s"} this week; ${w.ftLeft} left after these.`);
   stat("#sValue", w.cost?`−${w.cost}`:"0", "Hits", w.cost?"bad":"", "Four points for every transfer beyond the free ones.");
-  stat("#sBank", money(w.bank), "Bank after", w.bank<0?"bad":"", realBank!==null
+  stat("#sBank", money(w.bank), "Bank after", w.bank<0?"bad":"", TEAM
     ? "Your FPL bank, plus sales, less signings, up to and including this week."
     : "£100.0m less today's squad cost, plus sales, less signings. Load your team for your real bank.");
   stat("#sRun", f1(w.points.total), "Expected pts", "ok",
@@ -1570,18 +1583,18 @@ function renderList(){
         : p.c>r.spend ? `Costs ${money(p.c)} — you have ${money(r.spend)}` : `Bring in for ${money(p.c)}`;
       if(!r && !has) blocked=false;       // browsing is fine; the click explains what to do
     }else{
-      blocked = !has && (full || (clubCount[p.t]||0)>=DEFAULT_RULES.maxPerClub || p.c>bank());
+      blocked = !has && (full || (clubCount[p.t]||0)>=DEFAULT_RULES.maxPerClub || cost(p)>bank());
       why = has ? "In your squad — click to remove"
         : full ? `You already have ${DEFAULT_RULES.squad[pos]} ${POSNAME[pos]}`
         : (clubCount[p.t]||0)>=DEFAULT_RULES.maxPerClub ? `Already 3 from ${t[0]}`
-        : p.c>bank() ? "Not enough money left" : "Click to add";
+        : cost(p)>bank() ? "Not enough money left" : "Click to add";
     }
     return `<div class="p${has?" in":""}${p.i===FIND?" find":""}" data-id="${p.i}" role="button" tabindex="0" aria-disabled="${blocked}" title="${esc(why)}${p.news?" · "+esc(p.news):""}"><span class="vh">${esc(why)}: </span>
       ${crest(t[1],18)}
       <span class="nm">${esc(p.n)}${flagHtml(flagOf(p))}</span>
       <span class="tm">${t[1]}</span>
       ${fxChips(p,fxFrom(),false,hasXP()?win:0)}
-      <span class="num">${(p.c/10).toFixed(1)}</span>
+      <span class="num">${((plan_?p.c:cost(p))/10).toFixed(1)}</span>
       <span class="num${hasXP()?" xp":""}">${hasXP()?f1(xw.get(p.i)):p.pts}</span>
     </div>`;}).join("")
     : `<div class="empty">${onlyWatch&&!watchlist().size?"Your watchlist is empty. Add players to it from the Players page."
@@ -1769,12 +1782,23 @@ exportButtons($("#planExport"),format=>{
 $("#autoXI").addEventListener("click",()=>{
   if(squad.length<15){ shapeXI(); captain=null; vice=null; } else autoXI();
   save(); render();});
-$("#clear").addEventListener("click",()=>{
-  squad=[];xi=[];captain=null;vice=null;realBank=null;BUY={};
-  wipeDrafts(); draftNote=""; saveDrafts();
-  plan={ft:null, ftSource:"default", used:[], usedKnown:false, weeks:{}, stale:false};
-  editing=false; importSeq++;
-  resetPlan(); save(); savePlan(); render(); msg("");});
+// Take everyone out and give the money back. With a team loaded that is its own
+// budget, and its free transfers and used chips still stand; without one it is
+// a fresh £100.0m.
+function clearSquad(){
+  squad=[]; xi=[]; captain=null; vice=null;
+  wipeDrafts(); draftNote="";
+  if(TEAM) plan.weeks={};
+  else{ BUY={}; plan={ft:null, ftSource:"default", used:[], usedKnown:false, weeks:{}, stale:false}; }
+  editing=false; HIST=[];
+  // A team still on its way in must not land on top of the empty squad. The
+  // loaded team's own late details (free transfers, prices paid) are welcome.
+  if(importSeq!==teamSeq) importSeq++;
+  resetPlan(); save(); savePlan(); render();
+  msg(`Squad cleared. You have ${money(bank())} to spend${TEAM?": your bank plus what your players sell for":""}.`,"ok");
+}
+$("#clear").addEventListener("click",clearSquad);
+$("#clearTop").addEventListener("click",clearSquad);
 
 /* ------------------------------ importing -------------------------------
  * The FPL API sends no CORS header, so this page cannot fetch a squad itself —
@@ -1857,7 +1881,7 @@ function applyPicks(j,note){
   vice=(found.find(x=>x.pk.is_vice_captain)||{}).pk?.element ?? null;
   if(squad.length<15){ shapeXI(); captain=null; vice=null; }
   else if(!xi.length) autoXI();
-  realBank = j.entry_history && typeof j.entry_history.bank==="number" ? j.entry_history.bank : null;
+  TEAM = j.entry_history && typeof j.entry_history.bank==="number" ? {ids:squad.map(p=>p.i), bank:j.entry_history.bank} : null;
   BUY={}; PICK_EV = j.entry_history?.event ?? NEXT_GW-1;
   // A newly loaded team is a new starting point: yesterday's plan was built on
   // a squad that may no longer exist.
@@ -1866,7 +1890,7 @@ function applyPicks(j,note){
   cur=null; dui={mode:null,name:"",touched:false,del:false};
   if(drafts.length && draftBase!==squadSig())
     wipeDrafts("Your drafts were cleared because the team you loaded is not the one they started from.");
-  resetPlan(); staleNote=""; editing=false; importSeq++; HIST=[];
+  resetPlan(); staleNote=""; editing=false; teamSeq=++importSeq; HIST=[];
 
   save(); savePlan(); render();
   $("#importSteps").hidden=true;
@@ -1915,7 +1939,8 @@ async function fetchPaid(id,seq,h){
   const tr=await get(`https://fantasy.premierleague.com/api/entry/${id}/transfers/`);
   if(seq!==importSeq || !Array.isArray(tr)) return;
   const fh=chipsFromHistory(h).filter(c=>c.chip==="freehit").map(c=>c.gw);
-  const {prices, missing}=purchasePrices(squad.map(p=>p.i), tr, {upTo:PICK_EV??NEXT_GW-1, freeHitWeeks:fh});
+  const mine=TEAM?TEAM.ids:squad.map(p=>p.i);     // the squad may have been cleared since
+  const {prices, missing}=purchasePrices(mine, tr, {upTo:PICK_EV??NEXT_GW-1, freeHitWeeks:fh});
   const first=Math.min(...((h&&h.current)||[]).map(r=>r.event).filter(Number.isFinite), NEXT_GW-1) || 1;
   await Promise.all(missing.map(async pid=>{
     const v=priceInWeek(await get(`https://fantasy.premierleague.com/api/element-summary/${pid}/`), first);
@@ -1925,7 +1950,9 @@ async function fetchPaid(id,seq,h){
   BUY=prices; save(); render();
   const up=squad.filter(p=>typeof BUY[p.i]==="number" && sellPrice(BUY[p.i],p.c)!==p.c).length;
   const m=$("#importMsg");
-  if(m.className.includes("ok"))
+  if(TEAM && m.textContent.startsWith("Squad cleared"))
+    m.textContent=`Squad cleared. You have ${money(budget())} to spend: your bank plus what your players sell for.`;
+  else if(m.className.includes("ok"))
     m.textContent += ` Selling prices use what you paid${up?` \u2014 ${up} of your players sell for less than today's price`:""}.`;
 }
 
